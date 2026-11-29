@@ -1,5 +1,4 @@
 import { HeroSlider } from "@/components/home/HeroSlider";
-import { SideBanners } from "@/components/home/SideBanners";
 import { CategoryCircles } from "@/components/home/CategoryCircles";
 import { FlashDeals } from "@/components/home/FlashDeals";
 import { CampaignTiles } from "@/components/home/CampaignTiles";
@@ -23,11 +22,15 @@ export default async function HomePage() {
     ...categories.slice(0, 7).map((c) => ({ key: c.slug, label: c.name, items: best.filter((p) => p.category === c.slug).slice(0, 12).map(toIndex) })).filter((g) => g.items.length >= 4),
   ];
 
+  // "Yeni gelenler" yalnızca öne çıkanlardan farklı ürünler içeriyorsa gösterilir (aynı liste iki kez görünmesin)
+  const featured = new Set(best.slice(0, 12).map((p) => p.slug));
+  const showFresh = fresh.some((p) => !featured.has(p.slug));
+
   return (
-    <div className="mx-auto max-w-[1320px] space-y-10 px-4 pb-10 pt-4">
-      <section className="space-y-3">
+    <div className="mx-auto max-w-[1320px] space-y-12 px-4 pb-12 pt-5">
+      <section className="space-y-4">
         <HeroSlider />
-        <SideBanners />
+        <CampaignTiles />
       </section>
 
       <section>
@@ -36,10 +39,6 @@ export default async function HomePage() {
 
       <FlashDeals items={deals.map(toIndex)} title={tx("home.flash.title")} sub={tx("home.flash.sub")} />
 
-      <BlendPromo />
-
-      <CampaignTiles />
-
       <BestSellerTabs groups={groups} title={tx("home.best.title")} sub={tx("home.best.sub")} />
 
       <section>
@@ -47,10 +46,14 @@ export default async function HomePage() {
         <PopularCategories counts={counts} categories={categories} />
       </section>
 
-      <section>
-        <SectionHeading title={tx("home.new.title")} sub={tx("home.new.sub")} href="/urunler?sirala=yeni" />
-        <ProductRail items={fresh.map(toIndex)} />
-      </section>
+      <BlendPromo />
+
+      {showFresh && (
+        <section>
+          <SectionHeading title={tx("home.new.title")} sub={tx("home.new.sub")} href="/urunler?sirala=yeni" />
+          <ProductRail items={fresh.map(toIndex)} />
+        </section>
+      )}
 
       <section>
         <SectionHeading title={tx("home.picks.title")} href="/urunler?sirala=populer" />

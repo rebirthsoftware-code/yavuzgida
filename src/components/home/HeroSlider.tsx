@@ -1,6 +1,5 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { splitHighlight, type HeroAccent, type HeroSlideCfg } from "@/lib/content";
@@ -28,11 +27,12 @@ type Slide = {
   pos?: string;
 };
 
+/** Vurgu rengi (açık zemin üstünde başlıktaki *vurgulu* bölüm) ve ana düğme */
 const ACCENT: Record<HeroAccent, { text: string; cta: string }> = {
-  gold: { text: "text-gold-400", cta: "bg-gold text-coal-950 hover:brightness-105" },
-  orange: { text: "text-brand-400", cta: "bg-brand-500 text-coal-950 hover:bg-brand-600" },
-  pink: { text: "text-pink-300", cta: "bg-white text-ink-900 hover:bg-pink-50" },
-  sky: { text: "text-gold-300", cta: "bg-white text-ink-900 hover:bg-brand-50" },
+  gold: { text: "text-brand-700", cta: "bg-gold text-coal-950 hover:brightness-105" },
+  orange: { text: "text-brand-700", cta: "bg-gold text-coal-950 hover:brightness-105" },
+  pink: { text: "text-[#a8456a]", cta: "bg-gold text-coal-950 hover:brightness-105" },
+  sky: { text: "text-brand-800", cta: "bg-coal-900 text-white hover:bg-coal-800" },
 };
 const ICONS: Record<string, ReactNode> = {
   kahve: <Coffee className="size-4" />,
@@ -120,7 +120,7 @@ export function HeroSlider() {
 
   return (
     <section
-      className="group relative h-[500px] select-none overflow-hidden rounded-2xl bg-coal-950 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] outline-none sm:h-[440px] lg:h-[500px]"
+      className="group relative select-none overflow-hidden rounded-3xl border border-ink-200/70 bg-white shadow-[0_24px_60px_-40px_rgb(60_38_14/0.45)] outline-none lg:grid lg:h-[480px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]"
       role="region"
       aria-roledescription="carousel"
       aria-label="Kampanyalar"
@@ -139,106 +139,81 @@ export function HeroSlider() {
       }}
       style={{ touchAction: "pan-y" }}
     >
-      {/* Fotoğraflar */}
-      {slides.map((sl, k) => (
-        <div key={sl.key} className={`absolute inset-0 transition-opacity duration-[1100ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`} aria-hidden={k !== i}>
-          <picture>
-            <source media="(max-width: 639px)" srcSet={imageSrc(sl.img, "-m")} />
-            <img
-              key={k === i ? `kb-${i}` : sl.key}
-              src={imageSrc(sl.img, "")}
-              alt={sl.alt}
-              className={`h-full w-full object-cover ${k === i && running ? "hero-kb" : ""}`}
-              style={{ objectPosition: sl.pos }}
-              loading={k === 0 ? "eager" : "lazy"}
-              fetchPriority={k === 0 ? "high" : "auto"}
-              draggable={false}
-            />
-          </picture>
-          <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,5,4,0.88)_0%,rgba(6,5,4,0.62)_42%,rgba(6,5,4,0.18)_72%,rgba(6,5,4,0.05)_100%)]" />
-          <span className="absolute inset-0 bg-[linear-gradient(0deg,rgba(6,5,4,0.85)_0%,rgba(6,5,4,0.35)_32%,transparent_60%)] sm:bg-[linear-gradient(0deg,rgba(6,5,4,0.7)_0%,rgba(6,5,4,0.15)_30%,transparent_55%)]" />
+      {/* Fotoğraf (mobilde üstte, masaüstünde sağda) */}
+      <div className="relative h-56 overflow-hidden sm:h-72 lg:order-2 lg:h-full">
+        {slides.map((sl, k) => (
+          <div key={sl.key} className={`absolute inset-0 transition-opacity duration-[1100ms] ease-out ${k === i ? "opacity-100" : "opacity-0"}`} aria-hidden={k !== i}>
+            <picture>
+              <source media="(max-width: 639px)" srcSet={imageSrc(sl.img, "-m")} />
+              <img
+                key={k === i ? `kb-${i}` : sl.key}
+                src={imageSrc(sl.img, "")}
+                alt={sl.alt}
+                className={`h-full w-full object-cover ${k === i && running ? "hero-kb" : ""}`}
+                style={{ objectPosition: sl.pos }}
+                loading={k === 0 ? "eager" : "lazy"}
+                fetchPriority={k === 0 ? "high" : "auto"}
+                draggable={false}
+              />
+            </picture>
+          </div>
+        ))}
+        {/* metin panelinden fotoğrafa yumuşak geçiş */}
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-[#fbf6ea] to-transparent lg:block" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#fffdf8] to-transparent lg:hidden" />
+        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2">
+          <span className="rounded-full bg-white/85 px-2.5 py-1 font-mono text-[0.68rem] text-ink-700 shadow-card backdrop-blur">
+            {String(i + 1).padStart(2, "0")} <span className="text-ink-400">/ {String(n).padStart(2, "0")}</span>
+          </span>
+          <button onClick={() => go(i - 1)} aria-label="Önceki" className="grid size-9 place-items-center rounded-full bg-white/90 text-ink-900 shadow-card backdrop-blur transition hover:bg-white">
+            <ChevronLeft className="size-4" />
+          </button>
+          <button onClick={() => go(i + 1)} aria-label="Sonraki" className="grid size-9 place-items-center rounded-full bg-white/90 text-ink-900 shadow-card backdrop-blur transition hover:bg-white">
+            <ChevronRight className="size-4" />
+          </button>
         </div>
-      ))}
+      </div>
 
       {/* Metin */}
-      <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-14 pt-6 sm:justify-center sm:px-12 sm:pb-24 sm:pt-0 lg:px-16 lg:pb-28">
-        <div key={s.key} className="max-w-[640px]">
-          <p className={`hero-in flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] ${s.accent}`} style={{ animationDelay: "60ms" }}>
-            <span className="inline-block h-px w-7 bg-current" /> {s.kicker}
+      <div className="relative flex flex-col bg-[linear-gradient(140deg,#fffdf8_0%,#fbf6ea_100%)] px-5 pb-5 pt-5 sm:px-9 sm:pb-7 sm:pt-7 lg:order-1 lg:px-12 lg:pb-8 lg:pt-10">
+        <div key={s.key} className="flex min-h-[15.5rem] flex-1 flex-col justify-center sm:min-h-[14rem]">
+          <p className="hero-in flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-brand-700" style={{ animationDelay: "60ms" }}>
+            <span className="inline-block h-px w-7 bg-brand-500" /> {s.kicker}
           </p>
-          <h2 className="hero-in mt-2.5 text-[1.7rem] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)] sm:text-[2.6rem] lg:text-[3.1rem]" style={{ animationDelay: "160ms" }}>
+          <h2 className="hero-in mt-3 text-[1.75rem] leading-[1.1] text-ink-900 sm:text-[2.3rem] lg:text-[2.75rem]" style={{ animationDelay: "140ms" }}>
             {s.title}
           </h2>
-          <p className="hero-in mt-3 max-w-[520px] text-[0.85rem] leading-relaxed text-white/85 sm:mt-4 sm:text-base" style={{ animationDelay: "260ms" }}>
+          <p className="hero-in mt-3 max-w-[30rem] text-[0.88rem] leading-relaxed text-ink-700 sm:text-[0.95rem]" style={{ animationDelay: "220ms" }}>
             {s.text}
           </p>
-          <ul className="hero-in mt-4 flex flex-wrap gap-1.5" style={{ animationDelay: "340ms" }}>
+          <ul className="hero-in mt-4 flex flex-wrap gap-1.5" style={{ animationDelay: "300ms" }}>
             {s.chips.map((c, k) => (
-              <li key={c.text} className={`${k === 2 ? "hidden sm:flex" : "flex"} items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[0.72rem] font-semibold text-white/90 backdrop-blur-sm`}>
-                <span className={s.accent}>{c.icon}</span> {c.text}
+              <li key={c.text} className={`${k === 2 ? "hidden sm:flex" : "flex"} items-center gap-1.5 rounded-full border border-ink-200 bg-white px-2.5 py-1 text-[0.72rem] font-medium text-ink-700`}>
+                <span className="text-brand-600">{c.icon}</span> {c.text}
               </li>
             ))}
           </ul>
-          <div className="hero-in mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3" style={{ animationDelay: "420ms" }}>
-            <Link href={s.cta.href} className={`inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition ${s.ctaCls}`}>
+          <div className="hero-in mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3" style={{ animationDelay: "380ms" }}>
+            <Link href={s.cta.href} className={`inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold shadow-[0_10px_24px_-12px_rgb(150_105_26/0.7)] transition ${s.ctaCls}`}>
               {s.cta.label} <ArrowRight className="size-4" />
             </Link>
             {s.alt2 && (
-              <Link href={s.alt2.href} className="inline-flex h-11 items-center gap-1 rounded-full border border-white/25 px-5 text-sm font-medium text-white/90 backdrop-blur-sm transition hover:bg-white/10">
+              <Link href={s.alt2.href} className="inline-flex h-11 items-center gap-1 rounded-full border border-ink-200 bg-white px-5 text-sm font-medium text-ink-800 transition hover:border-brand-500 hover:text-brand-800">
                 {s.alt2.label} <ChevronRight className="size-4" />
               </Link>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Oklar (sm+) */}
-      <button onClick={() => go(i - 1)} aria-label="Önceki" className="absolute right-16 top-6 z-20 hidden size-10 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur transition hover:bg-white hover:text-ink-900 sm:grid">
-        <ChevronLeft className="size-5" />
-      </button>
-      <button onClick={() => go(i + 1)} aria-label="Sonraki" className="absolute right-5 top-6 z-20 hidden size-10 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur transition hover:bg-white hover:text-ink-900 sm:grid">
-        <ChevronRight className="size-5" />
-      </button>
-
-      {/* Sayaç */}
-      <span className="absolute left-5 top-5 z-20 rounded-full border border-white/15 bg-black/30 px-2.5 py-1 font-mono text-[0.7rem] font-bold text-white/90 backdrop-blur sm:left-auto sm:right-28 sm:top-7 sm:border-0 sm:bg-transparent sm:px-0 sm:text-xs">
-        <span className="text-white">{String(i + 1).padStart(2, "0")}</span>
-        <span className="text-white/50"> / {String(n).padStart(2, "0")}</span>
-      </span>
-
-      {/* Masaüstü küçük resimler */}
-      <div className="absolute inset-x-0 bottom-0 z-20 hidden px-6 pb-5 sm:block lg:px-8">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        {/* Slayt sekmeleri: ince ilerleme çizgili */}
+        <div className="mt-6 flex gap-3 overflow-x-auto no-scrollbar sm:gap-4">
           {slides.map((sl, k) => (
-            <button key={sl.key} onClick={() => go(k)} aria-label={`Slayt ${k + 1}: ${sl.tab}`} className={`relative flex min-w-[170px] flex-1 items-center gap-2.5 overflow-hidden rounded-xl border px-2.5 py-2 text-left backdrop-blur transition ${k === i ? "border-white/40 bg-white/15" : "border-white/10 bg-black/25 hover:bg-white/10"}`}>
-              <img src={imageSrc(sl.img, "-t")} alt="" className={`h-10 w-14 shrink-0 rounded-md object-cover transition ${k === i ? "" : "opacity-70"}`} draggable={false} />
-              <span className="min-w-0">
-                <span className={`block truncate text-[0.8rem] font-bold ${k === i ? "text-white" : "text-white/85"}`}>{sl.tab}</span>
-                <span className="block truncate text-[0.68rem] text-white/60">{sl.tabSub}</span>
-              </span>
-              <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10" />
-              {k === i && <span key={`t-${i}`} className="hero-progress absolute bottom-0 left-0 h-[3px] bg-gold-400" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: running ? "running" : "paused" }} />}
+            <button key={sl.key} onClick={() => go(k)} aria-label={`Slayt ${k + 1}: ${sl.tab}`} aria-current={k === i} className="group/tab relative min-w-0 flex-1 pt-2.5 text-left">
+              <span className="absolute inset-x-0 top-0 h-px bg-ink-200" />
+              {k === i && <span key={`t-${i}`} className="hero-progress absolute left-0 top-0 h-[2px] bg-brand-500" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: running ? "running" : "paused" }} />}
+              <span className={`block truncate text-[0.72rem] font-medium transition sm:text-[0.78rem] ${k === i ? "text-ink-900" : "text-ink-400 group-hover/tab:text-ink-700"}`}>{sl.tab}</span>
             </button>
           ))}
-        </div>
-      </div>
-
-      {/* Mobil göstergeler */}
-      <div className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-between px-5 sm:hidden">
-        <div className="flex items-center gap-1.5">
-          {slides.map((sl, k) => (
-            <button key={sl.key} onClick={() => go(k)} aria-label={`Slayt ${k + 1}: ${sl.tab}`} className={`relative h-1.5 overflow-hidden rounded-full bg-white/35 transition-all ${k === i ? "w-9" : "w-1.5"}`}>
-              {k === i && <span key={`p-${i}`} className="hero-progress absolute inset-y-0 left-0 bg-white" style={{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: running ? "running" : "paused" }} />}
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-1.5">
-          <button onClick={() => go(i - 1)} aria-label="Önceki" className="grid size-9 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur">
-            <ChevronLeft className="size-4" />
-          </button>
-          <button onClick={() => go(i + 1)} aria-label="Sonraki" className="grid size-9 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur">
-            <ChevronRight className="size-4" />
-          </button>
         </div>
       </div>
     </section>

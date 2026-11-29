@@ -22,11 +22,11 @@ export function References({ compact = false }: { compact?: boolean }) {
   return (
     <section>
       <SectionHeading title={title} sub={sub} href="/kurumsal" linkLabel="Siz de katılın" />
-      <div className="overflow-hidden rounded-xl border border-ink-200 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-ink-200/70 bg-white">
         <dl className="grid grid-cols-2 divide-x divide-ink-100 border-b border-ink-100 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="px-4 py-4 text-center">
-              <dt className="text-2xl font-extrabold text-ink-900 sm:text-3xl">{s.value}</dt>
+              <dt className="font-display text-2xl text-ink-900 sm:text-[2rem]">{s.value}</dt>
               <dd className="text-xs text-ink-500">{s.label}</dd>
             </div>
           ))}
@@ -38,7 +38,7 @@ export function References({ compact = false }: { compact?: boolean }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.logo} alt={r.name} className="size-11 shrink-0 rounded-lg object-contain" />
               ) : (
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-coal-900 text-sm font-extrabold text-gold-400">{initials(r.name)}</span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-50 text-[0.8rem] font-semibold text-brand-800 ring-1 ring-brand-200">{initials(r.name)}</span>
               )}
               <span className="min-w-0">
                 <span className="flex items-center gap-1 truncate text-sm font-bold text-ink-900">

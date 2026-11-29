@@ -6,7 +6,7 @@ import { Truck, Boxes, BadgePercent, Building2, Store, Coffee } from "lucide-rea
 import type { TileIcon, TileStyle } from "@/lib/content";
 
 const ICONS: Record<TileIcon, typeof Truck> = { truck: Truck, percent: BadgePercent, boxes: Boxes, building: Building2, store: Store, coffee: Coffee };
-/** Kutu zemini + metin rengi (tümü aynı palette: fildişi, altın, espresso, koyu yeşil) */
+/** Kutu zemini + metin rengi (tümü aynı palette: fildişi, altın, kahve, koyu yeşil) */
 export const TILE_STYLES: Record<TileStyle, string> = {
   green: "banner-d text-white",
   orange: "banner-b text-coal-950",
@@ -22,8 +22,35 @@ const TILE_ICON: Record<TileStyle, string> = {
   coal: "bg-gold-500/15 text-gold-400",
 };
 
+/**
+ * Avantaj şeridi. Kutuların hepsi "Beyaz" ise tek parça, ince çizgilerle bölünmüş sade bir şerit olur;
+ * yönetimden renkli kutu seçilirse ayrı kartlar hâlinde gösterilir.
+ */
 export function CampaignTiles() {
   const tiles = useSiteConfig().tiles;
+  if (tiles.length === 0) return null;
+  const plain = tiles.every((t) => (t.style ?? "white") === "white");
+  if (plain)
+    return (
+      <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-ink-200/70 bg-white lg:grid-cols-4">
+        {tiles.map((t, i) => {
+          const I = ICONS[t.icon] ?? Truck;
+          return (
+            <Link
+              key={t.id}
+              href={t.href || "/"}
+              className={`group flex items-center gap-3 px-4 py-3.5 transition hover:bg-brand-50 sm:px-5 ${i % 2 === 1 ? "border-l border-ink-100" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-ink-100" : ""} ${i > 0 ? "lg:border-l lg:border-ink-100" : ""}`}
+            >
+              <I className="size-5 shrink-0 text-brand-600 sm:size-6" strokeWidth={1.6} />
+              <span className="min-w-0">
+                <span className="block text-[0.8rem] font-semibold leading-tight text-ink-900 sm:text-sm">{t.title}</span>
+                <span className="mt-0.5 block text-[0.7rem] leading-tight text-ink-500 sm:text-xs">{t.text}</span>
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    );
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {tiles.map((t) => {

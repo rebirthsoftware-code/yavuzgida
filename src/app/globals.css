@@ -19,11 +19,11 @@
   --color-gold-300: #f0d596;
   --color-gold-100: #f6e9cf;
 
-  /* Espresso siyahı (sıcak) */
-  --color-coal-950: #0c0a08;
-  --color-coal-900: #16120e;
-  --color-coal-800: #221c16;
-  --color-coal-700: #30281f;
+  /* Koyu yüzeyler: siyah değil, espresso kahvesi */
+  --color-coal-950: #24160d;
+  --color-coal-900: #2f1e13;
+  --color-coal-800: #3e2a1b;
+  --color-coal-700: #513824;
 
   /* Metin ve çizgiler (sıcak nötr) */
   --color-ink-900: #1e1914;
