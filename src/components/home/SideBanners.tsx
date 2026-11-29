@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, Store, Truck } from "lucide-react";
+import { ArrowRight, Building2, Truck } from "lucide-react";
 
 export function SideBanners() {
   return (
     <div className="grid grid-cols-2 gap-3">
-      <Link href="/panel" className="group relative flex min-h-[120px] flex-col justify-between overflow-hidden rounded-xl bg-coal-900 p-4 text-white">
-        <Store className="size-6 text-gold-400" />
+      <Link href="/kurumsal" className="group relative flex min-h-[120px] flex-col justify-between overflow-hidden rounded-xl bg-coal-900 p-4 text-white">
+        <Building2 className="size-6 text-gold-400" />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">Anlaşmalı müşteriler</p>
-          <p className="mt-1 text-sm font-bold leading-tight sm:text-base">Fiyatsız sipariş paneli: listele, onayla, WhatsApp&apos;a düşsün</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">Kurumsal satış</p>
+          <p className="mt-1 text-sm font-bold leading-tight sm:text-base">Kafe, otel ve restoranlara özel fiyat listesi</p>
           <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold-400">
-            Panele gir <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
+            Teklif alın <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
           </p>
         </div>
       </Link>

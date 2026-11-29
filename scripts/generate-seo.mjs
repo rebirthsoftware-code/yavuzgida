@@ -26,5 +26,5 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   .map((u) => `  <url><loc>${u.loc}</loc>${u.mod ? `<lastmod>${u.mod}</lastmod>` : ""}<changefreq>weekly</changefreq><priority>${u.pri}</priority></url>`)
   .join("\n")}\n</urlset>\n`;
 writeFileSync(join(root, "public/sitemap.xml"), xml);
-writeFileSync(join(root, "public/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /odeme\nDisallow: /sepet\n\nSitemap: ${base}/sitemap.xml\n`);
+writeFileSync(join(root, "public/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /panel\nDisallow: /yonetim\n\nSitemap: ${base}/sitemap.xml\n`);
 console.log(`sitemap: ${urls.length} adres`);

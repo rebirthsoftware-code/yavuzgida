@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, ShoppingCart, Store, Search, ClipboardList, FileText } from "lucide-react";
+import { Home, LayoutGrid, ShoppingCart, Store, Search, ClipboardList, FileText, PackageSearch } from "lucide-react";
 import { useCart, useHydrated } from "@/components/cart/CartProvider";
 
 export function MobileSearchBar({ placeholder = "Ürün, marka veya kategori ara" }: { placeholder?: string }) {
@@ -48,8 +48,8 @@ export function MobileNav() {
           </span>
           {showPrices ? "Sepetim" : "Listem"}
         </Link>
-        <Link href="/panel" onClick={() => setCatsOpen(false)} className={`${item} text-ink-500`}>
-          <Store className="size-5" /> Panel
+        <Link href="/siparis-takip" onClick={() => setCatsOpen(false)} className={`${item} ${pathname === "/siparis-takip" ? "text-brand-700" : "text-ink-500"}`}>
+          <PackageSearch className="size-5" /> Sipariş Takip
         </Link>
       </div>
     </nav>

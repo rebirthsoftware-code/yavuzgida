@@ -6,7 +6,6 @@ import { MiniCart } from "./MiniCart";
 import { CategoryBar } from "./CategoryBar";
 import { MobileSearchBar } from "./MobileBits";
 import { ScrollCompact } from "./ScrollCompact";
-import { Store } from "lucide-react";
 import { categoryCounts, discounted } from "@/lib/catalog";
 import { ConfigLink } from "@/components/config/ConfigValue";
 
@@ -29,9 +28,6 @@ export async function Header() {
             <Link href="/sss" className="flex items-center gap-1.5 hover:text-brand-700">
               <HelpCircle className="size-3.5" /> Yardım & Destek
             </Link>
-            <Link href="/panel" className="flex items-center gap-1.5 rounded-full border border-brand-500 bg-white px-2.5 py-0.5 font-semibold text-brand-800 hover:bg-brand-100">
-              <Store className="size-3.5" /> Anlaşmalı Müşteri Paneli
-            </Link>
           </nav>
           <div className="flex items-center gap-5">
             <ConfigLink kind="announcement" className="hidden font-semibold text-brand-800 hover:underline lg:inline" />
@@ -52,9 +48,6 @@ export async function Header() {
         </div>
         <SearchBox className="hidden flex-1 md:block lg:max-w-2xl" />
         <div className="ml-auto flex items-center gap-1">
-          <Link href="/panel" className="mr-1 flex h-9 items-center gap-1.5 rounded-full border border-brand-500 bg-brand-50 px-3 text-xs font-semibold text-brand-800 md:hidden">
-            <Store className="size-3.5" /> Panel
-          </Link>
           <Link href="/siparis-takip" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-ink-900 hover:border-ink-200 hover:bg-paper-50 lg:flex">
             <PackageSearch className="size-5 text-brand-600" /> Sipariş Takip
           </Link>
