@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Catalog } from "./Catalog";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Category } from "@/lib/types";
+import { CategoryPhoto } from "@/components/ui/CategoryPhoto";
 import { Coffee, ArrowRight } from "lucide-react";
 
 export function CatalogPage({
@@ -28,10 +29,25 @@ export function CatalogPage({
   return (
     <div className="mx-auto max-w-[1320px] px-4 pb-12 pt-3">
       <Breadcrumbs items={crumbs} home={base ? { label: "Panel", href: base } : undefined} />
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="text-xl text-ink-900 sm:text-2xl">{title}</h1>
-        <span className="text-sm text-ink-500">{count} ürün</span>
-      </div>
+      {category?.image ? (
+        <div className="relative isolate mt-3 overflow-hidden rounded-xl bg-coal-900 text-white">
+          <CategoryPhoto category={category} eager className="absolute inset-y-0 right-0 -z-10 w-full sm:w-[52%]" imgClassName="object-[center_38%]" />
+          <span className="absolute inset-0 -z-10 bg-gradient-to-r from-coal-950 via-coal-950/85 to-coal-950/30 sm:from-[48%] sm:via-coal-950/60 sm:via-[66%] sm:to-transparent" />
+          <div className="max-w-2xl px-4 py-5 sm:px-7 sm:py-7">
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-gold-400">
+              {fixedSub ? `${category.name} · ` : ""}
+              {count} ürün
+            </p>
+            <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{title}</h1>
+            {!fixedSub && category.description && <p className="mt-2 line-clamp-2 text-sm text-white/80">{category.description}</p>}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="text-xl text-ink-900 sm:text-2xl">{title}</h1>
+          <span className="text-sm text-ink-500">{count} ürün</span>
+        </div>
+      )}
       {category && !fixedSub && (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
           {category.subcategories.map((s) => (

@@ -251,16 +251,21 @@ export const t = (config: SiteConfig, key: string) => textOf(config.texts, key);
 
 /** Yayınlanan kategori ağacı: yönetimden düzenlenen ağaç (yoksa varsayılan) + eski ayarlar; gizliler düşer, sıraya dizilir. */
 export function effectiveCategories(config: SiteConfig, base: Category[] = baseCategories): Category[] {
-  const tree = config.categoryTree?.length ? config.categoryTree : base;
+  const tree = withDefaultImages(config.categoryTree?.length ? config.categoryTree : base, base);
   return applyCategoryOverrides(tree, config.categories)
     .filter((c) => !c.hidden)
     .slice()
     .sort((a, b) => a.order - b.order);
 }
 
+/** Kayıtlı ağaçta kapak fotoğrafı tanımsızsa (alan hiç yoksa) varsayılan kategorinin fotoğrafını kullanır; "" bilinçli olarak boş bırakılmış demektir. */
+export function withDefaultImages(tree: Category[], base: Category[] = baseCategories): Category[] {
+  return tree.map((c) => (c.image === undefined ? { ...c, image: base.find((b) => b.slug === c.slug)?.image } : c));
+}
+
 /** Yönetim için tüm kategoriler (gizliler dâhil), sıralı. */
 export function allCategories(config: SiteConfig, base: Category[] = baseCategories): Category[] {
-  const tree = config.categoryTree?.length ? config.categoryTree : base;
+  const tree = withDefaultImages(config.categoryTree?.length ? config.categoryTree : base, base);
   return applyCategoryOverrides(tree, config.categories, true)
     .slice()
     .sort((a, b) => a.order - b.order);

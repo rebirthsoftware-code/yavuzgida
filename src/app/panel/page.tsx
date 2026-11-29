@@ -4,7 +4,7 @@ import { categoryCounts, bestSellers, getCategories } from "@/lib/catalog";
 import { toIndex } from "@/lib/index-of";
 import { getSiteConfig } from "@/lib/site-config";
 import { t } from "@/lib/content";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { CategoryPhoto } from "@/components/ui/CategoryPhoto";
 import { ProductRail } from "@/components/product/ProductRail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -53,9 +53,7 @@ export default async function PanelHome() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {categories.map((c) => (
             <Link key={c.slug} href={`/panel/kategori/${c.slug}`} className="group flex items-center gap-3 rounded-xl border border-ink-200 bg-white p-3 transition hover:border-orange-400 hover:shadow-hover">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full" style={{ background: c.colorSoft, color: c.color }}>
-                <CategoryIcon name={c.icon} className="size-5" />
-              </span>
+              <CategoryPhoto category={c} className="size-14 shrink-0 rounded-lg" iconClassName="size-6" />
               <span className="min-w-0">
                 <span className="line-clamp-2 text-sm font-bold leading-tight text-ink-900 group-hover:text-orange-600">{c.name}</span>
                 <span className="block text-xs text-ink-500">{counts[c.slug] ?? 0} ürün</span>

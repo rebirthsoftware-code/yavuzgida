@@ -84,6 +84,8 @@ export type Category = {
   colorSoft: string;
   order: number;
   subcategories: Subcategory[];
+  /** Kapak fotoğrafı: tam adres veya `gorseller/` klasörüne göre yol (ör. kategoriler/kahve.webp) */
+  image?: string;
   /** Yönetimden gizlendi (mağazada görünmez) */
   hidden?: boolean;
 };

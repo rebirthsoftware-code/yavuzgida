@@ -74,7 +74,7 @@ Yerel test: `mkdir data && DATABASE_URL=file:./data/yavuz.db ADMIN_PASSWORD=admi
 
 ## Ürün görselleri (GitHub'da, Vercel'de değil)
 
-Görseller depoda **`gorseller/`** klasöründe durur (`public/` dışında, `.vercelignore` içinde) ve site onları CDN ile çeker: `site.images.base` = `https://cdn.jsdelivr.net/gh/<depo>@<dal>/gorseller` (`NEXT_PUBLIC_IMAGE_BASE` ile değiştirilir; dal `main` olunca güncelleyin). Vercel görsel optimizasyonu kapalıdır (`images.unoptimized`).
+Görseller depoda **`gorseller/`** klasöründe durur (`public/` dışında, `.vercelignore` içinde) ve site onları CDN ile çeker: `site.images.base` = `https://cdn.jsdelivr.net/gh/<depo>@<dal>/gorseller` (`NEXT_PUBLIC_IMAGE_BASE` ile değiştirilir; dal `main` olunca güncelleyin). Vercel görsel optimizasyonu kapalıdır (`images.unoptimized`). Kategori kapak fotoğrafları `gorseller/kategoriler/<slug>.webp` (960×720) dosyalarıdır; `Category.image` alanı yönetim panelinden (Kategoriler → Kapak fotoğrafı) değiştirilir, boşsa simge ve renk gösterilir (`components/ui/CategoryPhoto`). Varsayılan kapak fotoğrafları Unsplash'tendir (Unsplash lisansı: ticari kullanım serbest, atıf zorunlu değil); kendi çekimlerinizle değiştirebilirsiniz.
 
 - Ürün kaydındaki `image` alanı göreli yoldur: `urunler/<marka>/<slug>.webp` (`lib/images.ts → imageUrl`). Tam `https://…` adresi de yazılabilir.
 - Yeni görsel eklemek: `eslesme.tsv` dosyasına `kaynak-dosya<TAB>marka/urun-slug` satırları yazıp `npm run images -- eslesme.tsv` (kırpar, 800×800 beyaz kare webp üretir), ardından `npm run catalog` (dosyası olan ürünlere görseli otomatik bağlar), commit + push.

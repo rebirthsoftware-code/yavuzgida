@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Flame, Percent, Coffee } from "lucide-react";
 import { useCategories } from "@/components/config/ConfigProvider";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { CategoryPhoto } from "@/components/ui/CategoryPhoto";
 
 /** Kategori çubuğu: üzerine gelince alt kategoriler açılır. Mobilde yatay kaydırılır. */
 export function CategoryBar({ counts, hasDeals = false }: { counts: Record<string, number>; hasDeals?: boolean }) {
@@ -46,9 +46,7 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
                 <>
                   <div>
                     <div className="mb-4 flex items-center gap-3">
-                      <span className="grid size-10 place-items-center rounded-lg" style={{ background: c.colorSoft, color: c.color }}>
-                        <CategoryIcon name={c.icon} className="size-5" />
-                      </span>
+                      <CategoryPhoto category={c} eager className="size-11 shrink-0 rounded-lg" iconClassName="size-5" />
                       <div>
                         <p className="font-bold text-ink-900">{c.name}</p>
                         <p className="text-xs text-ink-500">{counts[c.slug] ?? 0} ürün · {c.short}</p>
@@ -69,10 +67,16 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
                       ))}
                     </ul>
                   </div>
-                  <Link href={`/kategori/${c.slug}`} className="flex flex-col justify-end rounded-lg p-5 text-white" style={{ background: `linear-gradient(135deg, ${c.color}, ${c.color}cc)` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider opacity-80">Toptan avantajı</p>
-                    <p className="mt-1 text-lg font-bold leading-tight">Koli alımında birim fiyat %6–14 düşer</p>
-                    <p className="mt-2 text-xs opacity-80">{c.name} kategorisinde tüm boylar →</p>
+                  <Link href={`/kategori/${c.slug}`} className="group relative isolate flex min-h-40 flex-col justify-end overflow-hidden rounded-lg p-5 text-white" style={{ background: `linear-gradient(135deg, ${c.color}, ${c.color}cc)` }}>
+                    {c.image && (
+                      <>
+                        <CategoryPhoto category={c} eager className="absolute inset-0 -z-10" imgClassName="transition duration-700 group-hover:scale-105" />
+                        <span className="absolute inset-0 -z-10 bg-gradient-to-t from-coal-950/90 via-coal-950/35 to-coal-950/5" />
+                      </>
+                    )}
+                    <p className="text-xs font-semibold uppercase tracking-wider text-gold-400">{counts[c.slug] ?? 0} ürün</p>
+                    <p className="mt-1 text-lg font-bold leading-tight">{c.name}</p>
+                    <p className="mt-1 text-xs opacity-80">Tümünü incele →</p>
                   </Link>
                 </>
               );

@@ -10,20 +10,18 @@ import { ProductRail } from "@/components/product/ProductRail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BlendPromo } from "@/components/home/BlendPromo";
 import { References } from "@/components/home/References";
-import { bestSellers, newArrivals, discounted, categoryCounts, getProducts, getBrands, getCategories } from "@/lib/catalog";
+import { bestSellers, newArrivals, discounted, categoryCounts, getBrands, getCategories } from "@/lib/catalog";
 import { toIndex } from "@/lib/index-of";
 import { getSiteConfig } from "@/lib/site-config";
 import { t } from "@/lib/content";
 
 export default async function HomePage() {
-  const [counts, best, products, brands, deals, fresh, categories, config] = await Promise.all([categoryCounts(), bestSellers(60), getProducts(), getBrands(), discounted(12), newArrivals(12), getCategories(), getSiteConfig()]);
+  const [counts, best, brands, deals, fresh, categories, config] = await Promise.all([categoryCounts(), bestSellers(60), getBrands(), discounted(12), newArrivals(12), getCategories(), getSiteConfig()]);
   const tx = (k: string) => t(config, k);
   const groups = [
     { key: "all", label: "Tümü", items: best.slice(0, 12).map(toIndex) },
     ...categories.slice(0, 7).map((c) => ({ key: c.slug, label: c.name, items: best.filter((p) => p.category === c.slug).slice(0, 12).map(toIndex) })).filter((g) => g.items.length >= 4),
   ];
-  const samples: Record<string, ReturnType<typeof toIndex>[]> = {};
-  for (const c of categories) samples[c.slug] = products.filter((p) => p.category === c.slug).slice(0, 3).map(toIndex);
 
   return (
     <div className="mx-auto max-w-[1320px] space-y-10 px-4 pb-10 pt-4">
@@ -46,7 +44,7 @@ export default async function HomePage() {
 
       <section>
         <SectionHeading title={tx("home.popular.title")} href="/urunler" />
-        <PopularCategories samples={samples} counts={counts} categories={categories} />
+        <PopularCategories counts={counts} categories={categories} />
       </section>
 
       <section>

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, Plus, Trash2, ChevronUp, ChevronDown, Eye, EyeOff, GripVertical } from "lucide-react";
+import { Loader2, Plus, Trash2, ChevronUp, ChevronDown, Eye, EyeOff, GripVertical, X } from "lucide-react";
 import { admin } from "@/lib/api";
 import type { Category, Subcategory } from "@/lib/types";
 import { categories as baseCategories } from "@/lib/categories";
-import { slugify, softColor, type SiteConfig } from "@/lib/content";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { slugify, softColor, withDefaultImages, type SiteConfig } from "@/lib/content";
+import { CategoryPhoto } from "@/components/ui/CategoryPhoto";
 import { cn } from "@/lib/format";
 import { Field, Input, TextArea, Select, Toggle, Section, SaveButton, ErrorNote, useSaver } from "./fields";
 
@@ -25,7 +25,7 @@ export function CategoriesView({ token }: { token: string }) {
       </div>
     );
   // Eski biçimdeki ad/açıklama/gizleme ayarlarını ağaca taşı
-  const initial: Category[] = (cfg.categoryTree?.length ? cfg.categoryTree : baseCategories).map((c) => {
+  const initial: Category[] = withDefaultImages(cfg.categoryTree?.length ? cfg.categoryTree : baseCategories).map((c) => {
     const o = cfg.categories[c.slug];
     return o ? { ...c, name: o.name?.trim() || c.name, description: o.description?.trim() || c.description, hidden: c.hidden || Boolean(o.hidden) } : c;
   });
@@ -71,7 +71,7 @@ function TreeEditor({ token, initial }: { token: string; initial: Category[] }) 
           subSeen.add(s.slug);
         }
       }
-      const tree = cats.map((c, i) => ({ ...c, order: i + 1, colorSoft: softColor(c.color) }));
+      const tree = cats.map((c, i) => ({ ...c, image: c.image?.trim() ?? "", order: i + 1, colorSoft: softColor(c.color) }));
       return admin.saveConfig(token, { categoryTree: tree, categories: {} });
     });
 
@@ -100,9 +100,7 @@ function TreeEditor({ token, initial }: { token: string; initial: Category[] }) 
             <li key={i} className="bg-white">
               <div className="flex items-center gap-2 px-3 py-2">
                 <GripVertical className="size-4 shrink-0 text-ink-300" />
-                <span className="grid size-9 shrink-0 place-items-center rounded-full" style={{ background: softColor(c.color), color: c.color }}>
-                  <CategoryIcon name={c.icon} className="size-4" />
-                </span>
+                <CategoryPhoto category={{ ...c, colorSoft: softColor(c.color) }} className="size-10 shrink-0 rounded-lg" iconClassName="size-4" />
                 <button type="button" onClick={() => setOpen(open === i ? null : i)} className="min-w-0 flex-1 text-left">
                   <span className={cn("block truncate text-sm font-bold", c.hidden ? "text-ink-400 line-through" : "text-ink-900")}>{c.name}</span>
                   <span className="block truncate text-xs text-ink-500">
@@ -178,6 +176,17 @@ function CategoryForm({ c, isNew, onChange }: { c: Category; isNew: boolean; onC
           <input type="color" value={/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : "#6b3e1e"} onChange={(e) => onChange({ color: e.target.value, colorSoft: softColor(e.target.value) })} className="h-10 w-full cursor-pointer rounded-lg border border-ink-200 bg-white p-1" />
         </Field>
       </div>
+      <Field label="Kapak fotoğrafı" hint="Tam adres (https://…) veya GitHub'daki gorseller/ klasörüne göre yol (ör. kategoriler/kahve.webp). Yatay fotoğraf önerilir (en az 960×720). Boşsa simge ve renk gösterilir." className="sm:col-span-2">
+        <div className="flex items-center gap-2">
+          <CategoryPhoto category={c} className="h-14 w-20 shrink-0 rounded-lg border border-ink-200" iconClassName="size-5" />
+          <Input value={c.image ?? ""} onChange={(e) => onChange({ image: e.target.value })} placeholder="kategoriler/kahve.webp" />
+          {c.image && (
+            <button type="button" onClick={() => onChange({ image: "" })} aria-label="Fotoğrafı kaldır" className="grid size-10 shrink-0 place-items-center rounded-lg border border-ink-200 bg-white hover:bg-paper-100">
+              <X className="size-4" />
+            </button>
+          )}
+        </div>
+      </Field>
       <Field label="Açıklama (kategori sayfası ve SEO)" className="sm:col-span-2">
         <TextArea rows={2} value={c.description} onChange={(e) => onChange({ description: e.target.value })} />
       </Field>

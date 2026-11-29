@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { X, ChevronRight } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
-import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { CategoryPhoto } from "@/components/ui/CategoryPhoto";
 import type { Category } from "@/lib/types";
 
 export function CategorySheet({ categories, counts }: { categories: Category[]; counts: Record<string, number> }) {
@@ -18,14 +18,20 @@ export function CategorySheet({ categories, counts }: { categories: Category[]; 
         </button>
       </div>
       <div className="flex-1 overflow-y-auto p-3">
-        <div className="grid grid-cols-3 gap-2">
-          {categories.map((c) => (
-            <Link key={c.slug} href={`${base}/kategori/${c.slug}`} onClick={() => setCatsOpen(false)} className="flex flex-col items-center rounded-lg bg-white p-3 text-center shadow-card">
-              <span className="grid size-11 place-items-center rounded-full" style={{ background: c.colorSoft, color: c.color }}>
-                <CategoryIcon name={c.icon} className="size-5" />
+        <div className="grid grid-cols-2 gap-2.5">
+          {categories.map((c, i) => (
+            <Link
+              key={c.slug}
+              href={`${base}/kategori/${c.slug}`}
+              onClick={() => setCatsOpen(false)}
+              className={`relative isolate block h-28 overflow-hidden rounded-xl bg-coal-900 shadow-card ${i === 0 && categories.length % 2 === 1 ? "col-span-2" : ""}`}
+            >
+              <CategoryPhoto category={c} eager className="absolute inset-0 -z-10" iconClassName="size-10 -translate-y-3 opacity-70" />
+              {c.image && <span className="absolute inset-0 -z-10 bg-gradient-to-t from-coal-950/90 via-coal-950/20 to-transparent" />}
+              <span className={`absolute inset-x-0 bottom-0 p-2.5 ${c.image ? "text-white" : "text-ink-900"}`}>
+                <span className="block text-sm font-bold leading-tight">{c.name}</span>
+                <span className={`block text-[0.68rem] ${c.image ? "text-white/75" : "text-ink-500"}`}>{counts[c.slug] ?? 0} ürün</span>
               </span>
-              <span className="mt-2 text-xs font-semibold leading-tight text-ink-900">{c.name}</span>
-              <span className="text-[0.65rem] text-ink-400">{counts[c.slug] ?? 0} ürün</span>
             </Link>
           ))}
         </div>
