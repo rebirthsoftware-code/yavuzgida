@@ -9,8 +9,8 @@ export function MobileSearchBar({ placeholder = "Ürün, marka veya kategori ara
   const { setSearchOpen } = useCart();
   return (
     <div className="px-3 pb-2.5 md:hidden">
-      <button onClick={() => setSearchOpen(true)} className="flex h-10 w-full items-center gap-2 rounded-lg bg-white/10 px-3 text-left text-sm text-ink-300 ring-1 ring-white/10">
-        <Search className="size-4 shrink-0 text-gold-400" />
+      <button onClick={() => setSearchOpen(true)} className="flex h-10 w-full items-center gap-2 rounded-lg bg-paper-50 px-3 text-left text-sm text-ink-500 ring-1 ring-ink-200">
+        <Search className="size-4 shrink-0 text-brand-600" />
         <span className="truncate">{placeholder}</span>
       </button>
     </div>
@@ -20,7 +20,7 @@ export function MobileSearchBar({ placeholder = "Ürün, marka veya kategori ara
 export function MobileSearchButton() {
   const { setSearchOpen } = useCart();
   return (
-    <button onClick={() => setSearchOpen(true)} aria-label="Ara" className="grid size-11 place-items-center rounded-lg text-white hover:bg-white/10 md:hidden">
+    <button onClick={() => setSearchOpen(true)} aria-label="Ara" className="grid size-11 place-items-center rounded-lg text-ink-900 hover:bg-paper-100 md:hidden">
       <Search className="size-5" />
     </button>
   );

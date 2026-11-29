@@ -38,7 +38,7 @@ export function CatalogPage({
               {fixedSub ? `${category.name} · ` : ""}
               {count} ürün
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{title}</h1>
+            <h1 className="mt-1 text-2xl leading-tight sm:text-3xl">{title}</h1>
             {!fixedSub && category.description && <p className="mt-2 line-clamp-2 text-sm text-white/80">{category.description}</p>}
           </div>
         </div>

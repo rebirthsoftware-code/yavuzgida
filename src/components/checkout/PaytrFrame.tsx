@@ -22,7 +22,7 @@ export function PaytrFrame() {
   if (!order || (!token && !demo)) {
     return (
       <div className="mx-auto max-w-lg rounded-xl border border-dashed border-ink-200 p-10 text-center">
-        <h2 className="text-2xl font-semibold text-ink-900">Ödeme oturumu bulunamadı</h2>
+        <h2 className="text-2xl text-ink-900">Ödeme oturumu bulunamadı</h2>
         <p className="mt-2 text-sm text-ink-500">Ödeme sayfasının süresi dolmuş olabilir. Lütfen ödeme adımına geri dönün.</p>
         <Link href="/odeme" className="mt-6 inline-flex h-12 items-center rounded-full bg-ink-900 px-7 text-sm font-semibold text-white">
           Ödeme adımına dön
@@ -70,7 +70,7 @@ export function PaytrFrame() {
       </div>
       <aside className="lg:col-span-4">
         <div className="sticky top-28 rounded-xl border border-ink-200 bg-paper-50 p-6">
-          <h2 className="text-xl font-semibold text-ink-900">Sipariş özeti</h2>
+          <h2 className="text-xl text-ink-900">Sipariş özeti</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {order.lines.map((l) => (
               <li key={`${l.productSlug}-${l.variantId}`} className="flex justify-between gap-3">

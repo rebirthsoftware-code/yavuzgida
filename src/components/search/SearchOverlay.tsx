@@ -62,7 +62,7 @@ function Panel({ close }: { close: () => void }) {
         }}
         className="flex items-center gap-2 border-b border-ink-200 px-3 py-2"
       >
-        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border-2 border-brand-500 px-3">
+        <div className="flex h-11 flex-1 items-center gap-2 rounded-full border border-brand-500 bg-white px-4 ring-4 ring-brand-100">
           <Search className="size-4 text-ink-400" />
           <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ürün, marka veya kategori ara" className="h-full flex-1 bg-transparent text-sm outline-none" />
         </div>

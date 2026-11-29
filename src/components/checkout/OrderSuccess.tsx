@@ -41,7 +41,7 @@ export function OrderSuccess() {
         <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-600">
           <CheckCircle2 className="h-10 w-10" />
         </span>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight text-ink-900">
+        <h1 className="mt-5 text-4xl tracking-tight text-ink-900">
           {order?.delivered ? "Siparişiniz alındı!" : "Siparişiniz hazır!"}
         </h1>
         <p className="mt-3 text-ink-700">
@@ -60,9 +60,9 @@ export function OrderSuccess() {
       </div>
 
       {order && !order.delivered && (
-        <div className="mt-8 rounded-xl border-2 border-brand-500 bg-brand-50 p-6">
+        <div className="mt-8 rounded-xl border border-brand-400 bg-brand-50 p-6">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">Son adım</p>
-          <h2 className="mt-1 text-2xl font-semibold text-ink-900">Siparişinizi bize iletin</h2>
+          <h2 className="mt-1 text-2xl text-ink-900">Siparişinizi bize iletin</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-700">
             Sipariş özetiniz hazır mesaj olarak hazırlandı. Aşağıdaki butona basın, açılan mesajı göndermeniz yeterli.
             Siparişiniz bize ulaştığında {commerce.deliveryEstimate} içinde kargoya verilir.
@@ -83,7 +83,7 @@ export function OrderSuccess() {
 
       {order?.paymentMethod === "havale" && (
         <div className="mt-8 rounded-xl border border-brand-500/40 bg-paper-50 p-6">
-          <h2 className="text-xl font-semibold text-ink-900">Havale / EFT bilgileri</h2>
+          <h2 className="text-xl text-ink-900">Havale / EFT bilgileri</h2>
           <p className="mt-2 text-sm text-ink-700">
             Aşağıdaki hesaba <strong>{formatPrice(order.totals.total)}</strong> tutarını, açıklama kısmına{" "}
             <strong>{order.orderNo}</strong> yazarak gönderin. Ödeme onaylandığında siparişiniz kargoya verilir.
@@ -116,7 +116,7 @@ export function OrderSuccess() {
 
       {order && (
         <div className="mt-8 rounded-xl border border-ink-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-ink-900">Sipariş detayı</h2>
+          <h2 className="text-xl text-ink-900">Sipariş detayı</h2>
           <ul className="mt-4 divide-y divide-ink-200">
             {order.lines.map((l) => (
               <li key={`${l.productSlug}-${l.variantId}`} className="flex items-center justify-between gap-4 py-3 text-sm">

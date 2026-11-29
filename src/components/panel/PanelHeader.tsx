@@ -17,15 +17,16 @@ export function PanelHeader() {
   const ready = useHydrated() && storeReady;
   const pathname = usePathname();
   return (
-    <header className="m-header sticky top-0 z-40 bg-coal-900 text-white shadow-[0_1px_0_rgb(255_255_255/0.06)]">
+    <header className="m-header sticky top-0 z-40 bg-white text-ink-900 shadow-[0_6px_18px_-14px_rgb(46_32_12/0.45)]">
       <ScrollCompact />
-      <div className="m-collapse border-b border-white/5 bg-coal-950">
+      <div aria-hidden className="bg-gold h-[3px]" />
+      <div className="m-collapse border-b border-brand-200/70 bg-brand-50">
         <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between px-4 text-xs">
-          <p className="flex items-center gap-2 font-semibold text-gold-400">
+          <p className="flex items-center gap-2 font-semibold text-brand-800">
             <Store className="size-3.5" /> Anlaşmalı Müşteri Sipariş Paneli
-            <span className="hidden text-ink-400 sm:inline">· fiyatlar gösterilmez, anlaşmalı tarifeniz geçerlidir</span>
+            <span className="hidden font-normal text-ink-500 sm:inline">· fiyatlar gösterilmez, anlaşmalı tarifeniz geçerlidir</span>
           </p>
-          <Link href="/" className="flex items-center gap-1.5 text-ink-300 hover:text-white">
+          <Link href="/" className="flex items-center gap-1.5 text-ink-700 hover:text-brand-700">
             <ArrowLeft className="size-3.5" /> Mağazaya dön
           </Link>
         </div>
@@ -39,9 +40,9 @@ export function PanelHeader() {
         </div>
         <SearchBox className="hidden flex-1 md:block lg:max-w-2xl" />
         <div className="ml-auto flex items-center gap-1">
-          <Link href="/panel/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${pathname === "/panel/sepet" ? "border-gold-500 bg-white/10 text-gold-400" : "border-transparent text-white hover:border-white/15"}`}>
+          <Link href="/panel/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${pathname === "/panel/sepet" ? "border-brand-500 bg-brand-50 text-brand-800" : "border-transparent text-ink-900 hover:border-ink-200 hover:bg-paper-50"}`}>
             <span className="relative">
-              <ClipboardList className="size-5 text-gold-400" />
+              <ClipboardList className="size-5 text-brand-600" />
               {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-brand-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-coal-950">{count}</span>}
             </span>
             <span className="hidden sm:block">Sipariş Listem</span>
@@ -49,7 +50,7 @@ export function PanelHeader() {
         </div>
       </div>
       <div className="m-collapse"><MobileSearchBar placeholder="Listeye eklemek için ürün ara" /></div>
-      <nav className="border-t border-white/5 bg-white">
+      <nav className="border-t border-ink-100 bg-white">
         <div className="mx-auto flex max-w-[1320px] items-center gap-0 overflow-x-auto px-2 no-scrollbar sm:px-4">
           <Link href="/panel/urunler" className={`shrink-0 whitespace-nowrap px-3 py-2.5 text-[0.82rem] font-bold ${pathname === "/panel/urunler" ? "text-brand-700" : "text-ink-800 hover:text-brand-700"}`}>
             Tüm Ürünler

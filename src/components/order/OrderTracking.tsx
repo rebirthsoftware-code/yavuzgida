@@ -159,7 +159,7 @@ export function OrderTracking() {
 
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-ink-200 bg-white p-6">
-              <h2 className="flex items-center gap-2 text-xl font-semibold text-ink-900">
+              <h2 className="flex items-center gap-2 text-xl text-ink-900">
                 <PackageCheck className="h-5 w-5" /> Ürünler
               </h2>
               <ul className="mt-4 divide-y divide-ink-200 text-sm">
@@ -179,7 +179,7 @@ export function OrderTracking() {
               </dl>
             </div>
             <div className="rounded-xl border border-ink-200 bg-white p-6">
-              <h2 className="text-xl font-semibold text-ink-900">Sipariş geçmişi</h2>
+              <h2 className="text-xl text-ink-900">Sipariş geçmişi</h2>
               <div className="mt-4">
                 <OrderTimeline order={order} />
               </div>

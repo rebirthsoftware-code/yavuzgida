@@ -31,7 +31,7 @@ export default async function Page() {
           </div>
         </div>
         <form className="rounded-lg border border-ink-200 bg-white p-6 sm:p-8">
-          <h2 className="text-xl font-bold">Teklif formu</h2>
+          <h2 className="text-xl">Teklif formu</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Firma adı"><input className={inputCls} /></Field>
             <Field label="Yetkili"><input className={inputCls} /></Field>

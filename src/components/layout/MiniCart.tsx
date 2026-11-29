@@ -36,9 +36,9 @@ export function MiniCart() {
 
   return (
     <div className="relative" onMouseEnter={show} onMouseLeave={hide}>
-      <Link href="/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${open ? "border-gold-500 bg-white/10 text-gold-400" : "border-transparent text-white hover:border-white/15"}`}>
+      <Link href="/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${open ? "border-brand-500 bg-brand-50 text-brand-800" : "border-transparent text-ink-900 hover:border-ink-200 hover:bg-paper-50"}`}>
         <span className="relative">
-          <ShoppingCart className="size-5 text-gold-400" />
+          <ShoppingCart className="size-5 text-brand-600" />
           {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-brand-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-coal-950">{count}</span>}
         </span>
         <span className="hidden lg:block">{showPrices ? "Sepetim" : "Listem"}</span>

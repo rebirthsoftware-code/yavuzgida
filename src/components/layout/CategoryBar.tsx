@@ -11,7 +11,7 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
   const categories = useCategories();
   const [hover, setHover] = useState<string | null>(null);
   return (
-    <div className="relative border-b border-ink-200/70 bg-white" onMouseLeave={() => setHover(null)}>
+    <div className="relative border-t border-ink-100 bg-white" onMouseLeave={() => setHover(null)}>
       <nav className="mx-auto flex max-w-[1320px] items-center gap-0 overflow-x-auto px-2 no-scrollbar sm:px-4">
         {hasDeals && (
           <Link href="/urunler?etiket=indirim" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[0.85rem] font-bold text-brand-700 hover:bg-brand-50">

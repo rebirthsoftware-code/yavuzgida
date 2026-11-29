@@ -197,7 +197,7 @@ export function CheckoutForm() {
             iletin.
           </p>
         )}
-        <h2 className="text-2xl font-semibold text-ink-900">Sepetiniz boş</h2>
+        <h2 className="text-2xl text-ink-900">Sepetiniz boş</h2>
         <p className="mt-2 text-sm text-ink-500">Ödeme için önce sepetinize ürün ekleyin.</p>
         <Link href="/urunler" className="mt-6 inline-flex h-12 items-center rounded-full bg-ink-900 px-7 text-sm font-semibold text-white">
           Ürünlere git
@@ -211,7 +211,7 @@ export function CheckoutForm() {
       <div className="space-y-8 lg:col-span-7">
         {/* İletişim */}
         <section className="rounded-xl border border-ink-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-ink-900">1. İletişim bilgileri</h2>
+          <h2 className="text-xl text-ink-900">1. İletişim bilgileri</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field errors={errors} name="fullName" label="Ad Soyad" className="sm:col-span-2">
               <input id="fullName" autoComplete="name" className={inputCls} value={form.fullName} onChange={(e) => set("fullName", e.target.value)} aria-invalid={!!errors.fullName} />
@@ -227,7 +227,7 @@ export function CheckoutForm() {
 
         {/* Teslimat */}
         <section className="rounded-xl border border-ink-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-ink-900">2. Teslimat adresi</h2>
+          <h2 className="text-xl text-ink-900">2. Teslimat adresi</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field errors={errors} name="address" label="Adres" className="sm:col-span-2">
               <textarea id="address" autoComplete="street-address" rows={3} className={cn(inputCls, "h-auto py-3")} value={form.address} onChange={(e) => set("address", e.target.value)} aria-invalid={!!errors.address} placeholder="Mahalle, sokak, bina no, daire" />
@@ -256,7 +256,7 @@ export function CheckoutForm() {
 
         {/* Fatura */}
         <section className="rounded-xl border border-ink-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-ink-900">3. Fatura bilgileri</h2>
+          <h2 className="text-xl text-ink-900">3. Fatura bilgileri</h2>
           <div className="mt-4 flex gap-2">
             {(["bireysel", "kurumsal"] as const).map((t) => (
               <button
@@ -290,7 +290,7 @@ export function CheckoutForm() {
 
         {/* Ödeme */}
         <section className="rounded-xl border border-ink-200 bg-white p-6" id="f-paymentMethod">
-          <h2 className="text-xl font-semibold text-ink-900">4. Ödeme yöntemi</h2>
+          <h2 className="text-xl text-ink-900">4. Ödeme yöntemi</h2>
           <div className="mt-5 space-y-3">
             {PAYMENTS.map((p) => (
               <label
@@ -363,7 +363,7 @@ export function CheckoutForm() {
       {/* Özet */}
       <aside className="lg:col-span-5">
         <div className="sticky top-28 rounded-xl border border-ink-200 bg-paper-50 p-6">
-          <h2 className="text-xl font-semibold text-ink-900">Sipariş özeti</h2>
+          <h2 className="text-xl text-ink-900">Sipariş özeti</h2>
           <ul className="mt-4 max-h-80 space-y-3 overflow-y-auto pr-1">
             {lines.map((l) => (
               <li key={`${l.slug}-${l.variantId}`} className="flex items-center gap-3">

@@ -27,7 +27,7 @@ export function PaymentResult({ status }: { status: "success" | "failed" }) {
         <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-100 text-red-600">
           <XCircle className="h-10 w-10" />
         </span>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight text-ink-900">Ödeme tamamlanamadı</h1>
+        <h1 className="mt-5 text-4xl tracking-tight text-ink-900">Ödeme tamamlanamadı</h1>
         <p className="mt-3 text-ink-700">
           Kartınızdan tahsilat yapılmadı. Sepetiniz korunuyor; tekrar deneyebilir veya Havale/EFT ile ödeyebilirsiniz.
         </p>
@@ -52,7 +52,7 @@ export function PaymentResult({ status }: { status: "success" | "failed" }) {
         <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-green-600">
           <CheckCircle2 className="h-10 w-10" />
         </span>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight text-ink-900">Ödemeniz alındı, teşekkürler!</h1>
+        <h1 className="mt-5 text-4xl tracking-tight text-ink-900">Ödemeniz alındı, teşekkürler!</h1>
         {order ? (
           <p className="mt-3 text-ink-700">
             Sipariş numaranız: <span className="font-mono text-lg font-bold text-ink-900">{order.orderNo}</span> ·{" "}
@@ -71,7 +71,7 @@ export function PaymentResult({ status }: { status: "success" | "failed" }) {
 
       {order && (
         <div className="mt-8 rounded-xl border border-ink-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-ink-900">Sipariş detayı</h2>
+          <h2 className="text-xl text-ink-900">Sipariş detayı</h2>
           <ul className="mt-4 divide-y divide-ink-200">
             {order.lines.map((l) => (
               <li key={`${l.productSlug}-${l.variantId}`} className="flex items-center justify-between gap-4 py-3 text-sm">

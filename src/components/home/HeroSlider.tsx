@@ -166,7 +166,7 @@ export function HeroSlider() {
           <p className={`hero-in flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] ${s.accent}`} style={{ animationDelay: "60ms" }}>
             <span className="inline-block h-px w-7 bg-current" /> {s.kicker}
           </p>
-          <h2 className="hero-in mt-2.5 text-[1.7rem] font-extrabold leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)] sm:text-[2.6rem] lg:text-[3.1rem]" style={{ animationDelay: "160ms" }}>
+          <h2 className="hero-in mt-2.5 text-[1.7rem] leading-[1.08] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)] sm:text-[2.6rem] lg:text-[3.1rem]" style={{ animationDelay: "160ms" }}>
             {s.title}
           </h2>
           <p className="hero-in mt-3 max-w-[520px] text-[0.85rem] leading-relaxed text-white/85 sm:mt-4 sm:text-base" style={{ animationDelay: "260ms" }}>
@@ -180,11 +180,11 @@ export function HeroSlider() {
             ))}
           </ul>
           <div className="hero-in mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3" style={{ animationDelay: "420ms" }}>
-            <Link href={s.cta.href} className={`inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-bold shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition ${s.ctaCls}`}>
+            <Link href={s.cta.href} className={`inline-flex h-11 items-center gap-2 rounded-full px-6 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition ${s.ctaCls}`}>
               {s.cta.label} <ArrowRight className="size-4" />
             </Link>
             {s.alt2 && (
-              <Link href={s.alt2.href} className="inline-flex h-11 items-center gap-1 rounded-lg border border-white/25 px-4 text-sm font-semibold text-white/90 backdrop-blur-sm transition hover:bg-white/10">
+              <Link href={s.alt2.href} className="inline-flex h-11 items-center gap-1 rounded-full border border-white/25 px-5 text-sm font-medium text-white/90 backdrop-blur-sm transition hover:bg-white/10">
                 {s.alt2.label} <ChevronRight className="size-4" />
               </Link>
             )}

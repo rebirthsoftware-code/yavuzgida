@@ -13,7 +13,7 @@ export async function BlendPromo() {
       <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">{tx("blend.kicker")}</p>
-          <h2 className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{tx("blend.title")}</h2>
+          <h2 className="mt-2 text-2xl leading-tight sm:text-3xl">{tx("blend.title")}</h2>
           <p className="mt-3 max-w-xl text-sm text-white/80 sm:text-base">
             {tx("blend.text")}
           </p>
@@ -28,7 +28,7 @@ export async function BlendPromo() {
               <Flame className="size-4 text-gold-400" /> {tx("blend.b3")}
             </li>
           </ul>
-          <Link href="/ozel-harman" className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-bold text-coal-950 hover:brightness-105">
+          <Link href="/ozel-harman" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-coal-950 hover:brightness-105">
             {tx("blend.cta")} <ArrowRight className="size-4" />
           </Link>
         </div>

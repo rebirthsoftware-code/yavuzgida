@@ -50,7 +50,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
           e.preventDefault();
           if (q.trim()) go(`${base}/urunler?q=${encodeURIComponent(q.trim())}`);
         }}
-        className="flex h-11 overflow-hidden rounded-lg border-2 border-gold-500 bg-white"
+        className="flex h-11 items-center rounded-full border border-ink-200 bg-paper-50 pl-1 pr-1 transition focus-within:border-brand-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-100"
       >
         <input
           value={q}
@@ -60,11 +60,11 @@ export function SearchBox({ className = "" }: { className?: string }) {
           }}
           onFocus={() => setOpen(true)}
           placeholder="Şurup, sos, püre, kahve… ne arıyorsunuz?"
-          className="h-full flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-ink-400"
+          className="h-full min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-ink-400"
           aria-label="Ara"
         />
-        <button type="submit" aria-label="Ara" className="bg-gold grid w-14 place-items-center text-coal-950 hover:brightness-105">
-          <Search className="size-5" />
+        <button type="submit" aria-label="Ara" className="bg-gold grid size-9 shrink-0 place-items-center rounded-full text-coal-950 transition hover:brightness-105">
+          <Search className="size-[1.05rem]" />
         </button>
       </form>
 

@@ -54,7 +54,7 @@ export async function Footer() {
 
       <div className="mx-auto grid max-w-[1320px] gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]">
         <div>
-          <Logo size="lg" />
+          <Logo size="lg" tone="dark" />
           <p className="mt-3 text-sm leading-relaxed text-ink-400"><TextValue k="footer.about" /></p>
           <div className="mt-4 flex gap-2">
             <ConfigLink kind="instagram" className="grid size-9 place-items-center rounded-full bg-white/5 text-ink-300 hover:bg-white/10 hover:text-gold-400">

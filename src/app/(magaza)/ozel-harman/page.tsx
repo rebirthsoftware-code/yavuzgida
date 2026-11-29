@@ -16,7 +16,7 @@ export default function Page() {
         <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Private label · Espresso</p>
-            <h1 className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">Kendi markanızla espresso harmanı oluşturun</h1>
+            <h1 className="mt-2 text-2xl leading-tight sm:text-3xl">Kendi markanızla espresso harmanı oluşturun</h1>
             <p className="mt-3 max-w-xl text-sm text-white/80">
               Kafenizde kendi adınızla satacağınız espressonun içeriğini siz belirleyin. Orijin oranlarını ayarlayın, kavurma ve öğütümü seçin, markanızı yazın. Yavuz Gıda siparişinize özel kavursun, markanızın adıyla valfli poşete paketleyip göndersin.
             </p>

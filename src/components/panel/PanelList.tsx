@@ -46,7 +46,7 @@ export function PanelList() {
         <span className="grid size-20 place-items-center rounded-full bg-gold-100 text-gold-600">
           <ClipboardList className="size-9" />
         </span>
-        <h2 className="mt-5 text-xl font-bold text-ink-900">Sipariş listeniz boş</h2>
+        <h2 className="mt-5 text-xl text-ink-900">Sipariş listeniz boş</h2>
         <p className="mt-1 text-sm text-ink-500">Katalogdan ürünleri seçip “Listeye Ekle” deyin; listeniz burada oluşsun.</p>
         <ButtonLink href="/panel/urunler" className="mt-6">
           Kataloğa Git <ArrowRight className="size-4" />
@@ -99,7 +99,7 @@ export function PanelList() {
       </div>
 
       <aside className="rounded-lg border border-ink-200 bg-white p-4 lg:sticky lg:top-[9.5rem]">
-        <h2 className="text-base font-bold text-ink-900">Siparişi Onayla</h2>
+        <h2 className="text-base text-ink-900">Siparişi Onayla</h2>
         <p className="mt-1 text-xs text-ink-500">Onayladığınızda sipariş fişiniz oluşturulur; WhatsApp ile Yavuz Gıda&apos;ya iletebilir, PDF olarak kaydedebilirsiniz.</p>
         <div className="mt-3 space-y-3">
           <Field label="Firma / Kafe adı">
@@ -115,7 +115,7 @@ export function PanelList() {
             <textarea className={`${inputCls} h-20 py-2`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Teslimat günü, özel istek…" />
           </Field>
         </div>
-        <button onClick={confirm} disabled={!formOk || busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 text-base font-bold text-coal-950 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-ink-300">
+        <button onClick={confirm} disabled={!formOk || busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-500 text-base font-bold text-coal-950 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-ink-300">
           {busy ? <Loader2 className="size-5 animate-spin" /> : <ClipboardList className="size-5" />}
           {busy ? "Oluşturuluyor…" : "Siparişi Onayla"}
         </button>

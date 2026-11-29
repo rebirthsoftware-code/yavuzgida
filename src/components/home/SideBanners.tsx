@@ -13,7 +13,6 @@ export function SideBanners() {
             Panele gir <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
           </p>
         </div>
-        <span className="absolute -bottom-10 -right-10 size-32 rounded-full bg-gold-500/20" />
       </Link>
       <Link href="/teslimat-ve-kargo" className="group relative flex min-h-[120px] flex-col justify-between overflow-hidden rounded-xl border border-brand-200 bg-brand-50 p-4 text-ink-900">
         <Truck className="size-6 text-brand-800" />
@@ -24,7 +23,6 @@ export function SideBanners() {
             Detaylar <ArrowRight className="size-3 transition group-hover:translate-x-0.5" />
           </p>
         </div>
-        <span className="absolute -bottom-10 -right-10 size-32 rounded-full bg-brand-200/50" />
       </Link>
     </div>
   );

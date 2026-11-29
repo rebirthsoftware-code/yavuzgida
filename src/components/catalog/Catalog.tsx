@@ -292,7 +292,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           </div>
           <div className="flex-1 overflow-y-auto px-4">{sidebar}</div>
           <div className="border-t border-ink-100 p-3">
-            <button onClick={() => setDrawer(false)} className="h-11 w-full rounded-lg bg-brand-500 font-semibold text-coal-950">
+            <button onClick={() => setDrawer(false)} className="h-11 w-full rounded-full bg-brand-500 font-semibold text-coal-950">
               {filtered.length} ürünü göster
             </button>
           </div>
@@ -355,7 +355,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
             <Search className="size-8 text-ink-300" />
             <p className="mt-3 text-lg font-bold text-ink-900">Aradığınız kriterlere uygun ürün bulunamadı</p>
             <p className="mt-1 text-sm text-ink-500">Filtreleri gevşetmeyi veya farklı bir arama denemeyi deneyin.</p>
-            <button onClick={() => router.push(pathname)} className="mt-4 h-10 rounded-lg bg-brand-500 px-4 text-sm font-semibold text-coal-950">
+            <button onClick={() => router.push(pathname)} className="mt-4 h-10 rounded-full bg-brand-500 px-4 text-sm font-semibold text-coal-950">
               Filtreleri Temizle
             </button>
           </div>

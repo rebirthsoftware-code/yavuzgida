@@ -45,10 +45,17 @@
   --color-red-100: #fbe7e3;
   --color-star: #e0a526;
 
+  /* Yazı ağırlıkları: arayüz genelinde bir kademe daha hafif (Inter değişken yazı tipi) */
+  --font-weight-medium: 480;
+  --font-weight-semibold: 540;
+  --font-weight-bold: 610;
+  --font-weight-extrabold: 660;
+  --font-weight-black: 720;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
-  --shadow-card: 0 1px 2px rgb(46 32 12 / 0.07);
+  --shadow-card: 0 1px 2px rgb(46 32 12 / 0.05);
   --shadow-hover: 0 10px 28px -12px rgb(46 32 12 / 0.28);
   --shadow-menu: 0 16px 40px -16px rgb(46 32 12 / 0.32);
 
@@ -87,18 +94,21 @@ body {
 
 h1, h2, h3 {
   letter-spacing: -0.015em;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
+}
+b, strong {
+  font-weight: var(--font-weight-bold);
 }
 /* Başlıklar: serif vitrin yazısı (yönetim paneli hariç) */
 h1, h2, .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.018em;
   font-variant-numeric: lining-nums;
 }
 .ui-plain h1, .ui-plain h2 {
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.015em;
 }
 

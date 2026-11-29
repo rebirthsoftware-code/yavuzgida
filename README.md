@@ -21,6 +21,7 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 - **Ürün görselleri:** fotoğraf gelene kadar `PackArt` her ürün için ambalaj tipine (çuval, poşet, şişe, kavanoz, teneke, kutu, karton) göre SVG "packshot" üretir; marka ve ürün adı etiketin üzerinde yazar. Fotoğraf eklenince `ProductImage` otomatik fotoğrafı gösterir.
 - **Renkler:** logo altını, espresso siyahı ve sıcak fildişi. `brand-*` altın ölçeği (500–600 dolu zemin, üstünde koyu metin; 700–800 açık zeminde metin/bağlantı), `gold-*` koyu zemin üstü altın, `coal-*` sıcak siyah (başlık, footer, koyu kartlar), `ink-*` sıcak nötr metin ve çizgiler, `paper-50/100` fildişi sayfa zemini; yeşil ve kırmızı yalnızca durum bildirimi içindir. Tanımlar `src/app/globals.css` içindeki `@theme` bloğunda. Başlıklar (`h1`, `h2`, `.font-display`) Fraunces serif, arayüz metni Inter; yönetim paneli `.ui-plain` ile düz yazı kullanır. Ürün fotoğrafları `.product-stage` fildişi sahnede `mix-blend-multiply` ile gösterilir (beyaz fotoğraf zemini sayfaya karışır).
 - **Yazı tipi:** Inter (arayüz) + Fraunces (başlıklar), `next/font/google`.
+- **Başlık (üst kısım):** açık zemin — en üstte ince altın çizgi, krem bağlantı şeridi, beyaz ana satır ve kategori çubuğu. Açık zeminde `public/brand/logo-light.png` (koyu altın) kullanılır; `node scripts/logo-light.mjs public/brand/logo.png public/brand/logo-light.png 560` ile özgün logodan üretilir. Koyu altbilgide özgün `logo-sm.png` kalır (`<Logo tone="dark" />`).
 
 ## Mağaza, anlaşmalı müşteri paneli ve özel harman
 

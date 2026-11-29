@@ -76,7 +76,7 @@ export function PanelOrderSheet() {
         <span className="grid size-20 place-items-center rounded-full bg-gold-100 text-gold-600">
           <Loader2 className="size-9 animate-spin" />
         </span>
-        <h1 className="mt-5 text-2xl font-extrabold text-ink-900">Siparişiniz oluşturuluyor…</h1>
+        <h1 className="mt-5 text-2xl text-ink-900">Siparişiniz oluşturuluyor…</h1>
         <p className="mt-1 text-sm text-ink-500">{step}</p>
       </div>
     );
@@ -85,7 +85,7 @@ export function PanelOrderSheet() {
   if (!order) {
     return (
       <div className="rounded-lg border border-ink-200 bg-white p-10 text-center">
-        <h1 className="text-xl font-bold text-ink-900">Sipariş fişi bulunamadı</h1>
+        <h1 className="text-xl text-ink-900">Sipariş fişi bulunamadı</h1>
         <p className="mt-1 text-sm text-ink-500">Bu cihazda kayıtlı bir fiş yok veya bağlantı eksik.</p>
         {history.length > 0 && (
           <ul className="mx-auto mt-5 max-w-sm divide-y divide-ink-100 rounded-lg border border-ink-200 text-left text-sm">
@@ -99,7 +99,7 @@ export function PanelOrderSheet() {
             ))}
           </ul>
         )}
-        <Link href="/panel/urunler" className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-bold text-coal-950">
+        <Link href="/panel/urunler" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-brand-500 px-5 text-sm font-bold text-coal-950">
           Kataloğa dön <ArrowRight className="size-4" />
         </Link>
       </div>

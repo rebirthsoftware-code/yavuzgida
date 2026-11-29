@@ -17,10 +17,10 @@ export default async function PanelHome() {
         <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">{tx("panel.kicker")}</p>
-            <h1 className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{tx("panel.title")}</h1>
+            <h1 className="mt-2 text-2xl leading-tight sm:text-3xl">{tx("panel.title")}</h1>
             <p className="mt-3 max-w-xl text-sm text-white/75">{tx("panel.text")}</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Link href="/panel/urunler" className="inline-flex h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-bold text-coal-950 hover:brightness-105">
+              <Link href="/panel/urunler" className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-coal-950 hover:brightness-105">
                 Kataloğa git <ArrowRight className="size-4" />
               </Link>
               <Link href="/panel/sepet" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/20 px-5 text-sm font-semibold text-white hover:bg-white/10">

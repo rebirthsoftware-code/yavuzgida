@@ -42,7 +42,7 @@ export function CartPage() {
         <span className="grid size-20 place-items-center rounded-full bg-brand-50 text-brand-600">
           {showPrices ? <ShoppingCart className="size-9" /> : <ClipboardList className="size-9" />}
         </span>
-        <h2 className="mt-5 text-xl font-bold text-ink-900">{showPrices ? "Sepetinizde ürün bulunmamaktadır" : "Sipariş listeniz boş"}</h2>
+        <h2 className="mt-5 text-xl text-ink-900">{showPrices ? "Sepetinizde ürün bulunmamaktadır" : "Sipariş listeniz boş"}</h2>
         <p className="mt-1 text-sm text-ink-500">Şurup, sos, püre, kahve ve çay çeşitleri arasından seçim yapın.</p>
         <ButtonLink href="/urunler" className="mt-6">
           {showPrices ? "Alışverişe Başla" : "Kataloğa Git"} <ArrowRight className="size-4" />
@@ -135,7 +135,7 @@ export function CartPage() {
         {showPrices ? (
           <>
             <div className="rounded-lg border border-ink-200 bg-white p-4">
-              <h2 className="text-base font-bold text-ink-900">Sipariş Özeti</h2>
+              <h2 className="text-base text-ink-900">Sipariş Özeti</h2>
               <dl className="mt-3 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-ink-600">Ürünler ({count})</dt>
@@ -180,7 +180,7 @@ export function CartPage() {
           </>
         ) : (
           <div className="rounded-lg border border-ink-200 bg-white p-4">
-            <h2 className="text-base font-bold text-ink-900">Listeyi WhatsApp&apos;tan Gönder</h2>
+            <h2 className="text-base text-ink-900">Listeyi WhatsApp&apos;tan Gönder</h2>
             <p className="mt-1 text-xs text-ink-500">Bilgilerinizi girin; onayladığınızda WhatsApp açılır ve liste hazır mesaj olarak Yavuz Gıda&apos;ya iletilir.</p>
             <div className="mt-3 space-y-3">
               <Field label="Firma / Kafe adı">
