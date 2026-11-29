@@ -155,7 +155,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
   if (rated) chips.push({ label: "4 yıldız ve üzeri", onClear: () => setParams({ puan: null }) });
   if (freeShip) chips.push({ label: "Kargo bedava", onClear: () => setParams({ kargo: null }) });
 
-  const check = "size-4 rounded border-ink-300 accent-orange-500";
+  const check = "size-4 rounded border-ink-300 accent-brand-600";
 
   const sidebar = (
     <div className="divide-y divide-ink-100 text-sm">
@@ -165,7 +165,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           <ul className="space-y-1">
             {catOptions.map((c) => (
               <li key={c.slug}>
-                <button onClick={() => setParams({ kategori: c.slug === cat ? null : c.slug, alt: null })} className={`flex w-full items-center justify-between rounded px-1 py-1 text-left hover:text-orange-600 ${c.slug === cat ? "font-bold text-orange-600" : "text-ink-700"}`}>
+                <button onClick={() => setParams({ kategori: c.slug === cat ? null : c.slug, alt: null })} className={`flex w-full items-center justify-between rounded px-1 py-1 text-left hover:text-brand-700 ${c.slug === cat ? "font-bold text-brand-700" : "text-ink-700"}`}>
                   {c.name}
                   <span className="text-xs text-ink-400">({c.count})</span>
                 </button>
@@ -175,13 +175,13 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
         ) : (
           <ul className="space-y-1">
             <li>
-              <Link href={`${linkBase}/kategori/${cat}`} className={`block rounded px-1 py-1 ${!sub ? "font-bold text-orange-600" : "text-ink-700 hover:text-orange-600"}`}>
+              <Link href={`${linkBase}/kategori/${cat}`} className={`block rounded px-1 py-1 ${!sub ? "font-bold text-brand-700" : "text-ink-700 hover:text-brand-700"}`}>
                 Tüm {categoryMap[cat]?.name}
               </Link>
             </li>
             {subOptions.map((s) => (
               <li key={s.slug}>
-                <Link href={`${linkBase}/kategori/${cat}/${s.slug}`} className={`flex items-center justify-between rounded px-1 py-1 ${s.slug === sub ? "font-bold text-orange-600" : "text-ink-700 hover:text-orange-600"}`}>
+                <Link href={`${linkBase}/kategori/${cat}/${s.slug}`} className={`flex items-center justify-between rounded px-1 py-1 ${s.slug === sub ? "font-bold text-brand-700" : "text-ink-700 hover:text-brand-700"}`}>
                   {s.name}
                   <span className="text-xs text-ink-400">({s.count})</span>
                 </Link>
@@ -194,7 +194,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
       <Group title="Marka" open>
         <div className="relative mb-2">
           <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-400" />
-          <input value={brandQ} onChange={(e) => setBrandQ(e.target.value)} placeholder="Marka ara" className="h-9 w-full rounded-md border border-ink-200 pl-8 pr-2 text-sm outline-none focus:border-orange-500" />
+          <input value={brandQ} onChange={(e) => setBrandQ(e.target.value)} placeholder="Marka ara" className="h-9 w-full rounded-md border border-ink-200 pl-8 pr-2 text-sm outline-none focus:border-brand-500" />
         </div>
         <ul className="max-h-52 space-y-1 overflow-y-auto pr-1">
           {brandOptions
@@ -292,7 +292,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           </div>
           <div className="flex-1 overflow-y-auto px-4">{sidebar}</div>
           <div className="border-t border-ink-100 p-3">
-            <button onClick={() => setDrawer(false)} className="h-11 w-full rounded-lg bg-orange-500 font-semibold text-white">
+            <button onClick={() => setDrawer(false)} className="h-11 w-full rounded-lg bg-brand-500 font-semibold text-coal-950">
               {filtered.length} ürünü göster
             </button>
           </div>
@@ -304,7 +304,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
         <div className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-2.5 py-2 sm:px-3 lg:flex-wrap">
           <button onClick={() => setDrawer(true)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-ink-200 px-3 text-sm font-semibold lg:hidden">
             <SlidersHorizontal className="size-4" /> Filtrele
-            {chips.length > 0 && <span className="rounded-full bg-orange-500 px-1.5 text-[0.65rem] text-white">{chips.length}</span>}
+            {chips.length > 0 && <span className="rounded-full bg-brand-500 px-1.5 text-[0.65rem] text-coal-950">{chips.length}</span>}
           </button>
           <div className="hidden items-center gap-1.5 lg:flex">
             {[
@@ -316,7 +316,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
               const on = k === "etiket" ? tags.includes(v as ProductTag) : sp.get(k) === v;
               const toggle = () => (k === "etiket" ? setParams({ etiket: on ? tags.filter((x) => x !== v) : [...tags, v] }) : setParams({ [k]: on ? null : v }));
               return (
-                <button key={l} onClick={toggle} className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${on ? "border-orange-500 bg-orange-50 text-orange-600" : "border-ink-200 text-ink-700 hover:border-orange-400"}`}>
+                <button key={l} onClick={toggle} className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${on ? "border-brand-500 bg-brand-50 text-brand-700" : "border-ink-200 text-ink-700 hover:border-brand-400"}`}>
                   {l}
                 </button>
               );
@@ -326,7 +326,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
             <b className="text-ink-900">{filtered.length}</b> ürün
           </p>
           <div className="relative min-w-0 max-w-[10.5rem] sm:max-w-none">
-            <select value={sort} onChange={(e) => setParams({ sirala: e.target.value === "populer" ? null : e.target.value })} className="h-9 w-full appearance-none truncate rounded-md border border-ink-200 bg-white pl-3 pr-8 text-sm font-medium outline-none focus:border-orange-500">
+            <select value={sort} onChange={(e) => setParams({ sirala: e.target.value === "populer" ? null : e.target.value })} className="h-9 w-full appearance-none truncate rounded-md border border-ink-200 bg-white pl-3 pr-8 text-sm font-medium outline-none focus:border-brand-500">
               {SORTS.filter(([v]) => (showPrices || !v.startsWith("fiyat")) && (v !== "puan" || hasRatings) && v !== "cok-satan").map(([v, l]) => (
                 <option key={v} value={v}>
                   {l}
@@ -340,7 +340,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
         {chips.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {chips.map((c, i) => (
-              <button key={i} onClick={c.onClear} className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 py-0.5 pl-2.5 pr-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100">
+              <button key={i} onClick={c.onClear} className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 py-0.5 pl-2.5 pr-1.5 text-xs font-semibold text-brand-800 hover:bg-brand-100">
                 {c.label} <X className="size-3" />
               </button>
             ))}
@@ -355,7 +355,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
             <Search className="size-8 text-ink-300" />
             <p className="mt-3 text-lg font-bold text-ink-900">Aradığınız kriterlere uygun ürün bulunamadı</p>
             <p className="mt-1 text-sm text-ink-500">Filtreleri gevşetmeyi veya farklı bir arama denemeyi deneyin.</p>
-            <button onClick={() => router.push(pathname)} className="mt-4 h-10 rounded-lg bg-orange-500 px-4 text-sm font-semibold text-white">
+            <button onClick={() => router.push(pathname)} className="mt-4 h-10 rounded-lg bg-brand-500 px-4 text-sm font-semibold text-coal-950">
               Filtreleri Temizle
             </button>
           </div>
@@ -383,7 +383,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
                     …
                   </span>
                 ) : (
-                  <button key={n} onClick={() => { setParams({ sayfa: n === 1 ? null : String(n) }, false); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-current={n === current ? "page" : undefined} className={`grid size-9 place-items-center rounded-md border text-sm font-semibold ${n === current ? "border-orange-500 bg-orange-500 text-white" : "border-ink-200 bg-white text-ink-700 hover:border-orange-400"}`}>
+                  <button key={n} onClick={() => { setParams({ sayfa: n === 1 ? null : String(n) }, false); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-current={n === current ? "page" : undefined} className={`grid size-9 place-items-center rounded-md border text-sm font-semibold ${n === current ? "border-brand-500 bg-brand-500 text-coal-950" : "border-ink-200 bg-white text-ink-700 hover:border-brand-400"}`}>
                     {n}
                   </button>
                 ),
@@ -418,10 +418,10 @@ function PriceRange({ min, max, onApply }: { min: number; max: number; onApply: 
       }}
       className="mt-2 flex items-center gap-1.5"
     >
-      <input inputMode="numeric" value={a} onChange={(e) => setA(e.target.value)} placeholder="En az" className="h-8 w-full rounded-md border border-ink-200 px-2 text-xs outline-none focus:border-orange-500" />
+      <input inputMode="numeric" value={a} onChange={(e) => setA(e.target.value)} placeholder="En az" className="h-8 w-full rounded-md border border-ink-200 px-2 text-xs outline-none focus:border-brand-500" />
       <span className="text-ink-300">-</span>
-      <input inputMode="numeric" value={b} onChange={(e) => setB(e.target.value)} placeholder="En çok" className="h-8 w-full rounded-md border border-ink-200 px-2 text-xs outline-none focus:border-orange-500" />
-      <button type="submit" aria-label="Uygula" className="grid size-8 shrink-0 place-items-center rounded-md bg-orange-500 text-white">
+      <input inputMode="numeric" value={b} onChange={(e) => setB(e.target.value)} placeholder="En çok" className="h-8 w-full rounded-md border border-ink-200 px-2 text-xs outline-none focus:border-brand-500" />
+      <button type="submit" aria-label="Uygula" className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-500 text-coal-950">
         <Search className="size-3.5" />
       </button>
     </form>

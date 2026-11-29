@@ -89,12 +89,12 @@ export function ProductsView({ token }: { token: string }) {
               <Download className="size-4" /> CSV dışa aktar
             </a>
           )}
-          <button type="button" onClick={() => setCreating(true)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-orange-500 px-4 text-sm font-bold text-white hover:bg-orange-600">
+          <button type="button" onClick={() => setCreating(true)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-bold text-coal-950 hover:bg-brand-600">
             <Plus className="size-4" /> Yeni ürün
           </button>
         </div>
       </div>
-      {importMsg && <p className="rounded-lg bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800">{importMsg}</p>}
+      {importMsg && <p className="rounded-lg bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-800">{importMsg}</p>}
       <p className="text-[0.7rem] text-ink-500">
         CSV sütunları: <code className="rounded bg-paper-100 px-1">slug; marka; urun_adi; kategori; alt_kategori; varyant_id; varyant; fiyat; eski_fiyat; stok; stok_kodu; miktar; birim; koli_ici; etiketler; gorsel; kisa_aciklama; aciklama; gizli</code> — her satır bir varyant, aynı slug satırları tek ürün. Mevcut ürünlerde boş hücreler değiştirilmez.
       </p>
@@ -275,7 +275,7 @@ function Badges({ p }: { p: AdminProduct }) {
       {p.panelOnly && <span className="rounded bg-coal-900 px-1.5 py-0.5 text-[0.62rem] font-bold text-gold-400">Yalnızca panel</span>}
       {p.variants.every((v) => !(v.price > 0)) && <span className="rounded bg-paper-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-ink-600">Fiyat sorunuz</span>}
       {p.custom && <span className="rounded bg-gold-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-gold-600">Eklenen</span>}
-      {!p.custom && p.patched && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.62rem] font-bold text-sky-700">Düzenlendi</span>}
+      {!p.custom && p.patched && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[0.62rem] font-bold text-brand-800">Düzenlendi</span>}
       {!p.variants.some((v) => v.inStock) && <span className="rounded bg-red-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-red-600">Stok yok</span>}
     </>
   );
@@ -442,7 +442,7 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
               {TAGS.map((t) => {
                 const on = draft.tags.includes(t.v);
                 return (
-                  <button key={t.v} type="button" onClick={() => set("tags", on ? draft.tags.filter((x) => x !== t.v) : [...draft.tags, t.v])} className={cn("rounded-full border px-3 py-1 text-xs font-semibold", on ? "border-orange-500 bg-orange-50 text-orange-700" : "border-ink-200 hover:border-ink-900")}>
+                  <button key={t.v} type="button" onClick={() => set("tags", on ? draft.tags.filter((x) => x !== t.v) : [...draft.tags, t.v])} className={cn("rounded-full border px-3 py-1 text-xs font-semibold", on ? "border-brand-500 bg-brand-50 text-brand-800" : "border-ink-200 hover:border-ink-900")}>
                     {t.l}
                   </button>
                 );

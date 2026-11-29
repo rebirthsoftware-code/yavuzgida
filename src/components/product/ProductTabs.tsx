@@ -12,7 +12,7 @@ export function ProductTabs({ product: p }: { product: Product }) {
     <div className="rounded-lg border border-ink-200 bg-white">
       <div className="flex overflow-x-auto border-b border-ink-100 no-scrollbar">
         {tabs.map((x, i) => (
-          <button key={x} onClick={() => setT(i)} className={`shrink-0 px-5 py-3 text-sm font-semibold transition ${i === t ? "border-b-2 border-orange-500 text-orange-600" : "text-ink-600 hover:text-ink-900"}`}>
+          <button key={x} onClick={() => setT(i)} className={`shrink-0 px-5 py-3 text-sm font-semibold transition ${i === t ? "border-b-2 border-brand-500 text-brand-700" : "text-ink-600 hover:text-ink-900"}`}>
             {x}
           </button>
         ))}

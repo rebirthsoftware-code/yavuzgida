@@ -24,8 +24,8 @@ export const statusLabels: Record<OrderStatus, string> = {
 };
 
 export const statusTone: Record<OrderStatus, string> = {
-  "odeme-bekliyor": "bg-orange-100 text-ink-900",
-  beklemede: "bg-orange-100 text-ink-900",
+  "odeme-bekliyor": "bg-brand-100 text-ink-900",
+  beklemede: "bg-brand-100 text-ink-900",
   onaylandi: "bg-green-100 text-green-600",
   hazirlaniyor: "bg-[#e3ecf7] text-[#2a5a9a]",
   kargolandi: "bg-[#efe3f7] text-[#6a3a9a]",
@@ -96,7 +96,7 @@ export const panelStatusLabels: Record<PanelStatus, string> = {
 };
 
 export const panelStatusTone: Record<PanelStatus, string> = {
-  yeni: "bg-orange-100 text-orange-700",
+  yeni: "bg-brand-100 text-brand-800",
   onaylandi: "bg-green-100 text-green-600",
   hazirlaniyor: "bg-[#e3ecf7] text-[#2a5a9a]",
   "teslim-edildi": "bg-ink-900 text-white",

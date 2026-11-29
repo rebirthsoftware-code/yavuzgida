@@ -73,7 +73,7 @@ export function PanelList() {
                 <ProductThumb art={it.art} hue={it.hue} name={it.name} brand={it.brand} image={it.image} className="h-[80%]" />
               </Link>
               <div className="min-w-0">
-                <Link href={`/panel/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-orange-600">
+                <Link href={`/panel/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-brand-700">
                   <b className="text-ink-900">{it.brand}</b> {it.name} {it.variantLabel}
                 </Link>
                 {it.custom && <p className="mt-0.5 text-xs text-ink-600">{it.custom}</p>}
@@ -81,11 +81,11 @@ export function PanelList() {
               </div>
               <div className="col-start-2 flex items-center sm:col-start-auto">
                 <div className="flex h-9 items-center rounded-md border border-ink-200">
-                  <button aria-label="Azalt" onClick={() => setQty(it.slug, it.variantId, it.qty - 1)} className="grid size-9 place-items-center text-orange-600 hover:bg-paper-100">
+                  <button aria-label="Azalt" onClick={() => setQty(it.slug, it.variantId, it.qty - 1)} className="grid size-9 place-items-center text-brand-700 hover:bg-paper-100">
                     {it.qty <= 1 ? <Trash2 className="size-4" /> : <Minus className="size-4" />}
                   </button>
                   <span className="w-9 text-center text-sm font-bold">{it.qty}</span>
-                  <button aria-label="Artır" onClick={() => setQty(it.slug, it.variantId, it.qty + 1)} className="grid size-9 place-items-center text-orange-600 hover:bg-paper-100">
+                  <button aria-label="Artır" onClick={() => setQty(it.slug, it.variantId, it.qty + 1)} className="grid size-9 place-items-center text-brand-700 hover:bg-paper-100">
                     <Plus className="size-4" />
                   </button>
                 </div>
@@ -115,7 +115,7 @@ export function PanelList() {
             <textarea className={`${inputCls} h-20 py-2`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Teslimat günü, özel istek…" />
           </Field>
         </div>
-        <button onClick={confirm} disabled={!formOk || busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-orange-500 text-base font-bold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-ink-300">
+        <button onClick={confirm} disabled={!formOk || busy} className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 text-base font-bold text-coal-950 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-ink-300">
           {busy ? <Loader2 className="size-5 animate-spin" /> : <ClipboardList className="size-5" />}
           {busy ? "Oluşturuluyor…" : "Siparişi Onayla"}
         </button>

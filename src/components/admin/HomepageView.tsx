@@ -18,14 +18,14 @@ const BUILTIN_IMAGES = [
 ];
 const ACCENTS: { v: HeroAccent; l: string }[] = [
   { v: "gold", l: "Altın" },
-  { v: "orange", l: "Turuncu" },
+  { v: "orange", l: "Koyu altın" },
   { v: "pink", l: "Pembe" },
-  { v: "sky", l: "Mavi" },
+  { v: "sky", l: "Açık altın (beyaz düğme)" },
 ];
 const STYLES: { v: TileStyle; l: string }[] = [
-  { v: "green", l: "Yeşil" },
-  { v: "orange", l: "Turuncu" },
-  { v: "blue", l: "Mavi" },
+  { v: "green", l: "Koyu yeşil" },
+  { v: "orange", l: "Altın" },
+  { v: "blue", l: "Kahve" },
   { v: "coal", l: "Siyah" },
   { v: "white", l: "Beyaz" },
 ];

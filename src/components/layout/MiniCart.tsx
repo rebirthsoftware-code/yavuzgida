@@ -39,7 +39,7 @@ export function MiniCart() {
       <Link href="/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${open ? "border-gold-500 bg-white/10 text-gold-400" : "border-transparent text-white hover:border-white/15"}`}>
         <span className="relative">
           <ShoppingCart className="size-5 text-gold-400" />
-          {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-orange-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-white">{count}</span>}
+          {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-brand-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-coal-950">{count}</span>}
         </span>
         <span className="hidden lg:block">{showPrices ? "Sepetim" : "Listem"}</span>
       </Link>
@@ -66,7 +66,7 @@ export function MiniCart() {
                     <span className="block text-[0.7rem] text-ink-500">
                       {it.variantLabel} · Adet: {it.qty}
                     </span>
-                    {showPrices && <span className="block text-sm font-bold text-orange-600">{formatPrice(it.price * it.qty)}</span>}
+                    {showPrices && <span className="block text-sm font-bold text-brand-700">{formatPrice(it.price * it.qty)}</span>}
                   </span>
                   <button onClick={() => remove(it.slug, it.variantId)} aria-label="Kaldır" className="grid size-8 place-items-center rounded-md text-ink-400 hover:bg-paper-100 hover:text-red-600">
                     <Trash2 className="size-4" />

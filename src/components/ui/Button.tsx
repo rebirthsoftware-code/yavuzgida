@@ -5,12 +5,12 @@ type Variant = "primary" | "secondary" | "outline" | "ghost" | "white";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985]";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985]";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-orange-500 text-white hover:bg-orange-600",
-  secondary: "bg-navy-900 text-white hover:bg-navy-800",
-  outline: "border border-orange-500 bg-white text-orange-600 hover:bg-orange-50",
+  primary: "bg-brand-500 text-coal-950 hover:bg-brand-600",
+  secondary: "bg-coal-900 text-white hover:bg-coal-800",
+  outline: "border border-brand-500 bg-white text-brand-700 hover:bg-brand-50",
   ghost: "text-ink-700 hover:bg-paper-100",
   white: "bg-white text-ink-900 shadow-card hover:bg-paper-100",
 };

@@ -30,9 +30,9 @@ type Slide = {
 
 const ACCENT: Record<HeroAccent, { text: string; cta: string }> = {
   gold: { text: "text-gold-400", cta: "bg-gold text-coal-950 hover:brightness-105" },
-  orange: { text: "text-orange-400", cta: "bg-orange-500 text-white hover:bg-orange-600" },
+  orange: { text: "text-brand-400", cta: "bg-brand-500 text-coal-950 hover:bg-brand-600" },
   pink: { text: "text-pink-300", cta: "bg-white text-ink-900 hover:bg-pink-50" },
-  sky: { text: "text-sky-300", cta: "bg-white text-ink-900 hover:bg-sky-50" },
+  sky: { text: "text-gold-300", cta: "bg-white text-ink-900 hover:bg-brand-50" },
 };
 const ICONS: Record<string, ReactNode> = {
   kahve: <Coffee className="size-4" />,

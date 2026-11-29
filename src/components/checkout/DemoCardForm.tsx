@@ -48,7 +48,7 @@ export function DemoCardForm({ order }: { order: OrderRecord }) {
         </span>
         <span className="font-mono">{order.orderNo}</span>
       </div>
-      <div className="flex items-start gap-3 bg-orange-100/30 px-5 py-3 text-xs text-ink-800">
+      <div className="flex items-start gap-3 bg-brand-100/30 px-5 py-3 text-xs text-ink-800">
         <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           <span className="font-bold">DEMO MODU.</span> PayTR sanal POS henüz bağlanmadı; bu ekran ödeme akışını simüle eder. Kart bilgileri hiçbir yere gönderilmez, kartınızdan para çekilmez. Sipariş yine sisteme düşer ve yönetim panelinde TEST etiketiyle görünür.

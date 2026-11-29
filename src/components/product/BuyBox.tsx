@@ -66,7 +66,7 @@ export function BuyBox({ product }: { product: Product }) {
           {pct > 0 && <span className="rounded bg-red-600 px-2 py-1 text-sm font-extrabold text-white">%{pct}</span>}
           <div>
             {v.oldPrice && <p className="text-sm text-ink-400 line-through">{formatPrice(v.oldPrice)}</p>}
-            <p className={`text-3xl font-extrabold ${pct > 0 ? "text-orange-600" : "text-ink-900"}`}>{formatPrice(v.price)}</p>
+            <p className={`text-3xl font-extrabold ${pct > 0 ? "text-brand-700" : "text-ink-900"}`}>{formatPrice(v.price)}</p>
           </div>
           <p className="pb-1 text-xs text-ink-500">
             {unitPrice(v.price, v.amount, v.amountUnit)}
@@ -88,7 +88,7 @@ export function BuyBox({ product }: { product: Product }) {
               key={x.id}
               disabled={!x.inStock}
               onClick={() => setVid(x.id)}
-              className={`rounded-lg border-2 px-3 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${x.id === vid ? "border-orange-500 bg-orange-50" : "border-ink-200 bg-white hover:border-ink-400"}`}
+              className={`rounded-lg border-2 px-3 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${x.id === vid ? "border-brand-500 bg-brand-50" : "border-ink-200 bg-white hover:border-ink-400"}`}
             >
               <span className="block text-sm font-bold text-ink-900">{x.label}</span>
               {showPrices ? <span className="block text-xs text-ink-600">{priceOnRequest(x.price) ? "Fiyat sorunuz" : formatPrice(x.price)}</span> : x.caseQty ? <span className="block text-xs text-ink-600">Koli: {x.caseQty}</span> : null}
@@ -108,7 +108,7 @@ export function BuyBox({ product }: { product: Product }) {
             <Plus className="size-4" />
           </button>
         </div>
-        <button ref={inlineRef} onClick={addNow} disabled={!v.inStock} className={`inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg text-base font-bold text-white transition disabled:opacity-50 ${done ? "bg-green-600" : "bg-orange-500 hover:bg-orange-600"}`}>
+        <button ref={inlineRef} onClick={addNow} disabled={!v.inStock} className={`inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg text-base font-bold transition disabled:opacity-50 ${done ? "bg-green-600 text-white" : "bg-brand-500 text-coal-950 hover:bg-brand-600"}`}>
           {done ? <Check className="size-5" /> : <ShoppingCart className="size-5" />}
           {done ? (showPrices ? "Sepete Eklendi" : "Listeye Eklendi") : v.inStock ? (showPrices ? "Sepete Ekle" : "Listeye Ekle") : "Tükendi"}
         </button>
@@ -119,7 +119,7 @@ export function BuyBox({ product }: { product: Product }) {
             router.push("/odeme");
           }}
           disabled={!v.inStock}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-navy-900 px-5 text-base font-bold text-white hover:bg-navy-800 disabled:opacity-50"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-coal-900 px-5 text-base font-bold text-white hover:bg-coal-800 disabled:opacity-50"
         >
           <Zap className="size-4" /> Şimdi Al
         </button>
@@ -137,7 +137,7 @@ export function BuyBox({ product }: { product: Product }) {
               <p className="text-xs font-semibold leading-tight text-ink-800">Anlaşmalı fiyatınız geçerlidir</p>
             )}
           </div>
-          <button onClick={addNow} disabled={!v.inStock} className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-5 text-sm font-bold text-white transition disabled:opacity-50 ${done ? "bg-green-600" : "bg-orange-500"}`}>
+          <button onClick={addNow} disabled={!v.inStock} className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-5 text-sm font-bold transition disabled:opacity-50 ${done ? "bg-green-600 text-white" : "bg-brand-500 text-coal-950"}`}>
             {done ? <Check className="size-4" /> : <ShoppingCart className="size-4" />}
             {done ? "Eklendi" : v.inStock ? (showPrices ? "Sepete Ekle" : "Listeye Ekle") : "Tükendi"}
           </button>

@@ -15,7 +15,7 @@ export default async function Page() {
       <div className="grid gap-6 lg:grid-cols-3">
         {stats.map((s, i) => (
           <div key={i} className="rounded-lg border border-ink-200 bg-white p-6">
-            <p className="font-display text-4xl font-black text-orange-500">{s.n}</p>
+            <p className="font-display text-4xl font-black text-brand-600">{s.n}</p>
             <p className="mt-1 font-semibold">{s.t}</p>
             <p className="text-sm text-ink-500">{s.d}</p>
           </div>

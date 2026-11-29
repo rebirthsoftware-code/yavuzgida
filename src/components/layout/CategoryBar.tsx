@@ -11,15 +11,15 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
   const categories = useCategories();
   const [hover, setHover] = useState<string | null>(null);
   return (
-    <div className="relative border-t border-white/5 bg-white" onMouseLeave={() => setHover(null)}>
+    <div className="relative border-b border-ink-200/70 bg-white" onMouseLeave={() => setHover(null)}>
       <nav className="mx-auto flex max-w-[1320px] items-center gap-0 overflow-x-auto px-2 no-scrollbar sm:px-4">
         {hasDeals && (
-          <Link href="/urunler?etiket=indirim" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[0.85rem] font-bold text-orange-600 hover:bg-orange-50">
+          <Link href="/urunler?etiket=indirim" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[0.85rem] font-bold text-brand-700 hover:bg-brand-50">
             <Percent className="size-3.5" /> Fırsatlar
           </Link>
         )}
         <Link href="/urunler" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[0.85rem] font-bold text-ink-800 hover:bg-paper-100">
-          <Flame className="size-3.5 text-orange-500" /> Tüm Ürünler
+          <Flame className="size-3.5 text-brand-600" /> Tüm Ürünler
         </Link>
         <Link href="/ozel-harman" className="flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[0.85rem] font-bold text-gold-600 hover:bg-gold-100/40">
           <Coffee className="size-3.5" /> Özel Harman
@@ -29,7 +29,7 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
             key={c.slug}
             href={`/kategori/${c.slug}`}
             onMouseEnter={() => setHover(c.slug)}
-            className={`flex shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-2.5 text-[0.82rem] font-medium transition ${hover === c.slug ? "text-orange-600 shadow-[inset_0_-2px_0_#f27a1a]" : "text-ink-700 hover:text-orange-600"}`}
+            className={`flex shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-2.5 text-[0.82rem] font-medium transition ${hover === c.slug ? "text-brand-700 shadow-[inset_0_-2px_0_#bd8c30]" : "text-ink-700 hover:text-brand-700"}`}
           >
             {c.name}
             <ChevronDown className="hidden size-3 text-ink-300 2xl:block" />
@@ -54,13 +54,13 @@ export function CategoryBar({ counts, hasDeals = false }: { counts: Record<strin
                     </div>
                     <ul className="grid grid-cols-3 gap-x-6 gap-y-1.5 text-sm">
                       <li>
-                        <Link href={`/kategori/${c.slug}`} className="font-semibold text-orange-600 hover:underline">
+                        <Link href={`/kategori/${c.slug}`} className="font-semibold text-brand-700 hover:underline">
                           Tüm {c.name}
                         </Link>
                       </li>
                       {c.subcategories.map((s) => (
                         <li key={s.slug}>
-                          <Link href={`/kategori/${c.slug}/${s.slug}`} className="text-ink-700 hover:text-orange-600 hover:underline">
+                          <Link href={`/kategori/${c.slug}/${s.slug}`} className="text-ink-700 hover:text-brand-700 hover:underline">
                             {s.name}
                           </Link>
                         </li>

@@ -43,7 +43,7 @@ export function References({ compact = false }: { compact?: boolean }) {
               <span className="min-w-0">
                 <span className="flex items-center gap-1 truncate text-sm font-bold text-ink-900">
                   {r.name}
-                  <BadgeCheck className="size-3.5 shrink-0 text-sky-600" />
+                  <BadgeCheck className="size-3.5 shrink-0 text-brand-800" />
                 </span>
                 <span className="block truncate text-xs text-ink-500">{r.type}</span>
                 <span className="flex items-center gap-1 text-[0.7rem] text-ink-400">
@@ -56,7 +56,7 @@ export function References({ compact = false }: { compact?: boolean }) {
         </ul>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 bg-paper-50 px-4 py-3 text-sm">
           <p className="text-ink-600">{note}</p>
-          <Link href="/kurumsal" className="inline-flex items-center gap-1 font-semibold text-orange-600 hover:underline">
+          <Link href="/kurumsal" className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">
             Kurumsal teklif alın <ArrowRight className="size-4" />
           </Link>
         </div>

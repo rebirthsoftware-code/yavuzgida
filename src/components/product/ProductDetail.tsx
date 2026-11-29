@@ -57,7 +57,7 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
           <div className="flex items-start justify-between gap-3">
             <div>
               <h1 className="text-xl leading-snug text-ink-900 sm:text-2xl">
-                <Link href={`${base}/urunler?marka=${encodeURIComponent(p.brand)}`} className="text-orange-600 hover:underline">
+                <Link href={`${base}/urunler?marka=${encodeURIComponent(p.brand)}`} className="text-brand-700 hover:underline">
                   {p.brand}
                 </Link>{" "}
                 {p.name}
@@ -69,7 +69,7 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
                     <span className="text-xs text-ink-500">{p.reviews} Değerlendirme</span>
                   </>
                 )}
-                {p.sold > 0 && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.7rem] font-semibold text-sky-700">{p.sold} adet satıldı</span>}
+                {p.sold > 0 && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[0.7rem] font-semibold text-brand-800">{p.sold} adet satıldı</span>}
                 <span className="font-mono text-xs text-ink-400">Stok kodu: {p.variants[0].sku}</span>
               </div>
               {p.tags.length > 0 && (
@@ -81,10 +81,10 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
               )}
             </div>
             <div className="flex shrink-0 gap-1">
-              <button aria-label="Favorilere ekle" className="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-500 hover:border-orange-500 hover:text-orange-600">
+              <button aria-label="Favorilere ekle" className="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-500 hover:border-brand-500 hover:text-brand-700">
                 <Heart className="size-4" />
               </button>
-              <button aria-label="Paylaş" className="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-500 hover:border-orange-500 hover:text-orange-600">
+              <button aria-label="Paylaş" className="grid size-10 place-items-center rounded-full border border-ink-200 text-ink-500 hover:border-brand-500 hover:text-brand-700">
                 <Share2 className="size-4" />
               </button>
             </div>

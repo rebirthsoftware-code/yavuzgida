@@ -83,21 +83,21 @@ export async function Footer() {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">İletişim</p>
           <ul className="mt-3 space-y-2.5">
             <li className="flex gap-2">
-              <Phone className="mt-0.5 size-4 shrink-0 text-orange-500" />
+              <Phone className="mt-0.5 size-4 shrink-0 text-brand-500" />
               <ConfigLink kind="tel" className="font-semibold text-white">
                 <ConfigValue path="contact.phone" />
               </ConfigLink>
             </li>
             <li className="flex gap-2">
-              <Mail className="mt-0.5 size-4 shrink-0 text-orange-500" />
+              <Mail className="mt-0.5 size-4 shrink-0 text-brand-500" />
               <ConfigValue path="contact.email" />
             </li>
             <li className="flex gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-orange-500" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-brand-500" />
               <ConfigValue path="contact.address" />
             </li>
             <li className="flex gap-2">
-              <Clock className="mt-0.5 size-4 shrink-0 text-orange-500" />
+              <Clock className="mt-0.5 size-4 shrink-0 text-brand-500" />
               <ConfigValue path="contact.workingHours" />
             </li>
           </ul>

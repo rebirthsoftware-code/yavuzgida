@@ -42,7 +42,7 @@ export function PanelHeader() {
           <Link href="/panel/sepet" className={`flex h-11 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition ${pathname === "/panel/sepet" ? "border-gold-500 bg-white/10 text-gold-400" : "border-transparent text-white hover:border-white/15"}`}>
             <span className="relative">
               <ClipboardList className="size-5 text-gold-400" />
-              {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-orange-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-white">{count}</span>}
+              {ready && count > 0 && <span className="absolute -right-2 -top-2 grid min-w-[1.1rem] place-items-center rounded-full bg-brand-500 px-1 text-[0.65rem] font-bold leading-[1.1rem] text-coal-950">{count}</span>}
             </span>
             <span className="hidden sm:block">Sipariş Listem</span>
           </Link>
@@ -51,13 +51,13 @@ export function PanelHeader() {
       <div className="m-collapse"><MobileSearchBar placeholder="Listeye eklemek için ürün ara" /></div>
       <nav className="border-t border-white/5 bg-white">
         <div className="mx-auto flex max-w-[1320px] items-center gap-0 overflow-x-auto px-2 no-scrollbar sm:px-4">
-          <Link href="/panel/urunler" className={`shrink-0 whitespace-nowrap px-3 py-2.5 text-[0.82rem] font-bold ${pathname === "/panel/urunler" ? "text-orange-600" : "text-ink-800 hover:text-orange-600"}`}>
+          <Link href="/panel/urunler" className={`shrink-0 whitespace-nowrap px-3 py-2.5 text-[0.82rem] font-bold ${pathname === "/panel/urunler" ? "text-brand-700" : "text-ink-800 hover:text-brand-700"}`}>
             Tüm Ürünler
           </Link>
           {categories.map((c) => {
             const on = pathname.startsWith(`/panel/kategori/${c.slug}`);
             return (
-              <Link key={c.slug} href={`/panel/kategori/${c.slug}`} className={`shrink-0 whitespace-nowrap px-2.5 py-2.5 text-[0.82rem] font-medium transition ${on ? "text-orange-600 shadow-[inset_0_-2px_0_#f27a1a]" : "text-ink-700 hover:text-orange-600"}`}>
+              <Link key={c.slug} href={`/panel/kategori/${c.slug}`} className={`shrink-0 whitespace-nowrap px-2.5 py-2.5 text-[0.82rem] font-medium transition ${on ? "text-brand-700 shadow-[inset_0_-2px_0_#bd8c30]" : "text-ink-700 hover:text-brand-700"}`}>
                 {c.name}
               </Link>
             );

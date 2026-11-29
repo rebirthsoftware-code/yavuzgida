@@ -105,9 +105,9 @@ export const defaultHero: HeroSlideCfg[] = [
 ];
 
 export const defaultTiles: TileCfg[] = [
-  { id: "kargo", title: "2.500 ₺ üzeri kargo bedava", text: "Türkiye geneli gönderim", href: "/teslimat-ve-kargo", style: "green", icon: "truck" },
-  { id: "indirim", title: "Sepette kademeli indirim", text: "2.000 ₺ üzeri alışverişlerde", href: "/urunler", style: "orange", icon: "percent" },
-  { id: "harman", title: "Özel harman", text: "Kendi markanızla espresso", href: "/ozel-harman", style: "coal", icon: "coffee" },
+  { id: "kargo", title: "2.500 ₺ üzeri kargo bedava", text: "Türkiye geneli gönderim", href: "/teslimat-ve-kargo", style: "white", icon: "truck" },
+  { id: "indirim", title: "Sepette kademeli indirim", text: "2.000 ₺ üzeri alışverişlerde", href: "/urunler", style: "white", icon: "percent" },
+  { id: "harman", title: "Özel harman", text: "Kendi markanızla espresso", href: "/ozel-harman", style: "white", icon: "coffee" },
   { id: "panel", title: "Anlaşmalı müşteri paneli", text: "Fiyatsız sipariş listesi", href: "/panel", style: "white", icon: "store" },
 ];
 

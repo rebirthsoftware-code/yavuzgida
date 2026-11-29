@@ -383,7 +383,7 @@ function TabButton({ active, onClick, icon, label, sub, badge }: { active: boole
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 text-sm font-bold">
           <span className="truncate">{label}</span>
-          {badge > 0 && <span className={cn("rounded-full px-1.5 text-[0.65rem] font-bold leading-4", active ? "bg-orange-500 text-white" : "bg-orange-100 text-orange-700")}>{badge}</span>}
+          {badge > 0 && <span className={cn("rounded-full px-1.5 text-[0.65rem] font-bold leading-4", active ? "bg-brand-500 text-coal-950" : "bg-brand-100 text-brand-800")}>{badge}</span>}
         </span>
         <span className={cn("block truncate text-[0.7rem]", active ? "text-ink-300" : "text-ink-500")}>{sub}</span>
       </span>
@@ -405,7 +405,7 @@ function ShopList({ data, onSelect }: { data: { orders: ApiOrder[] } | null; onS
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-x-2 font-mono text-sm font-bold text-ink-900">
                   {o.orderNo}
-                  {o.testMode && <span className="rounded bg-orange-100/60 px-1 text-[0.6rem] font-bold">TEST</span>}
+                  {o.testMode && <span className="rounded bg-brand-100/60 px-1 text-[0.6rem] font-bold">TEST</span>}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-ink-800">{o.customer.fullName}</p>
                 <p className="truncate text-xs text-ink-500">
@@ -440,7 +440,7 @@ function ShopList({ data, onSelect }: { data: { orders: ApiOrder[] } | null; onS
                   <p className="font-mono font-bold text-ink-900">{o.orderNo}</p>
                   <p className="text-xs text-ink-500">
                     {fmtDateTime(o.createdAt)}
-                    {o.testMode && <span className="ml-1 rounded bg-orange-100/60 px-1 text-[0.6rem] font-bold">TEST</span>}
+                    {o.testMode && <span className="ml-1 rounded bg-brand-100/60 px-1 text-[0.6rem] font-bold">TEST</span>}
                   </p>
                 </td>
                 <td className="px-4 py-3">
@@ -704,7 +704,7 @@ function OrderDrawer({ token, orderNo, onClose, onChanged }: { token: string; or
                   Fatura: {c.companyName} · {c.taxOffice} · VKN {c.taxNo}
                 </p>
               )}
-              {c?.note && <p className="mt-2 rounded-lg bg-orange-100/30 px-3 py-2 text-xs">Müşteri notu: {c.note}</p>}
+              {c?.note && <p className="mt-2 rounded-lg bg-brand-100/30 px-3 py-2 text-xs">Müşteri notu: {c.note}</p>}
               <a href={waLink(c?.phone ?? "", `Merhaba ${c?.fullName}, ${orderNo} numaralı Yavuz Gıda siparişiniz hakkında: `)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#25D366] px-3 text-xs font-bold text-white">
                 <MessageCircle className="size-3.5" /> WhatsApp&rsquo;tan yaz
               </a>
@@ -846,7 +846,7 @@ function PanelDrawer({ token, orderRef, onClose, onChanged }: { token: string; o
                   {order.phone}
                 </a>
               </p>
-              {order.note && <p className="mt-2 rounded-lg bg-orange-100/30 px-3 py-2 text-xs">Müşteri notu: {order.note}</p>}
+              {order.note && <p className="mt-2 rounded-lg bg-brand-100/30 px-3 py-2 text-xs">Müşteri notu: {order.note}</p>}
               <a href={waLink(order.phone, waText(order))} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#25D366] px-3 text-xs font-bold text-white">
                 <MessageCircle className="size-3.5" /> WhatsApp&rsquo;tan bilgi ver
               </a>

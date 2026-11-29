@@ -60,8 +60,8 @@ export function OrderSuccess() {
       </div>
 
       {order && !order.delivered && (
-        <div className="mt-8 rounded-xl border-2 border-orange-500 bg-orange-50 p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600">Son adım</p>
+        <div className="mt-8 rounded-xl border-2 border-brand-500 bg-brand-50 p-6">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-700">Son adım</p>
           <h2 className="mt-1 text-2xl font-semibold text-ink-900">Siparişinizi bize iletin</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-700">
             Sipariş özetiniz hazır mesaj olarak hazırlandı. Aşağıdaki butona basın, açılan mesajı göndermeniz yeterli.
@@ -82,7 +82,7 @@ export function OrderSuccess() {
       )}
 
       {order?.paymentMethod === "havale" && (
-        <div className="mt-8 rounded-xl border border-orange-500/40 bg-paper-50 p-6">
+        <div className="mt-8 rounded-xl border border-brand-500/40 bg-paper-50 p-6">
           <h2 className="text-xl font-semibold text-ink-900">Havale / EFT bilgileri</h2>
           <p className="mt-2 text-sm text-ink-700">
             Aşağıdaki hesaba <strong>{formatPrice(order.totals.total)}</strong> tutarını, açıklama kısmına{" "}

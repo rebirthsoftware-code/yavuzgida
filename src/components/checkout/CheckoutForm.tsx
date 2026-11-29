@@ -40,7 +40,7 @@ const initial: FormState = {
 };
 
 const inputCls =
-  "h-11 w-full rounded-lg border border-ink-200 bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-100 aria-[invalid=true]:border-red-600";
+  "h-11 w-full rounded-lg border border-ink-200 bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 aria-[invalid=true]:border-red-600";
 
 function Field({
   name,
@@ -75,7 +75,7 @@ function Field({
 }
 
 function PaymentIcon({ icon: Icon }: { icon: React.ElementType }) {
-  return <Icon className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />;
+  return <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" />;
 }
 
 const PAYMENTS: { id: PaymentMethod; title: string; text: string; icon: React.ElementType; disabled: boolean; extra?: string }[] = [
@@ -189,9 +189,9 @@ export function CheckoutForm() {
     return (
       <div className="mx-auto max-w-lg rounded-xl border border-dashed border-ink-200 bg-white p-10 text-center">
         {customItems.length > 0 && (
-          <p className="mb-4 rounded-lg bg-orange-50 p-3 text-sm text-ink-800">
+          <p className="mb-4 rounded-lg bg-brand-50 p-3 text-sm text-ink-800">
             Sepetinizde yalnızca özel harman var. Özel harman siparişleri teklif sürecinden geçer; lütfen{" "}
-            <a href={whatsappUrl(`Özel harman talebi: ${customItems.map((c) => `${c.brand} ${c.name} ${c.variantLabel} × ${c.qty} (${c.custom})`).join(" | ")}`)} target="_blank" rel="noopener" className="font-semibold text-orange-600 underline">
+            <a href={whatsappUrl(`Özel harman talebi: ${customItems.map((c) => `${c.brand} ${c.name} ${c.variantLabel} × ${c.qty} (${c.custom})`).join(" | ")}`)} target="_blank" rel="noopener" className="font-semibold text-brand-700 underline">
               WhatsApp üzerinden
             </a>{" "}
             iletin.
@@ -297,7 +297,7 @@ export function CheckoutForm() {
                 key={p.id}
                 className={cn(
                   "flex cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors",
-                  form.paymentMethod === p.id ? "border-orange-500 bg-orange-50" : "border-ink-200 hover:border-ink-400",
+                  form.paymentMethod === p.id ? "border-brand-500 bg-brand-50" : "border-ink-200 hover:border-ink-400",
                   p.disabled && "cursor-not-allowed opacity-50",
                 )}
               >
@@ -308,7 +308,7 @@ export function CheckoutForm() {
                   checked={form.paymentMethod === p.id}
                   disabled={p.disabled}
                   onChange={() => set("paymentMethod", p.id)}
-                  className="mt-1 h-4 w-4 accent-orange-600"
+                  className="mt-1 h-4 w-4 accent-brand-600"
                 />
                 <PaymentIcon icon={p.icon} />
                 <span className="flex-1">
@@ -334,7 +334,7 @@ export function CheckoutForm() {
         {/* Onaylar */}
         <section className="space-y-3" id="f-acceptTerms">
           <label className="flex items-start gap-3 text-sm text-ink-800">
-            <input type="checkbox" checked={form.acceptTerms} onChange={(e) => set("acceptTerms", e.target.checked)} className="mt-1 h-4 w-4 accent-orange-600" />
+            <input type="checkbox" checked={form.acceptTerms} onChange={(e) => set("acceptTerms", e.target.checked)} className="mt-1 h-4 w-4 accent-brand-600" />
             <span>
               <Link href="/mesafeli-satis-sozlesmesi" target="_blank" className="font-semibold underline underline-offset-2">
                 Mesafeli Satış Sözleşmesi
@@ -348,7 +348,7 @@ export function CheckoutForm() {
           </label>
           {errors.acceptTerms && <p className="text-xs font-semibold text-red-600">{errors.acceptTerms}</p>}
           <label className="flex items-start gap-3 text-sm text-ink-800" id="f-acceptKvkk">
-            <input type="checkbox" checked={form.acceptKvkk} onChange={(e) => set("acceptKvkk", e.target.checked)} className="mt-1 h-4 w-4 accent-orange-600" />
+            <input type="checkbox" checked={form.acceptKvkk} onChange={(e) => set("acceptKvkk", e.target.checked)} className="mt-1 h-4 w-4 accent-brand-600" />
             <span>
               <Link href="/kvkk" target="_blank" className="font-semibold underline underline-offset-2">
                 KVKK Aydınlatma Metni
@@ -382,9 +382,9 @@ export function CheckoutForm() {
               </li>
             ))}
             {customItems.length > 0 && (
-              <li className="rounded-lg bg-orange-50 p-3 text-xs text-ink-800">
+              <li className="rounded-lg bg-brand-50 p-3 text-xs text-ink-800">
                 <b>{customItems.length} özel harman kalemi</b> bu siparişe dahil edilmez; teklif için{" "}
-                <a href={whatsappUrl(`Özel harman talebi: ${customItems.map((c) => `${c.brand} ${c.name} ${c.variantLabel} × ${c.qty} (${c.custom})`).join(" | ")}`)} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-orange-600 underline">
+                <a href={whatsappUrl(`Özel harman talebi: ${customItems.map((c) => `${c.brand} ${c.name} ${c.variantLabel} × ${c.qty} (${c.custom})`).join(" | ")}`)} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-brand-700 underline">
                   <MessageCircle className="size-3" /> WhatsApp
                 </a>{" "}
                 ile iletin.

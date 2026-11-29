@@ -62,7 +62,7 @@ function Panel({ close }: { close: () => void }) {
         }}
         className="flex items-center gap-2 border-b border-ink-200 px-3 py-2"
       >
-        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border-2 border-orange-500 px-3">
+        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border-2 border-brand-500 px-3">
           <Search className="size-4 text-ink-400" />
           <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ürün, marka veya kategori ara" className="h-full flex-1 bg-transparent text-sm outline-none" />
         </div>
@@ -113,7 +113,7 @@ function Panel({ close }: { close: () => void }) {
               </li>
             ))}
             <li>
-              <button onClick={() => go(`${base}/urunler?q=${encodeURIComponent(q.trim())}`)} className="w-full bg-paper-50 px-4 py-3 text-center text-sm font-semibold text-orange-600">
+              <button onClick={() => go(`${base}/urunler?q=${encodeURIComponent(q.trim())}`)} className="w-full bg-paper-50 px-4 py-3 text-center text-sm font-semibold text-brand-700">
                 Tüm sonuçları gör
               </button>
             </li>

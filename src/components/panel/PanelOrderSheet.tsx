@@ -99,7 +99,7 @@ export function PanelOrderSheet() {
             ))}
           </ul>
         )}
-        <Link href="/panel/urunler" className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-bold text-white">
+        <Link href="/panel/urunler" className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-bold text-coal-950">
           Kataloğa dön <ArrowRight className="size-4" />
         </Link>
       </div>
@@ -254,10 +254,10 @@ export function PanelOrderSheet() {
             {shareState === "shared" ? "PDF paylaşıldı" : "PDF dosyasını paylaş"}
           </button>
           <p className="mt-2 text-[0.7rem] leading-relaxed text-ink-500">Paylaşım menüsünden WhatsApp seçilir; WhatsApp dosyayla birlikte metni almadığı için ardından sipariş mesajı otomatik açılır.</p>
-          {shareState === "fallback" && <p className="mt-2 rounded-lg bg-orange-50 p-2.5 text-xs text-ink-800">Bu cihazda dosya paylaşımı desteklenmiyor: PDF indirildi ve WhatsApp mesajı açıldı.</p>}
+          {shareState === "fallback" && <p className="mt-2 rounded-lg bg-brand-50 p-2.5 text-xs text-ink-800">Bu cihazda dosya paylaşımı desteklenmiyor: PDF indirildi ve WhatsApp mesajı açıldı.</p>}
         </details>
         <a href={pdfUrl ?? sheetUrl} target="_blank" rel="noopener" className="flex min-w-0 items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs text-ink-600 hover:bg-paper-100">
-          <Link2 className="size-3.5 shrink-0 text-sky-700" /> <span className="min-w-0 truncate">{pdfUrl ?? sheetUrl}</span>
+          <Link2 className="size-3.5 shrink-0 text-brand-800" /> <span className="min-w-0 truncate">{pdfUrl ?? sheetUrl}</span>
         </a>
         <div className="grid grid-cols-3 gap-2 text-center">
           <button onClick={downloadPdf} className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-ink-200 bg-white px-1 text-xs font-semibold text-ink-800 hover:bg-paper-100 sm:gap-2 sm:text-sm">
@@ -282,7 +282,7 @@ export function PanelOrderSheet() {
                 .slice(0, 5)
                 .map((h) => (
                   <li key={h.ref}>
-                    <Link href={`/panel/siparis?ref=${h.ref}`} className="flex items-center justify-between py-1.5 hover:text-orange-600">
+                    <Link href={`/panel/siparis?ref=${h.ref}`} className="flex items-center justify-between py-1.5 hover:text-brand-700">
                       <span className="font-mono text-xs font-semibold">{h.ref}</span>
                       <span className="text-xs text-ink-500">{formatDate(h.createdAt)}</span>
                     </Link>

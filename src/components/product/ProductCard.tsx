@@ -32,20 +32,20 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
   };
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-ink-200 bg-white transition hover:border-orange-400 hover:shadow-hover">
-      <Link href={`${base}/urun/${p.slug}`} className="relative block aspect-[4/5] overflow-hidden bg-paper-50" aria-label={p.name}>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-ink-200/80 bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-hover">
+      <Link href={`${base}/urun/${p.slug}`} className="product-stage relative block aspect-[4/5] overflow-hidden" aria-label={p.name}>
         <ProductImage name={p.name} brand={p.brand} art={p.art} hue={p.hue} image={p.image} label={v.label} priority={priority} className="transition-transform duration-500 group-hover:scale-[1.05]" />
         <span className="absolute left-2 top-2 flex flex-col gap-1">
           {showPrices && pct > 0 && <span className="rounded bg-red-600 px-1.5 py-0.5 text-[0.7rem] font-extrabold text-white">%{pct}</span>}
-          {p.tags.includes("cok-satan") && <span className="rounded bg-orange-500 px-1.5 py-0.5 text-[0.65rem] font-bold text-white">Çok Satan</span>}
-          {p.tags.includes("yeni") && <span className="rounded bg-sky-600 px-1.5 py-0.5 text-[0.65rem] font-bold text-white">Yeni</span>}
+          {p.tags.includes("cok-satan") && <span className="rounded bg-brand-500 px-1.5 py-0.5 text-[0.65rem] font-bold text-coal-950">Çok Satan</span>}
+          {p.tags.includes("yeni") && <span className="rounded bg-brand-700 px-1.5 py-0.5 text-[0.65rem] font-bold text-white">Yeni</span>}
         </span>
         {p.variants.length > 1 && <span className="absolute bottom-2 left-2 rounded bg-white/90 px-1.5 py-0.5 text-[0.65rem] font-semibold text-ink-700">+{p.variants.length - 1} boy</span>}
       </Link>
       <button
         onClick={() => setFav((f) => !f)}
         aria-label="Favorilere ekle"
-        className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white shadow-card transition ${fav ? "text-orange-500" : "text-ink-400 hover:text-orange-500"}`}
+        className={`absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-white shadow-card transition ${fav ? "text-brand-600" : "text-ink-400 hover:text-brand-600"}`}
       >
         <Heart className="size-4" fill={fav ? "currentColor" : "none"} />
       </button>
@@ -67,7 +67,7 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
               <Truck className="size-3" /> Kargo Bedava
             </span>
           )}
-          {p.sold > 0 && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{soldLabel} satıldı</span>}
+          {p.sold > 0 && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-brand-800">{soldLabel} satıldı</span>}
           {v.caseQty && <span className="rounded bg-paper-100 px-1.5 py-0.5 text-ink-600">Koli: {v.caseQty} adet</span>}
         </div>
         <div className="mt-auto pt-3">
@@ -78,7 +78,7 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
           ) : v.oldPrice ? (
             <div className="flex flex-wrap items-baseline gap-x-1.5">
               <span className="whitespace-nowrap text-xs text-ink-400 line-through">{formatPrice(v.oldPrice)}</span>
-              <span className="whitespace-nowrap text-[1.05rem] font-extrabold text-orange-600">{formatPrice(v.price)}</span>
+              <span className="whitespace-nowrap text-[1.05rem] font-extrabold text-brand-700">{formatPrice(v.price)}</span>
             </div>
           ) : (
             <span className="whitespace-nowrap text-[1.05rem] font-extrabold text-ink-900">{formatPrice(v.price)}</span>
@@ -91,8 +91,8 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
           <button
             onClick={addToCart}
             disabled={!v.inStock}
-            className={`mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-md border text-sm font-semibold transition disabled:opacity-50 ${
-              flash ? "border-green-600 bg-green-600 text-white" : inCart > 0 ? "border-orange-500 bg-orange-500 text-white hover:bg-orange-600" : "border-orange-500 bg-white text-orange-600 hover:bg-orange-500 hover:text-white"
+            className={`mt-2.5 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border text-sm font-semibold transition disabled:opacity-50 ${
+              flash ? "border-green-600 bg-green-600 text-white" : inCart > 0 ? "border-brand-500 bg-brand-500 text-coal-950 hover:bg-brand-600" : "border-brand-500 bg-white text-brand-700 hover:bg-brand-500 hover:text-coal-950"
             }`}
           >
             {flash ? <Check className="size-4" /> : <ShoppingCart className="size-4" />}

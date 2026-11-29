@@ -6,7 +6,7 @@ export function BrandStrip({ brands, title = "Popüler Markalar" }: { brands: st
       <p className="mb-3 text-sm font-bold text-ink-900">{title}</p>
       <div className="flex flex-wrap gap-2">
         {brands.map((b) => (
-          <Link key={b} href={`/urunler?marka=${encodeURIComponent(b)}`} className="rounded-lg border border-ink-200 px-4 py-2 text-sm font-bold tracking-tight text-ink-700 transition hover:border-orange-500 hover:text-orange-600">
+          <Link key={b} href={`/urunler?marka=${encodeURIComponent(b)}`} className="rounded-lg border border-ink-200 px-4 py-2 text-sm font-bold tracking-tight text-ink-700 transition hover:border-brand-500 hover:text-brand-700">
             {b}
           </Link>
         ))}

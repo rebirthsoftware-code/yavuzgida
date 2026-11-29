@@ -52,10 +52,10 @@ export default async function PanelHome() {
         <SectionHeading title="Kategoriler" href="/panel/urunler" linkLabel="Tüm ürünler" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {categories.map((c) => (
-            <Link key={c.slug} href={`/panel/kategori/${c.slug}`} className="group flex items-center gap-3 rounded-xl border border-ink-200 bg-white p-3 transition hover:border-orange-400 hover:shadow-hover">
+            <Link key={c.slug} href={`/panel/kategori/${c.slug}`} className="group flex items-center gap-3 rounded-xl border border-ink-200 bg-white p-3 transition hover:border-brand-400 hover:shadow-hover">
               <CategoryPhoto category={c} className="size-14 shrink-0 rounded-lg" iconClassName="size-6" />
               <span className="min-w-0">
-                <span className="line-clamp-2 text-sm font-bold leading-tight text-ink-900 group-hover:text-orange-600">{c.name}</span>
+                <span className="line-clamp-2 text-sm font-bold leading-tight text-ink-900 group-hover:text-brand-700">{c.name}</span>
                 <span className="block text-xs text-ink-500">{counts[c.slug] ?? 0} ürün</span>
               </span>
             </Link>

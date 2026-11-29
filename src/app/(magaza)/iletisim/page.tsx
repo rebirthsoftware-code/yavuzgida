@@ -22,13 +22,13 @@ export default async function Page() {
             { icon: Clock, t: "Çalışma saatleri", v: contact.workingHours },
           ].map(({ icon: I, t, v, href }) => (
             <div key={t} className="flex items-center gap-4 rounded-lg border border-ink-200 bg-white p-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
                 <I className="size-5" />
               </span>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-ink-400">{t}</p>
                 {href ? (
-                  <a href={href} className="font-semibold hover:text-sky-700">
+                  <a href={href} className="font-semibold hover:text-brand-800">
                     {v}
                   </a>
                 ) : (

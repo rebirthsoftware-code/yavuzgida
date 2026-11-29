@@ -174,13 +174,13 @@ export function BlendBuilder() {
                 <li key={o.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2.5 sm:grid-cols-[200px_1fr_auto]">
                   <div>
                     <p className="text-sm font-semibold text-ink-900">
-                      {o.name} <span className={`ml-1 rounded px-1 text-[0.6rem] font-bold uppercase ${o.species === "robusta" ? "bg-orange-50 text-orange-600" : "bg-sky-50 text-sky-700"}`}>{o.species}</span>
+                      {o.name} <span className={`ml-1 rounded px-1 text-[0.6rem] font-bold uppercase ${o.species === "robusta" ? "bg-brand-50 text-brand-700" : "bg-brand-50 text-brand-800"}`}>{o.species}</span>
                     </p>
                     <p className="text-xs text-ink-500">{o.notes}</p>
                   </div>
-                  <input type="range" min={0} max={100} step={5} value={v} onChange={(e) => setPct(o.id, Number(e.target.value))} className="col-span-2 w-full accent-orange-500 sm:col-span-1" aria-label={`${o.name} oranı`} />
+                  <input type="range" min={0} max={100} step={5} value={v} onChange={(e) => setPct(o.id, Number(e.target.value))} className="col-span-2 w-full accent-brand-600 sm:col-span-1" aria-label={`${o.name} oranı`} />
                   <div className="row-start-1 flex items-center gap-1 sm:row-start-auto">
-                    <input type="number" min={0} max={100} value={v} onChange={(e) => setPct(o.id, Number(e.target.value))} className="h-9 w-16 rounded-md border border-ink-200 px-2 text-right text-sm font-bold outline-none focus:border-orange-500" />
+                    <input type="number" min={0} max={100} value={v} onChange={(e) => setPct(o.id, Number(e.target.value))} className="h-9 w-16 rounded-md border border-ink-200 px-2 text-right text-sm font-bold outline-none focus:border-brand-500" />
                     <span className="text-sm text-ink-500">%</span>
                   </div>
                 </li>
@@ -197,7 +197,7 @@ export function BlendBuilder() {
             </h2>
             <div className="mt-3 grid gap-2">
               {ROASTS.map((r) => (
-                <button key={r.id} onClick={() => setRoast(r.id)} className={`rounded-lg border-2 px-3 py-2 text-left ${roast === r.id ? "border-orange-500 bg-orange-50" : "border-ink-200 hover:border-ink-400"}`}>
+                <button key={r.id} onClick={() => setRoast(r.id)} className={`rounded-lg border-2 px-3 py-2 text-left ${roast === r.id ? "border-brand-500 bg-brand-50" : "border-ink-200 hover:border-ink-400"}`}>
                   <span className="block text-sm font-bold text-ink-900">{r.name}</span>
                   <span className="block text-xs text-ink-500">{r.d}</span>
                 </button>
@@ -210,7 +210,7 @@ export function BlendBuilder() {
             </h2>
             <div className="mt-3 grid gap-2">
               {GRINDS.map((g) => (
-                <button key={g.id} onClick={() => setGrind(g.id)} className={`rounded-lg border-2 px-3 py-2 text-left text-sm font-bold text-ink-900 ${grind === g.id ? "border-orange-500 bg-orange-50" : "border-ink-200 hover:border-ink-400"}`}>
+                <button key={g.id} onClick={() => setGrind(g.id)} className={`rounded-lg border-2 px-3 py-2 text-left text-sm font-bold text-ink-900 ${grind === g.id ? "border-brand-500 bg-brand-50" : "border-ink-200 hover:border-ink-400"}`}>
                   {g.name}
                 </button>
               ))}
@@ -238,7 +238,7 @@ export function BlendBuilder() {
               <span className="mb-1.5 block text-sm font-semibold text-ink-800">Ambalaj</span>
               <div className="grid gap-2">
                 {PACKS.map((p) => (
-                  <button key={p.id} onClick={() => setPack(p.id)} className={`flex items-center justify-between rounded-lg border-2 px-3 py-2 text-sm ${pack === p.id ? "border-orange-500 bg-orange-50" : "border-ink-200 hover:border-ink-400"}`}>
+                  <button key={p.id} onClick={() => setPack(p.id)} className={`flex items-center justify-between rounded-lg border-2 px-3 py-2 text-sm ${pack === p.id ? "border-brand-500 bg-brand-50" : "border-ink-200 hover:border-ink-400"}`}>
                     <span className="font-bold text-ink-900">{p.name}</span>
                     {showPrices && <span className="text-xs text-ink-500">+{formatPrice(p.fee)} / adet</span>}
                   </button>
@@ -249,7 +249,7 @@ export function BlendBuilder() {
               <span className="mb-1.5 block text-sm font-semibold text-ink-800">Etiket rengi</span>
               <div className="flex flex-wrap gap-2">
                 {COLORS.map((c) => (
-                  <button key={c.id} onClick={() => setColor(c.id)} title={c.name} aria-label={c.name} className={`size-9 rounded-full ring-2 ring-offset-2 ${color === c.id ? "ring-orange-500" : "ring-transparent"}`} style={{ background: `hsl(${c.h} 60% 45%)` }} />
+                  <button key={c.id} onClick={() => setColor(c.id)} title={c.name} aria-label={c.name} className={`size-9 rounded-full ring-2 ring-offset-2 ${color === c.id ? "ring-brand-500" : "ring-transparent"}`} style={{ background: `hsl(${c.h} 60% 45%)` }} />
                 ))}
               </div>
               <label className="mt-4 block">
@@ -298,14 +298,14 @@ export function BlendBuilder() {
               </div>
               <div className="flex justify-between border-t border-ink-100 pt-2">
                 <dt className="font-bold text-ink-900">Toplam ({kg} kg)</dt>
-                <dd className="text-xl font-extrabold text-orange-600">{formatPrice(grandTotal)}</dd>
+                <dd className="text-xl font-extrabold text-brand-700">{formatPrice(grandTotal)}</dd>
               </div>
             </dl>
           ) : (
             <p className="mt-3 rounded-md bg-gold-100/50 px-3 py-2 text-xs text-ink-800">Fiyat, anlaşmalı tarifenize göre WhatsApp üzerinden bildirilir.</p>
           )}
 
-          <button onClick={addToCart} disabled={!valid} className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg text-base font-bold text-white transition disabled:opacity-50 ${done ? "bg-green-600" : "bg-orange-500 hover:bg-orange-600"}`}>
+          <button onClick={addToCart} disabled={!valid} className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg text-base font-bold transition disabled:opacity-50 ${done ? "bg-green-600 text-white" : "bg-brand-500 text-coal-950 hover:bg-brand-600"}`}>
             {done ? <Check className="size-5" /> : <ShoppingCart className="size-5" />}
             {done ? "Eklendi" : showPrices ? "Sepete Ekle" : "Listeye Ekle"}
           </button>

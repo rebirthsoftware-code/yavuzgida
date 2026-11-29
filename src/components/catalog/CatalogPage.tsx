@@ -51,7 +51,7 @@ export function CatalogPage({
       {category && !fixedSub && (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
           {category.subcategories.map((s) => (
-            <Link key={s.slug} href={`${base}/kategori/${category.slug}/${s.slug}`} className="shrink-0 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-sm font-medium text-ink-700 transition hover:border-orange-500 hover:text-orange-600">
+            <Link key={s.slug} href={`${base}/kategori/${category.slug}/${s.slug}`} className="shrink-0 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-sm font-medium text-ink-700 transition hover:border-brand-500 hover:text-brand-700">
               {s.name} <span className="text-ink-400">({subCounts?.[s.slug] ?? 0})</span>
             </Link>
           ))}

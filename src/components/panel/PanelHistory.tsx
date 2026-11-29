@@ -27,7 +27,7 @@ export function PanelHistory() {
         <ClipboardList className="size-10 text-ink-300" />
         <p className="mt-3 font-bold text-ink-900">Henüz fiş yok</p>
         <p className="mt-1 text-sm text-ink-500">Ürünleri listeye ekleyip onayladığınızda fişleriniz burada birikir.</p>
-        <Link href="/panel/urunler" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-orange-500 px-5 text-sm font-bold text-white hover:bg-orange-600">
+        <Link href="/panel/urunler" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-bold text-coal-950 hover:bg-brand-600">
           Kataloğa git <ChevronRight className="size-4" />
         </Link>
       </div>

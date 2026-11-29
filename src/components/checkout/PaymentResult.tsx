@@ -32,7 +32,7 @@ export function PaymentResult({ status }: { status: "success" | "failed" }) {
           Kartınızdan tahsilat yapılmadı. Sepetiniz korunuyor; tekrar deneyebilir veya Havale/EFT ile ödeyebilirsiniz.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/odeme" className="inline-flex h-12 items-center rounded-full bg-orange-500 px-7 text-sm font-bold text-espresso-950 hover:bg-caramel-400">
+          <Link href="/odeme" className="inline-flex h-12 items-center rounded-full bg-brand-500 px-7 text-sm font-bold text-coal-950 hover:bg-brand-600">
             Tekrar dene
           </Link>
           <WhatsAppLink

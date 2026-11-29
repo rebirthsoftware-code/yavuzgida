@@ -18,10 +18,10 @@ export function ProductRail({ items }: { items: ProductIndex[] }) {
           </div>
         ))}
       </div>
-      <button onClick={() => scroll(-1)} aria-label="Geri" className="absolute -left-4 top-1/3 hidden size-10 place-items-center rounded-full border border-ink-200 bg-white shadow-card hover:border-orange-500 hover:text-orange-600 lg:grid">
+      <button onClick={() => scroll(-1)} aria-label="Geri" className="absolute -left-4 top-1/3 hidden size-10 place-items-center rounded-full border border-ink-200 bg-white shadow-card hover:border-brand-500 hover:text-brand-700 lg:grid">
         <ChevronLeft className="size-5" />
       </button>
-      <button onClick={() => scroll(1)} aria-label="İleri" className="absolute -right-4 top-1/3 hidden size-10 place-items-center rounded-full border border-ink-200 bg-white shadow-card hover:border-orange-500 hover:text-orange-600 lg:grid">
+      <button onClick={() => scroll(1)} aria-label="İleri" className="absolute -right-4 top-1/3 hidden size-10 place-items-center rounded-full border border-ink-200 bg-white shadow-card hover:border-brand-500 hover:text-brand-700 lg:grid">
         <ChevronRight className="size-5" />
       </button>
     </div>

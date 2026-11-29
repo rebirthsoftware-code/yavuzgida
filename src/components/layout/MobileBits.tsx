@@ -35,16 +35,16 @@ export function MobileNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Alt menü">
       <div className="flex h-14">
-        <Link href="/" onClick={() => setCatsOpen(false)} className={`${item} ${pathname === "/" && !catsOpen ? "text-orange-600" : "text-ink-500"}`}>
+        <Link href="/" onClick={() => setCatsOpen(false)} className={`${item} ${pathname === "/" && !catsOpen ? "text-brand-700" : "text-ink-500"}`}>
           <Home className="size-5" /> Anasayfa
         </Link>
-        <button onClick={() => setCatsOpen(!catsOpen)} className={`${item} ${catsOpen ? "text-orange-600" : "text-ink-500"}`}>
+        <button onClick={() => setCatsOpen(!catsOpen)} className={`${item} ${catsOpen ? "text-brand-700" : "text-ink-500"}`}>
           <LayoutGrid className="size-5" /> Kategoriler
         </button>
-        <Link href="/sepet" onClick={() => setCatsOpen(false)} className={`${item} ${pathname === "/sepet" ? "text-orange-600" : "text-ink-500"}`}>
+        <Link href="/sepet" onClick={() => setCatsOpen(false)} className={`${item} ${pathname === "/sepet" ? "text-brand-700" : "text-ink-500"}`}>
           <span className="relative">
             <ShoppingCart className="size-5" />
-            {ready && count > 0 && <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-orange-500 px-1 text-[0.6rem] leading-4 text-white">{count}</span>}
+            {ready && count > 0 && <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[0.6rem] leading-4 text-coal-950">{count}</span>}
           </span>
           {showPrices ? "Sepetim" : "Listem"}
         </Link>
@@ -66,20 +66,20 @@ export function PanelMobileNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden print:hidden" aria-label="Panel alt menüsü">
       <div className="flex h-14">
-        <Link href="/panel" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel") ? "text-orange-600" : "text-ink-500"}`}>
+        <Link href="/panel" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel") ? "text-brand-700" : "text-ink-500"}`}>
           <Home className="size-5" /> Panel
         </Link>
-        <button onClick={() => setCatsOpen(!catsOpen)} className={`${item} ${catsOpen ? "text-orange-600" : "text-ink-500"}`}>
+        <button onClick={() => setCatsOpen(!catsOpen)} className={`${item} ${catsOpen ? "text-brand-700" : "text-ink-500"}`}>
           <LayoutGrid className="size-5" /> Kategoriler
         </button>
-        <Link href="/panel/sepet" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel/sepet") ? "text-orange-600" : "text-ink-500"}`}>
+        <Link href="/panel/sepet" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel/sepet") ? "text-brand-700" : "text-ink-500"}`}>
           <span className="relative">
             <ClipboardList className="size-5" />
-            {ready && count > 0 && <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-orange-500 px-1 text-[0.6rem] leading-4 text-white">{count}</span>}
+            {ready && count > 0 && <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[0.6rem] leading-4 text-coal-950">{count}</span>}
           </span>
           Listem
         </Link>
-        <Link href="/panel/fisler" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel/fisler") || on("/panel/siparis") ? "text-orange-600" : "text-ink-500"}`}>
+        <Link href="/panel/fisler" onClick={() => setCatsOpen(false)} className={`${item} ${on("/panel/fisler") || on("/panel/siparis") ? "text-brand-700" : "text-ink-500"}`}>
           <FileText className="size-5" /> Fişlerim
         </Link>
         <Link href="/" onClick={() => setCatsOpen(false)} className={`${item} text-ink-500`}>

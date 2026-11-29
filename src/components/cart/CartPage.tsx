@@ -39,11 +39,11 @@ export function CartPage() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center rounded-lg border border-ink-200 bg-white px-6 py-20 text-center">
-        <span className="grid size-20 place-items-center rounded-full bg-orange-50 text-orange-500">
+        <span className="grid size-20 place-items-center rounded-full bg-brand-50 text-brand-600">
           {showPrices ? <ShoppingCart className="size-9" /> : <ClipboardList className="size-9" />}
         </span>
         <h2 className="mt-5 text-xl font-bold text-ink-900">{showPrices ? "Sepetinizde ürün bulunmamaktadır" : "Sipariş listeniz boş"}</h2>
-        <p className="mt-1 text-sm text-ink-500">780&apos;den fazla kafe ve pastane ürünü arasından seçim yapın.</p>
+        <p className="mt-1 text-sm text-ink-500">Şurup, sos, püre, kahve ve çay çeşitleri arasından seçim yapın.</p>
         <ButtonLink href="/urunler" className="mt-6">
           {showPrices ? "Alışverişe Başla" : "Kataloğa Git"} <ArrowRight className="size-4" />
         </ButtonLink>
@@ -93,7 +93,7 @@ export function CartPage() {
                   <ProductThumb art={it.art} hue={it.hue} name={it.name} brand={it.brand} image={it.image} className="h-[80%]" />
                 </Link>
                 <div className="min-w-0">
-                  <Link href={it.custom ? "/ozel-harman" : `/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-orange-600">
+                  <Link href={it.custom ? "/ozel-harman" : `/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-brand-700">
                     <b className="text-ink-900">{it.brand}</b> {it.name} {it.variantLabel}
                   </Link>
                   {it.custom && <p className="mt-0.5 text-xs text-ink-600">{it.custom}</p>}
@@ -109,18 +109,18 @@ export function CartPage() {
                 </div>
                 <div className="col-start-2 flex items-center justify-between gap-3 sm:col-start-auto sm:justify-start">
                   <div className="flex h-9 items-center rounded-md border border-ink-200">
-                    <button aria-label="Azalt" onClick={() => setQty(it.slug, it.variantId, it.qty - 1)} className="grid size-9 place-items-center text-orange-600 hover:bg-paper-100">
+                    <button aria-label="Azalt" onClick={() => setQty(it.slug, it.variantId, it.qty - 1)} className="grid size-9 place-items-center text-brand-700 hover:bg-paper-100">
                       {it.qty <= 1 ? <Trash2 className="size-4" /> : <Minus className="size-4" />}
                     </button>
                     <span className="w-9 text-center text-sm font-bold">{it.qty}</span>
-                    <button aria-label="Artır" onClick={() => setQty(it.slug, it.variantId, it.qty + 1)} className="grid size-9 place-items-center text-orange-600 hover:bg-paper-100">
+                    <button aria-label="Artır" onClick={() => setQty(it.slug, it.variantId, it.qty + 1)} className="grid size-9 place-items-center text-brand-700 hover:bg-paper-100">
                       <Plus className="size-4" />
                     </button>
                   </div>
-                  {showPrices && <span className="text-base font-extrabold text-orange-600 sm:hidden">{formatPrice(it.price * it.qty)}</span>}
+                  {showPrices && <span className="text-base font-extrabold text-brand-700 sm:hidden">{formatPrice(it.price * it.qty)}</span>}
                 </div>
                 <div className="hidden text-right sm:block">
-                  {showPrices && <p className="text-base font-extrabold text-orange-600">{formatPrice(it.price * it.qty)}</p>}
+                  {showPrices && <p className="text-base font-extrabold text-brand-700">{formatPrice(it.price * it.qty)}</p>}
                   <button onClick={() => remove(it.slug, it.variantId)} className="text-xs text-ink-400 hover:text-red-600">
                     Kaldır
                   </button>
@@ -153,7 +153,7 @@ export function CartPage() {
                 )}
                 <div className="flex justify-between border-t border-ink-100 pt-2 text-base">
                   <dt className="font-bold text-ink-900">Toplam</dt>
-                  <dd className="text-xl font-extrabold text-orange-600">{formatPrice(total)}</dd>
+                  <dd className="text-xl font-extrabold text-brand-700">{formatPrice(total)}</dd>
                 </div>
               </dl>
               <ButtonLink href="/odeme" size="lg" className="mt-4 w-full">
@@ -168,11 +168,11 @@ export function CartPage() {
             </div>
             <div className="rounded-lg border border-ink-200 bg-white p-4">
               <p className="flex items-center gap-2 text-sm font-bold text-ink-900">
-                <Tag className="size-4 text-orange-500" /> İndirim Kodu
+                <Tag className="size-4 text-brand-600" /> İndirim Kodu
               </p>
               <div className="mt-2 flex gap-2">
-                <input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Kodu girin" className="h-10 flex-1 rounded-md border border-ink-200 px-3 text-sm uppercase outline-none focus:border-orange-500" />
-                <button type="button" className="h-10 rounded-md border border-orange-500 px-3 text-sm font-semibold text-orange-600 hover:bg-orange-50">
+                <input value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Kodu girin" className="h-10 flex-1 rounded-md border border-ink-200 px-3 text-sm uppercase outline-none focus:border-brand-500" />
+                <button type="button" className="h-10 rounded-md border border-brand-500 px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">
                   Uygula
                 </button>
               </div>

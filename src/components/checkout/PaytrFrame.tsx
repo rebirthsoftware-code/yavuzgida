@@ -61,7 +61,7 @@ export function PaytrFrame() {
         {!demo && (
         <p className="mt-3 text-xs text-ink-500">
           Ödeme penceresi açılmadıysa{" "}
-          <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-orange-600 underline underline-offset-2">
+          <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-brand-700 underline underline-offset-2">
             yeni sekmede açın <ExternalLink className="h-3 w-3" />
           </a>
           .

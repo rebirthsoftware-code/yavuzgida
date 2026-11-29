@@ -19,8 +19,8 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 
 - **Kurgu:** pazar yeri (Trendyol / Hepsiburada) düzeni. Üst bağlantı şeridi, büyük arama çubuğu (öneri paneli), Giriş / Favoriler / Sepetim (üzerine gelince mini sepet), üzerine gelince açılan kategori çubuğu. Ana sayfa: banner karuseli + yan bannerlar, kategori daireleri, geri sayımlı flaş ürünler, kampanya kutuları, sekmeli çok satanlar, popüler kategoriler, raylar, markalar. Listeleme: sol filtre paneli (kategori, marka arama, fiyat aralığı, özellikler, puan, kargo), hızlı filtre çipleri, sıralama, sayfalama. Ürün sayfası: galeri, puan ve satış rozeti, fiyat kutusu, boy seçimi, adet, Sepete Ekle / Şimdi Al, teslimat bilgileri, sekmeler. Sepet: satıcı kutusu, adet, özet ve kupon. Mobilde alt gezinme (Anasayfa · Kategoriler · Sepetim · Hesabım).
 - **Ürün görselleri:** fotoğraf gelene kadar `PackArt` her ürün için ambalaj tipine (çuval, poşet, şişe, kavanoz, teneke, kutu, karton) göre SVG "packshot" üretir; marka ve ürün adı etiketin üzerinde yazar. Fotoğraf eklenince `ProductImage` otomatik fotoğrafı gösterir.
-- **Renkler:** turuncu aksiyon (`orange-500`), açık mavi yüzey ve rozetler (`sky-50…200`), lacivert (`navy-900`), açık gri sayfa zemini (`paper-50`). Tanımlar `src/app/globals.css` içindeki `@theme` bloğunda.
-- **Yazı tipi:** Inter, `next/font/google`.
+- **Renkler:** logo altını, espresso siyahı ve sıcak fildişi. `brand-*` altın ölçeği (500–600 dolu zemin, üstünde koyu metin; 700–800 açık zeminde metin/bağlantı), `gold-*` koyu zemin üstü altın, `coal-*` sıcak siyah (başlık, footer, koyu kartlar), `ink-*` sıcak nötr metin ve çizgiler, `paper-50/100` fildişi sayfa zemini; yeşil ve kırmızı yalnızca durum bildirimi içindir. Tanımlar `src/app/globals.css` içindeki `@theme` bloğunda. Başlıklar (`h1`, `h2`, `.font-display`) Fraunces serif, arayüz metni Inter; yönetim paneli `.ui-plain` ile düz yazı kullanır. Ürün fotoğrafları `.product-stage` fildişi sahnede `mix-blend-multiply` ile gösterilir (beyaz fotoğraf zemini sayfaya karışır).
+- **Yazı tipi:** Inter (arayüz) + Fraunces (başlıklar), `next/font/google`.
 
 ## Mağaza, anlaşmalı müşteri paneli ve özel harman
 

@@ -93,7 +93,7 @@ export function OrderTracking() {
           <input
             value={no}
             onChange={(e) => setNo(e.target.value.toUpperCase())}
-            placeholder="UMB-261028-AB12"
+            placeholder="YVZ-261028-AB12"
             required
             autoComplete="off"
             className="mt-2 h-12 w-full rounded-xl border border-ink-200 bg-white px-4 font-mono text-sm uppercase focus:border-ink-900 focus:outline-none"
@@ -137,7 +137,7 @@ export function OrderTracking() {
               <OrderProgress status={order.status} />
             </div>
             {order.status === "beklemede" && (
-              <p className="mt-5 rounded-xl bg-orange-100/30 px-4 py-3 text-sm text-ink-800">
+              <p className="mt-5 rounded-xl bg-brand-100/30 px-4 py-3 text-sm text-ink-800">
                 Havale/EFT ödemeniz bekleniyor. Dekontu WhatsApp&rsquo;tan iletirseniz siparişinizi hemen onaylıyoruz. IBAN: <span className="font-mono font-semibold">{site.bank.iban}</span>
               </p>
             )}

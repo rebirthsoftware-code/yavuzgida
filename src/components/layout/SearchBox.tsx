@@ -77,7 +77,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
               </p>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {popular.map((p) => (
-                  <button key={p} type="button" onClick={() => go(`${base}/urunler?q=${encodeURIComponent(p)}`)} className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-700 hover:border-orange-500 hover:text-orange-600">
+                  <button key={p} type="button" onClick={() => go(`${base}/urunler?q=${encodeURIComponent(p)}`)} className="rounded-full border border-ink-200 px-3 py-1 text-sm text-ink-700 hover:border-brand-500 hover:text-brand-700">
                     {p}
                   </button>
                 ))}
@@ -88,7 +88,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
               {cats.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 border-b border-ink-100 px-3 py-2">
                   {cats.map((c) => (
-                    <Link key={c.slug} href={`${base}/kategori/${c.slug}`} onClick={() => setOpen(false)} className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100">
+                    <Link key={c.slug} href={`${base}/kategori/${c.slug}`} onClick={() => setOpen(false)} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-800 hover:bg-brand-100">
                       {c.name} kategorisi <ArrowUpRight className="size-3" />
                     </Link>
                   ))}
@@ -116,7 +116,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
                   ))}
                 </ul>
               )}
-              <button type="button" onClick={() => go(`${base}/urunler?q=${encodeURIComponent(q.trim())}`)} className="block w-full border-t border-ink-100 bg-paper-50 px-4 py-2.5 text-center text-sm font-semibold text-orange-600 hover:bg-orange-50">
+              <button type="button" onClick={() => go(`${base}/urunler?q=${encodeURIComponent(q.trim())}`)} className="block w-full border-t border-ink-100 bg-paper-50 px-4 py-2.5 text-center text-sm font-semibold text-brand-700 hover:bg-brand-50">
                 “{q}” için tüm sonuçları gör
               </button>
             </div>

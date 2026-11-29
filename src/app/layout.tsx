@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { PackSprite } from "@/components/product/PackSprite";
@@ -8,6 +8,8 @@ import { getSiteConfig } from "@/lib/site-config";
 import { t } from "@/lib/content";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
+/** Başlık yazısı (serif): logo ile uyumlu, Türkçe karakter destekli */
+const display = Fraunces({ variable: "--font-display-face", subsets: ["latin", "latin-ext"], display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getSiteConfig();
@@ -21,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#16120e",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,7 +31,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const config = await getSiteConfig();
   return (
-    <html lang="tr" className={`${inter.variable} h-full antialiased`}>
+    <html lang="tr" className={`${inter.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <PackSprite />
         <ConfigProvider config={config}>{children}</ConfigProvider>
