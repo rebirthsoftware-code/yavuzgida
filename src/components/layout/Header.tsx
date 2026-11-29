@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Heart, PackageSearch, Building2, HelpCircle, Search } from "lucide-react";
+import { Phone, PackageSearch, Building2, HelpCircle, Search } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { SearchBox } from "./SearchBox";
 import { MiniCart } from "./MiniCart";
@@ -7,11 +7,11 @@ import { CategoryBar } from "./CategoryBar";
 import { MobileSearchBar } from "./MobileBits";
 import { ScrollCompact } from "./ScrollCompact";
 import { Store } from "lucide-react";
-import { categoryCounts } from "@/lib/catalog";
+import { categoryCounts, discounted } from "@/lib/catalog";
 import { ConfigLink } from "@/components/config/ConfigValue";
 
 export async function Header() {
-  const counts = await categoryCounts();
+  const [counts, deals] = await Promise.all([categoryCounts(), discounted(1)]);
   return (
     <header className="m-header sticky top-0 z-40 bg-coal-900 shadow-[0_1px_0_rgb(255_255_255/0.06)]">
       <ScrollCompact />
@@ -57,15 +57,15 @@ export async function Header() {
           <Link href="/siparis-takip" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-white hover:border-white/15 lg:flex">
             <PackageSearch className="size-5 text-gold-400" /> Sipariş Takip
           </Link>
-          <Link href="/urunler?etiket=cok-satan" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-white hover:border-white/15 lg:flex">
-            <Heart className="size-5 text-gold-400" /> Favorilerim
+          <Link href="/kurumsal" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-white hover:border-white/15 lg:flex">
+            <Building2 className="size-5 text-gold-400" /> Kurumsal
           </Link>
           <MiniCart />
         </div>
       </div>
 
       <div className="m-collapse"><MobileSearchBar /></div>
-      <CategoryBar counts={counts} />
+      <CategoryBar counts={counts} hasDeals={deals.length > 0} />
     </header>
   );
 }

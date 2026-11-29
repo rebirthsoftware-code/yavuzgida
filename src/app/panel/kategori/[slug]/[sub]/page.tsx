@@ -5,7 +5,7 @@ import { countIn, getCategoryBySlug } from "@/lib/catalog";
 import { CatalogPage } from "@/components/catalog/CatalogPage";
 
 export function generateStaticParams() {
-  return categories.flatMap((c) => c.subcategories.map((s) => ({ slug: c.slug, sub: s.slug })));
+  return categories.filter((c) => !c.hidden).flatMap((c) => c.subcategories.map((s) => ({ slug: c.slug, sub: s.slug })));
 }
 
 async function Content({ params }: Pick<PageProps<"/panel/kategori/[slug]/[sub]">, "params">) {
@@ -13,7 +13,7 @@ async function Content({ params }: Pick<PageProps<"/panel/kategori/[slug]/[sub]"
   const c = await getCategoryBySlug(slug);
   const s = c?.subcategories.find((x) => x.slug === sub);
   if (!c || !s) notFound();
-  return <CatalogPage base="/panel" title={s.name} count={await countIn(c.slug, s.slug)} crumbs={[{ label: "Tüm Ürünler", href: "/panel/urunler" }, { label: c.name, href: `/panel/kategori/${c.slug}` }, { label: s.name }]} fixedCategory={c.slug} fixedSub={s.slug} category={c} />;
+  return <CatalogPage base="/panel" title={s.name} count={await countIn(c.slug, s.slug, "panel")} crumbs={[{ label: "Tüm Ürünler", href: "/panel/urunler" }, { label: c.name, href: `/panel/kategori/${c.slug}` }, { label: s.name }]} fixedCategory={c.slug} fixedSub={s.slug} category={c} />;
 }
 
 export default function Page(props: PageProps<"/panel/kategori/[slug]/[sub]">) {

@@ -45,6 +45,8 @@ export type Product = {
   /** Popülerlik puanı (sıralama için) */
   popularity: number;
   createdAt: string;
+  /** Yalnızca anlaşmalı müşteri panelinde listelenir (mağazada görünmez) */
+  panelOnly?: boolean;
 };
 
 /** Listeleme ve aramada istemciye gönderilen hafif kayıt (açıklama/özellik yok, varyantlar var) */
@@ -64,6 +66,7 @@ export type ProductIndex = {
   popularity: number;
   createdAt: string;
   image?: string;
+  panelOnly?: boolean;
 };
 
 export type Subcategory = {

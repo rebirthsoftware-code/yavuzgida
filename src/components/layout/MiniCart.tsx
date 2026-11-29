@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import { formatPrice } from "@/lib/format";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Başlıktaki "Sepetim" düğmesi + üzerine gelince açılan mini sepet. */
@@ -57,7 +57,7 @@ export function MiniCart() {
               {items.slice(0, 6).map((it) => (
                 <li key={`${it.slug}-${it.variantId}`} className="flex items-center gap-3 px-4 py-2.5">
                   <span className="grid size-12 shrink-0 place-items-center rounded-md bg-paper-100">
-                    <PackArt art={it.art} hue={it.hue} name={it.name} brand={it.brand} className="h-10" />
+                    <ProductThumb art={it.art} hue={it.hue} name={it.name} brand={it.brand} image={it.image} className="h-10" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-ink-900">

@@ -18,8 +18,11 @@ export function toIndex(p: Product): ProductIndex {
     popularity: p.popularity,
     createdAt: p.createdAt,
     ...(p.image ? { image: p.image } : {}),
+    ...(p.panelOnly ? { panelOnly: true } : {}),
   };
 }
 
 export const minPriceOf = (p: ProductIndex) => Math.min(...p.variants.map((v) => v.price));
+/** Fiyatı girilmemiş ürün: mağazada "Fiyat sorunuz" olarak gösterilir, sepete eklenmez. */
+export const priceOnRequest = (price: number) => !(price > 0);
 export const inStockOf = (p: ProductIndex) => p.variants.some((v) => v.inStock);

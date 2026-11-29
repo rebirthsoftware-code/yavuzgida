@@ -6,7 +6,7 @@ import { countIn, getCategoryBySlug } from "@/lib/catalog";
 import { CatalogPage } from "@/components/catalog/CatalogPage";
 
 export function generateStaticParams() {
-  return categories.map((c) => ({ slug: c.slug }));
+  return categories.filter((c) => !c.hidden).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/kategori/[slug]">): Promise<Metadata> {

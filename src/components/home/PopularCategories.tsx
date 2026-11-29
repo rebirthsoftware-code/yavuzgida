@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ProductIndex } from "@/lib/types";
 import type { Category } from "@/lib/types";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 
 export function PopularCategories({ samples, counts , categories }: { samples: Record<string, ProductIndex[]>; counts: Record<string, number> ; categories: Category[] }) {
   const picks = categories.slice(0, 8);
@@ -14,7 +14,7 @@ export function PopularCategories({ samples, counts , categories }: { samples: R
           <p className="text-xs text-ink-500">{counts[c.slug] ?? 0} ürün</p>
           <div className="mt-3 flex h-24 items-end justify-center gap-1 rounded-lg p-2" style={{ background: c.colorSoft }}>
             {(samples[c.slug] ?? []).slice(0, 3).map((p, i) => (
-              <PackArt key={p.slug} art={p.art} hue={p.hue} name={p.name} brand={p.brand} className={`${i === 1 ? "h-full" : "h-[80%]"} w-auto drop-shadow-md`} />
+              <ProductThumb key={p.slug} art={p.art} hue={p.hue} name={p.name} brand={p.brand} image={p.image} className={`${i === 1 ? "h-full" : "h-[80%]"} w-auto drop-shadow-md`} />
             ))}
           </div>
           <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-orange-600">

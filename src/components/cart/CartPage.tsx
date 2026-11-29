@@ -8,7 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
 import { computeDiscount } from "@/lib/discount";
 import { ButtonLink } from "@/components/ui/Button";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 import { buildOrderMessage, whatsappLink, type OrderForm } from "@/lib/whatsapp";
 import { Field, inputCls } from "@/components/ui/PageShell";
 
@@ -90,7 +90,7 @@ export function CartPage() {
             {items.map((it) => (
               <li key={`${it.slug}-${it.variantId}`} className="grid grid-cols-[72px_1fr] gap-3 px-4 py-4 sm:grid-cols-[88px_1fr_auto_auto] sm:items-center sm:gap-4">
                 <Link href={it.custom ? "/ozel-harman" : `/urun/${it.slug}`} className="grid aspect-square place-items-center rounded-md border border-ink-100 bg-paper-50">
-                  <PackArt art={it.art} hue={it.hue} name={it.name} brand={it.brand} className="h-[80%]" />
+                  <ProductThumb art={it.art} hue={it.hue} name={it.name} brand={it.brand} image={it.image} className="h-[80%]" />
                 </Link>
                 <div className="min-w-0">
                   <Link href={it.custom ? "/ozel-harman" : `/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-orange-600">

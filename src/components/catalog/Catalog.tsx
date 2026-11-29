@@ -25,24 +25,26 @@ const SORTS = [
   ["puan", "En Çok Değerlendirilen"],
 ] as const;
 const PRICE_RANGES: [number, number][] = [
-  [0, 50],
-  [50, 150],
-  [150, 500],
-  [500, 1500],
-  [1500, 0],
+  [0, 250],
+  [250, 400],
+  [400, 700],
+  [700, 1000],
+  [1000, 0],
 ];
 
 export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; fixedSub?: string }) {
   const { commerce } = useSiteConfig();
   const categories = useCategories();
   const categoryMap = useCategoryMap();
-  const all = useCatalogIndex();
   const sp = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
   const [brandQ, setBrandQ] = useState("");
   const { showPrices, base: linkBase } = useCart();
+  const all = useCatalogIndex(!showPrices);
+  const hasRatings = useMemo(() => all.some((p) => p.reviews > 0), [all]);
+  const usedTags = useMemo(() => new Set(all.flatMap((p) => p.tags)), [all]);
 
   const q = sp.get("q") ?? "";
   const cat = fixedCategory ?? sp.get("kategori") ?? "";
@@ -102,6 +104,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
     let list = base;
     if (brands.length) list = list.filter((p) => brands.includes(p.brand));
     if (tags.length) list = list.filter((p) => tags.every((t) => p.tags.includes(t)));
+    if (min || max) list = list.filter((p) => minPriceOf(p) > 0);
     if (min) list = list.filter((p) => minPriceOf(p) >= min);
     if (max) list = list.filter((p) => minPriceOf(p) <= max);
     if (stock) list = list.filter(inStockOf);
@@ -110,7 +113,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
     const sorted = [...list];
     switch (sort) {
       case "fiyat-artan":
-        sorted.sort((a, b) => minPriceOf(a) - minPriceOf(b));
+        sorted.sort((a, b) => (minPriceOf(a) > 0 ? minPriceOf(a) : Infinity) - (minPriceOf(b) > 0 ? minPriceOf(b) : Infinity));
         break;
       case "fiyat-azalan":
         sorted.sort((a, b) => minPriceOf(b) - minPriceOf(a));
@@ -230,9 +233,10 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
       </Group>
       )}
 
+      {usedTags.size > 0 && (
       <Group title="Özellikler" open>
         <ul className="space-y-1">
-          {TAGS.map((t) => {
+          {TAGS.filter((t) => usedTags.has(t)).map((t) => {
             const on = tags.includes(t);
             return (
               <li key={t}>
@@ -245,14 +249,17 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           })}
         </ul>
       </Group>
+      )}
 
       <Group title="Diğer" open>
+        {hasRatings && (
         <label className="flex cursor-pointer items-center gap-2 py-0.5">
           <input type="checkbox" checked={rated} onChange={() => setParams({ puan: rated ? null : "4" })} className={check} />
           <span className="inline-flex items-center gap-1 text-ink-700">
             <Star className="size-3.5 text-star" fill="currentColor" strokeWidth={0} /> 4 yıldız ve üzeri
           </span>
         </label>
+        )}
         {showPrices && (
         <label className="flex cursor-pointer items-center gap-2 py-0.5">
           <input type="checkbox" checked={freeShip} onChange={() => setParams({ kargo: freeShip ? null : "1" })} className={check} />
@@ -305,7 +312,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
               { k: "etiket", v: "cok-satan", l: "Çok Satan" },
               { k: "kargo", v: "1", l: "Kargo Bedava" },
               { k: "puan", v: "4", l: "4★ ve üzeri" },
-            ].filter(({ k, v }) => showPrices || (k !== "kargo" && v !== "indirim")).map(({ k, v, l }) => {
+            ].filter(({ k, v }) => (showPrices || (k !== "kargo" && v !== "indirim")) && (k !== "puan" || hasRatings) && (k !== "etiket" || usedTags.has(v as ProductTag))).map(({ k, v, l }) => {
               const on = k === "etiket" ? tags.includes(v as ProductTag) : sp.get(k) === v;
               const toggle = () => (k === "etiket" ? setParams({ etiket: on ? tags.filter((x) => x !== v) : [...tags, v] }) : setParams({ [k]: on ? null : v }));
               return (
@@ -320,7 +327,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           </p>
           <div className="relative min-w-0 max-w-[10.5rem] sm:max-w-none">
             <select value={sort} onChange={(e) => setParams({ sirala: e.target.value === "populer" ? null : e.target.value })} className="h-9 w-full appearance-none truncate rounded-md border border-ink-200 bg-white pl-3 pr-8 text-sm font-medium outline-none focus:border-orange-500">
-              {SORTS.filter(([v]) => showPrices || !v.startsWith("fiyat")).map(([v, l]) => (
+              {SORTS.filter(([v]) => (showPrices || !v.startsWith("fiyat")) && (v !== "puan" || hasRatings) && v !== "cok-satan").map(([v, l]) => (
                 <option key={v} value={v}>
                   {l}
                 </option>

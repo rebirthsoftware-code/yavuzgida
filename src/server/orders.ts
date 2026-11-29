@@ -50,7 +50,7 @@ export async function computeOrder(items: { productSlug: string; variantId: stri
     const product = products.find((p) => p.slug === it.productSlug);
     const variant = product?.variants.find((v) => v.id === it.variantId);
     const qty = Math.min(99, Math.max(1, Number(it.quantity) || 0));
-    if (!product || !variant || !variant.inStock || qty < 1) continue;
+    if (!product || !variant || !variant.inStock || qty < 1 || !(variant.price > 0)) continue;
     lines.push({
       productSlug: product.slug,
       name: `${product.brand} ${product.name}`,

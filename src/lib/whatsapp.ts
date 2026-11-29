@@ -20,7 +20,7 @@ export function buildOrderMessage(items: CartItem[], form: OrderForm, withPrices
   });
   if (withPrices) {
     const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-    lines.push("", `Ara toplam: ${formatPrice(total)} (KDV dâhil)`);
+    lines.push("", `Ara toplam: ${formatPrice(total)}`);
   }
   if (form.note) lines.push("", `Not: ${form.note}`);
   lines.push("", `Toplam ${items.reduce((s, i) => s + i.qty, 0)} adet · ${items.length} kalem`);

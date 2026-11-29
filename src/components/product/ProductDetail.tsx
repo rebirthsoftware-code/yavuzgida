@@ -3,6 +3,7 @@ import { Heart, Share2 } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { getProducts, related, minPrice, getCategories } from "@/lib/catalog";
 import { toIndex } from "@/lib/index-of";
+import { imageUrl } from "@/lib/images";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Stars } from "@/components/ui/Stars";
 import { TagBadge } from "@/components/ui/Badge";
@@ -14,7 +15,7 @@ import { ProductTabs } from "@/components/product/ProductTabs";
 
 /** Ürün detayı: mağaza ve anlaşmalı müşteri paneli ortak kullanır (base: "" | "/panel"). */
 export async function ProductDetail({ p, base = "" }: { p: Product; base?: string }) {
-  const [relRaw, products, cats] = await Promise.all([related(p, 8), getProducts(), getCategories()]);
+  const [relRaw, products, cats] = await Promise.all([related(p, 8, base ? "panel" : "shop"), getProducts(base ? "panel" : "shop"), getCategories()]);
   const cat = cats.find((c) => c.slug === p.category) ?? { slug: p.category, name: p.category, subcategories: [] as { slug: string; name: string }[] };
   const sub = cat.subcategories.find((s) => s.slug === p.subcategory);
   const rel = relRaw.map(toIndex);
@@ -28,15 +29,20 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
     brand: { "@type": "Brand", name: p.brand },
     sku: p.variants[0].sku,
     description: p.description,
-    aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "TRY",
-      lowPrice: minPrice(p),
-      highPrice: Math.max(...p.variants.map((v) => v.price)),
-      offerCount: p.variants.length,
-      availability: p.variants.some((v) => v.inStock) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    },
+    ...(p.reviews > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews } } : {}),
+    ...(imageUrl(p.image) ? { image: imageUrl(p.image) } : {}),
+    ...(minPrice(p) > 0
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "TRY",
+            lowPrice: minPrice(p),
+            highPrice: Math.max(...p.variants.map((v) => v.price)),
+            offerCount: p.variants.length,
+            availability: p.variants.some((v) => v.inStock) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          },
+        }
+      : {}),
   };
 
   return (
@@ -57,9 +63,14 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
                 {p.name}
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <Stars rating={p.rating} count={p.reviews} size="md" />
-                <span className="text-xs text-ink-500">{p.reviews} Değerlendirme</span>
-                <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.7rem] font-semibold text-sky-700">{p.sold} adet satıldı</span>
+                {p.reviews > 0 && (
+                  <>
+                    <Stars rating={p.rating} count={p.reviews} size="md" />
+                    <span className="text-xs text-ink-500">{p.reviews} Değerlendirme</span>
+                  </>
+                )}
+                {p.sold > 0 && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.7rem] font-semibold text-sky-700">{p.sold} adet satıldı</span>}
+                <span className="font-mono text-xs text-ink-400">Stok kodu: {p.variants[0].sku}</span>
               </div>
               {p.tags.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5">

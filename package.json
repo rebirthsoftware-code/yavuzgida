@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "catalog": "node scripts/generate-catalog.mjs"
+    "catalog": "node scripts/build-catalog.mjs",
+    "catalog:demo": "node scripts/generate-catalog.mjs",
+    "images": "node scripts/process-images.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

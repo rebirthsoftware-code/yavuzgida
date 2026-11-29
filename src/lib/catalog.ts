@@ -21,10 +21,13 @@ export type Catalog = {
   brands: string[];
 };
 
-export async function getCatalog(): Promise<Catalog> {
+/** "shop": herkese açık mağaza (yalnızca panele özel ürünler hariç) · "panel": anlaşmalı müşteri paneli (tümü) */
+export type Scope = "shop" | "panel";
+
+export async function getCatalog(scope: Scope = "shop"): Promise<Catalog> {
   const { patches, customs, config } = await loadContent();
   const visible = new Set(effectiveCategories(config).map((c) => c.slug));
-  const products = mergeCatalog(baseProducts, patches, customs).filter((p) => visible.has(p.category));
+  const products = mergeCatalog(baseProducts, patches, customs).filter((p) => visible.has(p.category) && (scope === "panel" || !p.panelOnly));
   const counts: Record<string, number> = {};
   for (const p of products) counts[p.category] = (counts[p.category] ?? 0) + 1;
   return {
@@ -36,44 +39,44 @@ export async function getCatalog(): Promise<Catalog> {
   };
 }
 
-export async function getProducts(): Promise<Product[]> {
-  return (await getCatalog()).products;
+export async function getProducts(scope: Scope = "shop"): Promise<Product[]> {
+  return (await getCatalog(scope)).products;
 }
 
-export async function getProduct(slug: string): Promise<Product | undefined> {
-  return (await getCatalog()).bySlug.get(slug);
+export async function getProduct(slug: string, scope: Scope = "shop"): Promise<Product | undefined> {
+  return (await getCatalog(scope)).bySlug.get(slug);
 }
 
 export function minPrice(p: Product): number {
   return Math.min(...p.variants.map((v) => v.price));
 }
 
-export async function productsIn(category: string, subcategory?: string): Promise<Product[]> {
-  return (await getProducts()).filter((p) => p.category === category && (!subcategory || p.subcategory === subcategory));
+export async function productsIn(category: string, subcategory?: string, scope: Scope = "shop"): Promise<Product[]> {
+  return (await getProducts(scope)).filter((p) => p.category === category && (!subcategory || p.subcategory === subcategory));
 }
 
-export async function countIn(category: string, subcategory?: string): Promise<number> {
-  return (await productsIn(category, subcategory)).length;
+export async function countIn(category: string, subcategory?: string, scope: Scope = "shop"): Promise<number> {
+  return (await productsIn(category, subcategory, scope)).length;
 }
 
-export async function categoryCounts(): Promise<Record<string, number>> {
-  return (await getCatalog()).counts;
+export async function categoryCounts(scope: Scope = "shop"): Promise<Record<string, number>> {
+  return (await getCatalog(scope)).counts;
 }
 
-export async function bestSellers(limit = 12): Promise<Product[]> {
-  return [...(await getProducts())].sort((a, b) => b.popularity - a.popularity).slice(0, limit);
+export async function bestSellers(limit = 12, scope: Scope = "shop"): Promise<Product[]> {
+  return [...(await getProducts(scope))].sort((a, b) => b.popularity - a.popularity).slice(0, limit);
 }
 
 export async function newArrivals(limit = 12): Promise<Product[]> {
-  return [...(await getProducts())].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, limit);
+  return [...(await getProducts())].sort((a, b) => (a.createdAt === b.createdAt ? b.popularity - a.popularity : a.createdAt < b.createdAt ? 1 : -1)).slice(0, limit);
 }
 
 export async function discounted(limit = 12): Promise<Product[]> {
   return (await getProducts()).filter((p) => p.tags.includes("indirim")).sort((a, b) => b.popularity - a.popularity).slice(0, limit);
 }
 
-export async function related(p: Product, limit = 8): Promise<Product[]> {
-  const all = await getProducts();
+export async function related(p: Product, limit = 8, scope: Scope = "shop"): Promise<Product[]> {
+  const all = await getProducts(scope);
   const same = all.filter((x) => x.slug !== p.slug && x.subcategory === p.subcategory && x.category === p.category);
   const more = all.filter((x) => x.slug !== p.slug && x.category === p.category && x.subcategory !== p.subcategory);
   return [...same, ...more].slice(0, limit);

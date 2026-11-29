@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import indexJson from "@/data/catalog-index.json";
 import type { ProductIndex } from "./types";
 import { DEMO_ADMIN } from "./api";
@@ -40,8 +40,10 @@ function snapshot(): ProductIndex[] {
   return current;
 }
 
-export function useCatalogIndex(): ProductIndex[] {
-  const index = useSyncExternalStore(subscribe, snapshot, () => staticIndex);
+/** @param includePanelOnly anlaşmalı müşteri panelinde true: yalnızca panele özel ürünler de gelir */
+export function useCatalogIndex(includePanelOnly = false): ProductIndex[] {
+  const all = useSyncExternalStore(subscribe, snapshot, () => staticIndex);
+  const index = useMemo(() => (includePanelOnly ? all : all.filter((p) => !p.panelOnly)), [all, includePanelOnly]);
   useEffect(() => {
     if (DEMO_ADMIN || fetched || !site.api.url) return;
     fetched = true;

@@ -29,6 +29,7 @@ function Countdown() {
 }
 
 export function FlashDeals({ items , title = "⚡ Flaş Ürünler", sub = "Gün sonuna kadar geçerli fiyatlar" }: { items: ProductIndex[] ; title?: string; sub?: string }) {
+  if (items.length === 0) return null;
   return (
     <section className="rounded-xl border border-orange-100 bg-gradient-to-b from-orange-50 to-white p-4 sm:p-5">
       <SectionHeading title={title} sub={sub} href="/urunler?etiket=indirim&sirala=populer">

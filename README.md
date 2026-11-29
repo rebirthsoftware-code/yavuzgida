@@ -64,13 +64,21 @@ Yerel test: `mkdir data && DATABASE_URL=file:./data/yavuz.db ADMIN_PASSWORD=admi
 
 ## Katalog veri modeli
 
-`src/lib/types.ts` → `Product` (marka, kategori, alt kategori, etiketler, çoklu **varyant**: etiket, SKU, fiyat, eski fiyat, miktar/birim, koli adedi, stok).
+`src/lib/types.ts` → `Product` (marka, kategori, alt kategori, etiketler, çoklu **varyant**: etiket, SKU, fiyat, eski fiyat, miktar/birim, koli adedi, stok; `panelOnly`: yalnızca anlaşmalı panelde).
 
-- Kategoriler ve alt kategoriler: `src/lib/categories.ts` (13 ana, 66 alt kategori; kafe ve pastane odaklı)
-- Ürünler: `src/data/catalog.json` (tam) ve `src/data/catalog-index.json` (listeleme/arama için hafif kopya, varyantlar dâhil ~35 KB gzip)
-- Örnek katalog üretici: `node scripts/generate-catalog.mjs` (780+ yer tutucu kafe ve pastane ürünü, deterministik; puan, satış adedi ve ambalaj tipi dâhil)
+- **Gerçek katalog:** `node scripts/build-catalog.mjs` (`npm run catalog`) tedarikçi fiyat listelerinden 203 ürün üretir: Unicomix (şurup, püre, dekor/profesyonel sos, toz içecek, pompa), Da Vinci (şurup, sos), Bonmiel (şurup, sos), Efes waffle sosları, Yavuz Gıda kahve/çay/bar ürünleri. Listelerde üstü çizili ürünler alınmamıştır. Çıktı: `src/data/catalog.json` + `catalog-index.json`.
+- **Fiyatlar:** Unicomix için listedeki SAHA sütunu (KDV hariç), diğerleri listedeki fiyat. Fiyatı olmayan ürünler (Bonmiel, pompalar) `price: 0` → mağazada **"Fiyat sorunuz"** + WhatsApp düğmesi, sepete eklenemez; panelde normal listelenir.
+- **Kategoriler:** `src/lib/categories.ts` varsayılan ağaç (Şuruplar, Meyve Püreleri, Soslar, Kahve, Toz İçecekler, Çay & Bitki Çayı, Bar & Servis). Ürünü henüz olmayan kategoriler `hidden: true` ile bekler; yönetim panelinden açılır.
+- Puan/yorum/satış adedi gerçek veri olmadığı için 0'dır ve arayüzde gizlenir.
+- Eski örnek katalog üretici: `npm run catalog:demo` (yer tutucu ürünler; kullanılmıyor).
 
-Gerçek liste geldiğinde aynı JSON biçimini üreten bir içe aktarma scripti yazılacak; bileşenler değişmeyecek.
+## Ürün görselleri (GitHub'da, Vercel'de değil)
+
+Görseller depoda **`gorseller/`** klasöründe durur (`public/` dışında, `.vercelignore` içinde) ve site onları CDN ile çeker: `site.images.base` = `https://cdn.jsdelivr.net/gh/<depo>@<dal>/gorseller` (`NEXT_PUBLIC_IMAGE_BASE` ile değiştirilir; dal `main` olunca güncelleyin). Vercel görsel optimizasyonu kapalıdır (`images.unoptimized`).
+
+- Ürün kaydındaki `image` alanı göreli yoldur: `urunler/<marka>/<slug>.webp` (`lib/images.ts → imageUrl`). Tam `https://…` adresi de yazılabilir.
+- Yeni görsel eklemek: `eslesme.tsv` dosyasına `kaynak-dosya<TAB>marka/urun-slug` satırları yazıp `npm run images -- eslesme.tsv` (kırpar, 800×800 beyaz kare webp üretir), ardından `npm run catalog` (dosyası olan ürünlere görseli otomatik bağlar), commit + push.
+- Görseli olmayan ürünlerde üretilen ambalaj çizimi gösterilir. Eksikleri listelemek: `node scripts/build-catalog.mjs --missing`.
 
 ## Yerel çalıştırma
 

@@ -10,7 +10,7 @@ import { useCatalogIndex } from "@/lib/use-catalog-index";
 import { useCategories, useCategoryMap } from "@/components/config/ConfigProvider";
 import { formatPrice } from "@/lib/format";
 import { minPriceOf } from "@/lib/index-of";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 
 const popular = ["Espresso", "Karamel şurubu", "Yulaf sütü", "Karton bardak", "Salep", "Matcha", "Tamper", "Stick şeker"];
 
@@ -42,7 +42,7 @@ function Panel({ close }: { close: () => void }) {
   const [q, setQ] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  const index = useCatalogIndex();
+  const index = useCatalogIndex(!showPrices);
   const categories = useCategories();
   const categoryMap = useCategoryMap();
   const results = useMemo(() => searchProducts(index, q, 12), [index, q]);
@@ -100,7 +100,7 @@ function Panel({ close }: { close: () => void }) {
               <li key={r.slug}>
                 <Link href={`${base}/urun/${r.slug}`} onClick={close} className="flex items-center gap-3 px-4 py-2.5">
                   <span className="grid size-12 shrink-0 place-items-center rounded-md bg-paper-100">
-                    <PackArt art={r.art} hue={r.hue} name={r.name} brand={r.brand} className="h-10" />
+                    <ProductThumb art={r.art} hue={r.hue} name={r.name} brand={r.brand} image={r.image} className="h-10" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm">
@@ -108,7 +108,7 @@ function Panel({ close }: { close: () => void }) {
                     </span>
                     <span className="block text-xs text-ink-500">{categoryMap[r.category]?.name}</span>
                   </span>
-                  {showPrices && <span className="text-sm font-bold">{formatPrice(minPriceOf(r))}</span>}
+                  {showPrices && <span className="text-sm font-bold">{minPriceOf(r) > 0 ? formatPrice(minPriceOf(r)) : "Fiyat sorunuz"}</span>}
                 </Link>
               </li>
             ))}

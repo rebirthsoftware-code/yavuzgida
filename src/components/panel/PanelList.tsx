@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Minus, Plus, Trash2, ClipboardList, ArrowRight, MessageCircle, Copy, Check, Loader2 } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 import { ButtonLink } from "@/components/ui/Button";
 import { Field, inputCls } from "@/components/ui/PageShell";
 import { buildOrderMessage, type OrderForm } from "@/lib/whatsapp";
@@ -70,7 +70,7 @@ export function PanelList() {
           {items.map((it) => (
             <li key={`${it.slug}-${it.variantId}`} className="grid grid-cols-[64px_1fr] gap-3 px-4 py-3 sm:grid-cols-[72px_1fr_auto_auto] sm:items-center sm:gap-4">
               <Link href={`/panel/urun/${it.slug}`} className="grid aspect-square place-items-center rounded-md border border-ink-100 bg-paper-50">
-                <PackArt art={it.art} hue={it.hue} name={it.name} brand={it.brand} className="h-[80%]" />
+                <ProductThumb art={it.art} hue={it.hue} name={it.name} brand={it.brand} image={it.image} className="h-[80%]" />
               </Link>
               <div className="min-w-0">
                 <Link href={`/panel/urun/${it.slug}`} className="text-sm text-ink-800 hover:text-orange-600">

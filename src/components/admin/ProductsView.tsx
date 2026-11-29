@@ -9,6 +9,7 @@ import { useCategories } from "@/components/config/ConfigProvider";
 import { allCategories } from "@/lib/content";
 import type { Category } from "@/lib/types";
 import { formatPrice, cn } from "@/lib/format";
+import { imageUrl } from "@/lib/images";
 import { PackArt } from "@/components/product/PackArt";
 import { Drawer } from "./Drawer";
 import { Field, Input, TextArea, Select, Toggle, NumberInput, SaveButton, ErrorNote, useSaver, inputCls } from "./fields";
@@ -262,7 +263,7 @@ function Thumb({ p }: { p: Product }) {
   void 0;
   return (
     <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-100 bg-paper-50">
-      {p.image ? <img src={p.image} alt="" className="h-full w-full object-cover" /> : <PackArt art={p.art} hue={p.hue} name={p.name} brand={p.brand} className="h-9 w-auto" />}
+      {p.image ? <img src={imageUrl(p.image)} alt="" className="h-full w-full object-cover" /> : <PackArt art={p.art} hue={p.hue} name={p.name} brand={p.brand} className="h-9 w-auto" />}
     </span>
   );
 }
@@ -271,6 +272,8 @@ function Badges({ p }: { p: AdminProduct }) {
   return (
     <>
       {p.hidden && <span className="rounded bg-ink-900 px-1.5 py-0.5 text-[0.62rem] font-bold text-white">Gizli</span>}
+      {p.panelOnly && <span className="rounded bg-coal-900 px-1.5 py-0.5 text-[0.62rem] font-bold text-gold-400">Yalnızca panel</span>}
+      {p.variants.every((v) => !(v.price > 0)) && <span className="rounded bg-paper-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-ink-600">Fiyat sorunuz</span>}
       {p.custom && <span className="rounded bg-gold-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-gold-600">Eklenen</span>}
       {!p.custom && p.patched && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-[0.62rem] font-bold text-sky-700">Düzenlendi</span>}
       {!p.variants.some((v) => v.inStock) && <span className="rounded bg-red-100 px-1.5 py-0.5 text-[0.62rem] font-bold text-red-600">Stok yok</span>}
@@ -289,6 +292,7 @@ type Draft = {
   image: string;
   tags: ProductTag[];
   hidden: boolean;
+  panelOnly: boolean;
   variants: Variant[];
 };
 
@@ -297,7 +301,7 @@ const emptyVariant = (k: number): Variant => ({ id: `v${k}`, label: "", sku: "",
 function ProductEditor({ token, slug, categories, onClose, onChanged }: { token: string; slug: string | null; categories: Category[]; onClose: () => void; onChanged: () => void }) {
   const isNew = slug === null;
   const [orig, setOrig] = useState<AdminProduct | null>(null);
-  const [draft, setDraft] = useState<Draft | null>(isNew ? { name: "", brand: "", category: categories[0].slug, subcategory: categories[0].subcategories[0]?.slug ?? "", short: "", description: "", image: "", tags: [], hidden: false, variants: [emptyVariant(1)] } : null);
+  const [draft, setDraft] = useState<Draft | null>(isNew ? { name: "", brand: "", category: categories[0].slug, subcategory: categories[0].subcategories[0]?.slug ?? "", short: "", description: "", image: "", tags: [], hidden: false, panelOnly: false, variants: [emptyVariant(1)] } : null);
   const [removed, setRemoved] = useState<string[]>([]);
   const { state, error, run } = useSaver();
   const [busy, setBusy] = useState(false);
@@ -309,7 +313,7 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
       if (!alive) return;
       if (r.status === "success" && r.product) {
         setOrig(r.product);
-        setDraft({ name: r.product.name, brand: r.product.brand, category: r.product.category, subcategory: r.product.subcategory, short: r.product.short, description: r.product.description, image: r.product.image ?? "", tags: r.product.tags, hidden: r.product.hidden, variants: r.product.variants.map((v) => ({ ...v })) });
+        setDraft({ name: r.product.name, brand: r.product.brand, category: r.product.category, subcategory: r.product.subcategory, short: r.product.short, description: r.product.description, image: r.product.image ?? "", tags: r.product.tags, hidden: r.product.hidden, panelOnly: Boolean(r.product.panelOnly), variants: r.product.variants.map((v) => ({ ...v })) });
       }
     });
     return () => {
@@ -328,9 +332,9 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
       return;
     }
     const ok = await run(async () => {
-      if (isNew) return admin.createProduct(token, { name: draft.name, brand: draft.brand, category: draft.category, subcategory: draft.subcategory, short: draft.short, description: draft.description, tags: draft.tags, image: draft.image || undefined, variants: draft.variants });
+      if (isNew) return admin.createProduct(token, { name: draft.name, brand: draft.brand, category: draft.category, subcategory: draft.subcategory, short: draft.short, description: draft.description, tags: draft.tags, image: draft.image || undefined, variants: draft.variants, panelOnly: draft.panelOnly || undefined });
       if (orig?.custom) {
-        const full: Product = { ...orig, name: draft.name, brand: draft.brand, category: draft.category, subcategory: draft.subcategory, short: draft.short, description: draft.description, tags: draft.tags, variants: draft.variants, image: draft.image || undefined };
+        const full: Product = { ...orig, name: draft.name, brand: draft.brand, category: draft.category, subcategory: draft.subcategory, short: draft.short, description: draft.description, tags: draft.tags, variants: draft.variants, image: draft.image || undefined, panelOnly: draft.panelOnly || undefined };
         return admin.patchProduct(token, slug!, { full, hidden: draft.hidden });
       }
       const patch = {
@@ -343,6 +347,7 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
         tags: draft.tags,
         image: draft.image,
         hidden: draft.hidden,
+        panelOnly: draft.panelOnly,
         variants: [...draft.variants.map((v) => ({ ...v })), ...removed.map((id) => ({ id, remove: true as const }))],
       };
       return admin.patchProduct(token, slug!, patch);
@@ -412,9 +417,9 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
             </Field>
           </div>
 
-          <Field label="Görsel adresi (URL)" hint="Fotoğrafı bir adrese yükleyip bağlantısını yapıştırın; boş bırakılırsa üretilen ambalaj görseli gösterilir.">
+          <Field label="Görsel adresi" hint="Tam adres (https://…) veya GitHub'daki gorseller/ klasörüne göre yol (ör. urunler/unicomix/x.webp). Boşsa üretilen ambalaj görseli gösterilir. Fiyat 0 girilirse mağazada “Fiyat sorunuz” yazar.">
             <div className="flex items-center gap-3">
-              <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-200 bg-paper-50">{draft.image ? <img src={draft.image} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-5 text-ink-300" />}</span>
+              <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-200 bg-paper-50">{draft.image ? <img src={imageUrl(draft.image)} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-5 text-ink-300" />}</span>
               <Input value={draft.image} onChange={(e) => set("image", e.target.value)} placeholder="https://…/urun.jpg" />
               {draft.image && (
                 <button type="button" onClick={() => set("image", "")} aria-label="Görseli kaldır" className="grid size-9 shrink-0 place-items-center rounded-lg border border-ink-200 hover:bg-paper-100">
@@ -506,6 +511,7 @@ function ProductEditor({ token, slug, categories, onClose, onChanged }: { token:
           {!isNew && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-200 p-3">
               <Toggle checked={!draft.hidden} onChange={(c) => set("hidden", !c)} label={draft.hidden ? "Mağazada gizli" : "Mağazada yayında"} />
+              <Toggle checked={draft.panelOnly} onChange={(c) => set("panelOnly", c)} label="Yalnızca anlaşmalı panelde" />
               <button type="button" onClick={() => void reset()} disabled={busy || (!orig?.custom && !orig?.patched)} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-red-600/40 px-3 text-xs font-bold text-red-600 hover:bg-red-100 disabled:opacity-40">
                 {orig?.custom ? <Trash2 className="size-3.5" /> : <RotateCcw className="size-3.5" />} {orig?.custom ? "Ürünü sil" : "Varsayılana dön"}
               </button>

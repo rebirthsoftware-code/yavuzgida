@@ -11,7 +11,7 @@ export function Gallery({ product }: { product: Product }) {
   const v = product.variants[i] ?? product.variants[0];
   return (
     <div className="flex gap-3">
-      <div className="hidden w-16 flex-col gap-2 sm:flex">
+      <div className={`hidden w-16 flex-col gap-2 ${product.variants.length > 1 ? "sm:flex" : ""}`}>
         {product.variants.map((x, k) => (
           <button key={x.id} onClick={() => setI(k)} aria-label={x.label} className={`grid aspect-square place-items-center rounded-md border-2 bg-paper-50 ${k === i ? "border-orange-500" : "border-ink-200 hover:border-ink-400"}`}>
             <PackArt art={product.art} hue={product.hue} name={product.name} brand={product.brand} className="h-12" />

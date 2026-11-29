@@ -9,7 +9,7 @@ export function generateStaticParams() {
 
 async function Content({ params }: Pick<PageProps<"/panel/urun/[slug]">, "params">) {
   const { slug } = await params;
-  const p = await getProduct(slug);
+  const p = await getProduct(slug, "panel");
   if (!p) notFound();
   return <ProductDetail p={p} base="/panel" />;
 }

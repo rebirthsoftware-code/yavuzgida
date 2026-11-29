@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 import { Banknote, CreditCard, Loader2, Lock, AlertCircle } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
-import { PackArt } from "@/components/product/PackArt";
+import { ProductThumb } from "@/components/product/ProductThumb";
 import { checkoutSchema, cities, buildOrderRecord, computeCartTotals, type CheckoutInput, type PaymentMethod } from "@/lib/order";
 import { saveLastOrder } from "@/lib/last-order";
 import { paytrEnabled } from "@/lib/paytr";
@@ -368,7 +368,7 @@ export function CheckoutForm() {
             {lines.map((l) => (
               <li key={`${l.slug}-${l.variantId}`} className="flex items-center gap-3">
                 <span className="grid h-16 w-14 shrink-0 place-items-center rounded-lg bg-paper-50">
-                  <PackArt art={l.art} hue={l.hue} name={l.name} brand={l.brand} className="h-14" />
+                  <ProductThumb art={l.art} hue={l.hue} name={l.name} brand={l.brand} image={l.image} className="h-14" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-ink-900">

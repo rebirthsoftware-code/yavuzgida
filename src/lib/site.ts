@@ -35,6 +35,11 @@ export const site = {
     /** Kart ödemesi arayüzde gösterilsin mi (NEXT_PUBLIC_CARD_PAYMENTS=0 ile kapatılır) */
     cardPaymentsEnabled: process.env.NEXT_PUBLIC_CARD_PAYMENTS !== "0",
   },
+  /**
+   * Ürün görselleri GitHub deposundaki `gorseller/` klasöründe durur ve jsDelivr CDN üzerinden çekilir;
+   * Vercel'e yüklenmez. Dal adı değişirse (ör. main) NEXT_PUBLIC_IMAGE_BASE ile güncellenir.
+   */
+  images: { base: pick(process.env.NEXT_PUBLIC_IMAGE_BASE, "https://cdn.jsdelivr.net/gh/rebirthsoftware-code/yavuzgida@claude/umba-gida-ecommerce-48prkj/gorseller").replace(/\/$/, "") },
   /** Sipariş API'si aynı uygulamadadır (Vercel). Statik demo (GitHub Pages) üzerinde çalışmaz. */
   api: { url: pick(process.env.NEXT_PUBLIC_API_URL, "/api") },
   forms: {

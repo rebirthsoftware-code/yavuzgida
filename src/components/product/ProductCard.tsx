@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, ShoppingCart, Check, Truck } from "lucide-react";
+import { Heart, ShoppingCart, Check, Truck, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import type { ProductIndex } from "@/lib/types";
 import { useCart } from "@/components/cart/CartProvider";
@@ -9,17 +9,20 @@ import { formatPrice } from "@/lib/format";
 import { Stars } from "@/components/ui/Stars";
 import { ProductImage } from "./ProductImage";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
+import { priceOnRequest } from "@/lib/index-of";
+import { whatsappLink } from "@/lib/whatsapp";
 
 /** Pazar yeri ürün kartı: görsel, rozetler, marka + ad, puan, fiyat, sepete ekle. */
 export function ProductCard({ p, priority, compact }: { p: ProductIndex; priority?: boolean; compact?: boolean }) {
-  const { commerce } = useSiteConfig();
+  const { commerce, contact } = useSiteConfig();
   const { add, qtyOf, showPrices, base } = useCart();
   const v = p.variants.find((x) => x.inStock) ?? p.variants[0];
   const inCart = qtyOf(p.slug, v.id);
   const [fav, setFav] = useState(false);
   const [flash, setFlash] = useState(false);
   const pct = v.oldPrice ? Math.round((1 - v.price / v.oldPrice) * 100) : 0;
-  const freeShip = v.price >= commerce.freeShippingThreshold;
+  const ask = showPrices && priceOnRequest(v.price);
+  const freeShip = !ask && v.price >= commerce.freeShippingThreshold;
   const soldLabel = p.sold >= 1000 ? `${(p.sold / 1000).toFixed(1).replace(".0", "")}B+` : `${p.sold}`;
 
   const addToCart = () => {
@@ -53,20 +56,25 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
             <b className="font-bold text-ink-900">{p.brand}</b> {p.name} {v.label}
           </Link>
         </h3>
-        <div className="mt-1.5">
-          <Stars rating={p.rating} count={p.reviews} />
-        </div>
+        {p.reviews > 0 && (
+          <div className="mt-1.5">
+            <Stars rating={p.rating} count={p.reviews} />
+          </div>
+        )}
         <div className="mt-2 flex flex-wrap items-center gap-1 text-[0.65rem] font-semibold">
           {showPrices && freeShip && (
             <span className="inline-flex items-center gap-1 rounded bg-green-100 px-1.5 py-0.5 text-green-600">
               <Truck className="size-3" /> Kargo Bedava
             </span>
           )}
-          <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{soldLabel} satıldı</span>
+          {p.sold > 0 && <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{soldLabel} satıldı</span>}
+          {v.caseQty && <span className="rounded bg-paper-100 px-1.5 py-0.5 text-ink-600">Koli: {v.caseQty} adet</span>}
         </div>
         <div className="mt-auto pt-3">
           {!showPrices ? (
             <span className="text-xs font-semibold text-ink-500">Anlaşmalı fiyatınız geçerlidir</span>
+          ) : ask ? (
+            <span className="whitespace-nowrap text-sm font-bold text-ink-700">Fiyat sorunuz</span>
           ) : v.oldPrice ? (
             <div className="flex flex-wrap items-baseline gap-x-1.5">
               <span className="whitespace-nowrap text-xs text-ink-400 line-through">{formatPrice(v.oldPrice)}</span>
@@ -75,6 +83,11 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
           ) : (
             <span className="whitespace-nowrap text-[1.05rem] font-extrabold text-ink-900">{formatPrice(v.price)}</span>
           )}
+          {ask ? (
+            <a href={whatsappLink(`Merhaba, ${p.brand} ${p.name} ${v.label} için fiyat almak istiyorum.`, contact.whatsapp)} target="_blank" rel="noopener" className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-md border border-[#25d366] text-sm font-semibold text-[#128c4a] transition hover:bg-[#25d366] hover:text-white">
+              <MessageCircle className="size-4" /> Fiyat Al
+            </a>
+          ) : (
           <button
             onClick={addToCart}
             disabled={!v.inStock}
@@ -85,6 +98,7 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
             {flash ? <Check className="size-4" /> : <ShoppingCart className="size-4" />}
             {flash ? "Eklendi" : inCart > 0 ? `${showPrices ? "Sepette" : "Listede"} (${inCart}) · Ekle` : v.inStock ? (showPrices ? "Sepete Ekle" : "Listeye Ekle") : "Tükendi"}
           </button>
+          )}
         </div>
       </div>
     </article>

@@ -25,7 +25,7 @@ import { LogoImage } from "@/components/ui/Logo";
 /** "Siparişiniz oluşturuluyor" → sipariş fişi: WhatsApp gönderimi ve PDF (yazdır) çıktısı. */
 export function PanelOrderSheet() {
   const config = useSiteConfig();
-  const index = useCatalogIndex();
+  const index = useCatalogIndex(true);
   const sp = useSearchParams();
   const ref = sp.get("ref") ?? "";
   const packed = sp.get("d") ?? "";

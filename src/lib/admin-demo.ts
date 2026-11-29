@@ -142,11 +142,11 @@ function samplePanelOrders(): PanelApiOrder[] {
   seed = 777;
   const now = Date.now();
   const items = [
-    { slug: "espresso-daily-blend", variantId: "1kg", brand: "Anatolia Coffee", name: "Espresso Daily Blend", variantLabel: "1 kg", sku: "YVZ-ESPRESSODA-2", qty: 6 },
-    { slug: "karamel-surubu", variantId: "700ml", brand: "Yavuz Barista", name: "Karamel Şurubu", variantLabel: "700 ml", sku: "YVZ-KARAMELSU-1", qty: 12 },
-    { slug: "barista-sut", variantId: "1l", brand: "Yavuz Barista", name: "Barista Süt", variantLabel: "1 L × 12 koli", sku: "YVZ-BARISTASU-2", qty: 4 },
-    { slug: "cheesecake-dilim", variantId: "12li", brand: "Patisse", name: "Fıstıklı Cheesecake Dilim", variantLabel: "12'li koli", sku: "YVZ-CHEESECAK-1", qty: 3 },
-    { slug: "karton-bardak-8oz", variantId: "1000", brand: "Sweet Cup", name: "Karton Bardak 8 oz", variantLabel: "1000 adet", sku: "YVZ-KARTONBAR-1", qty: 2 },
+    { slug: "espresso-blend", variantId: "std", brand: "Yavuz Gıda", name: "Espresso Blend", variantLabel: "1 kg", sku: "YG-ESPRESSO-BLEND", qty: 6 },
+    { slug: "unicomix-karamel-surubu", variantId: "std", brand: "Unicomix", name: "Karamel Şurubu", variantLabel: "700 ml", sku: "152070301", qty: 12 },
+    { slug: "unicomix-vanilya-surubu", variantId: "std", brand: "Unicomix", name: "Vanilya Şurubu", variantLabel: "700 ml", sku: "152070901", qty: 6 },
+    { slug: "unicomix-profesyonel-cikolata-sos", variantId: "std", brand: "Unicomix", name: "Profesyonel Çikolata Sos", variantLabel: "2500 g", sku: "152085001", qty: 4 },
+    { slug: "unicomix-cilek-puresi", variantId: "std", brand: "Unicomix", name: "Çilek Püresi", variantLabel: "1150 g", sku: "152120101", qty: 6 },
   ];
   const statuses: PanelStatus[] = ["yeni", "onaylandi", "hazirlaniyor", "teslim-edildi", "teslim-edildi"];
   return statuses.map((status, i) => {

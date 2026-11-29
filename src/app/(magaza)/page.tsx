@@ -20,7 +20,7 @@ export default async function HomePage() {
   const tx = (k: string) => t(config, k);
   const groups = [
     { key: "all", label: "Tümü", items: best.slice(0, 12).map(toIndex) },
-    ...categories.slice(0, 6).map((c) => ({ key: c.slug, label: c.name, items: best.filter((p) => p.category === c.slug).slice(0, 12).map(toIndex) })).filter((g) => g.items.length >= 4),
+    ...categories.slice(0, 7).map((c) => ({ key: c.slug, label: c.name, items: best.filter((p) => p.category === c.slug).slice(0, 12).map(toIndex) })).filter((g) => g.items.length >= 4),
   ];
   const samples: Record<string, ReturnType<typeof toIndex>[]> = {};
   for (const c of categories) samples[c.slug] = products.filter((p) => p.category === c.slug).slice(0, 3).map(toIndex);
@@ -50,7 +50,7 @@ export default async function HomePage() {
       </section>
 
       <section>
-        <SectionHeading title={tx("home.new.title")} sub={tx("home.new.sub")} href="/urunler?etiket=yeni&sirala=yeni" />
+        <SectionHeading title={tx("home.new.title")} sub={tx("home.new.sub")} href="/urunler?sirala=yeni" />
         <ProductRail items={fresh.map(toIndex)} />
       </section>
 

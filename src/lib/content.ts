@@ -76,7 +76,7 @@ export const defaultFaq: FaqItem[] = [
   { q: "Minimum sipariş tutarı var mı?", a: "Bireysel siparişlerde minimum tutar yoktur. Kurumsal fiyat listesi aylık alım hacmine göre düzenlenir." },
   { q: "Kargo ücreti ne kadar?", a: "2.500 ₺ ve üzeri siparişlerde kargo ücretsizdir; altında 149 ₺ kargo ücreti uygulanır." },
   { q: "Siparişim ne zaman kargoya verilir?", a: "Hafta içi 14:00'a kadar verilen siparişler aynı gün kargoya teslim edilir; teslimat 1–3 iş günüdür." },
-  { q: "Koli alımında fiyat düşer mi?", a: "Evet. Her ürünün ambalaj boylarında birim fiyat büyüdükçe düşer; ayrıca sepet tutarına göre kademeli indirim uygulanır." },
+  { q: "Toplu alımda indirim var mı?", a: "Sepet tutarına göre kademeli indirim uygulanır. Yüksek hacimli ve düzenli alımlar için kurumsal teklif isteyebilirsiniz." },
   { q: "Numune alabilir miyim?", a: "Kurumsal müşterilerimize şurup, kahve ve toz içeceklerde ücretsiz numune gönderiyoruz; teklif formundan talep edebilirsiniz." },
   { q: "Kurumsal fatura kesiyor musunuz?", a: "Evet, e-fatura mükellefiyiz. Ödeme adımında kurumsal fatura bilgilerinizi girebilirsiniz." },
   { q: "İade koşulları nedir?", a: "Açılmamış ve ambalajı bozulmamış ürünler 14 gün içinde iade edilebilir." },
@@ -97,18 +97,18 @@ for (let min = 7100, amount = 710; min <= 20000; min += 600, amount += 60) baseD
 export const defaultDiscountTiers: DiscountTierCfg[] = baseDiscount;
 
 export const defaultHero: HeroSlideCfg[] = [
-  { id: "kahve", enabled: true, image: "kahve", tab: "Kahve", tabSub: "Taze kavrum çekirdekler", kicker: "Kahve · siparişe özel kavrum", title: "Kavurma tazeliğinde *espresso* çekirdekleri", text: "Tek orijinler ve imza harmanlar siparişinizle kavrulur, 48 saat içinde kapınızda. Koli alımında birim fiyat düşer.", chips: ["66 çeşit kahve", "48 saatte teslim", "Kolide %6–14 avantaj"], ctaLabel: "Kahveleri Keşfet", ctaHref: "/kategori/kahve", altLabel: "Çok satanlar", altHref: "/urunler?etiket=cok-satan", accent: "gold" },
-  { id: "firsat", enabled: true, image: "firsat", tab: "Haftanın Fırsatları", tabSub: "%25'e varan indirim", kicker: "Haftanın fırsatları", title: "Şurup, sos ve sıcak çikolatada *%25'e varan* indirim", text: "Kış barı için stok yenileme zamanı: karamel, fındık, beyaz çikolata ve chai şurupları fırsat fiyatıyla. Stoklarla sınırlıdır.", chips: ["Sepette ek %4 (5.000 ₺ üzeri)", "2.500 ₺ üzeri kargo bedava", "14:00'a kadar aynı gün kargo"], ctaLabel: "Fırsatları Gör", ctaHref: "/urunler?etiket=indirim", altLabel: "Tüm şuruplar", altHref: "/kategori/surup-sos", accent: "orange" },
-  { id: "pasta", enabled: true, image: "pasta", tab: "Pasta & Tatlı", tabSub: "180'den fazla çeşit", kicker: "Pasta & Tatlı · 180+ çeşit", title: "Vitrininizi dolduran *pastalar*, dilim dilim", text: "Bütün pasta, dilim ve tepsi tatlılar soğuk zincirle gelir; çözündür, servis et. Kafe vitrini için tasarlanmış porsiyonlar.", chips: ["Soğuk zincir sevkiyat", "12'li kolide avantaj", "Katkısız seçenekler"], ctaLabel: "Pastaları İncele", ctaHref: "/kategori/pasta-tatli", altLabel: "Dilim pastalar", altHref: "/kategori/pasta-tatli/dilim-pastalar", accent: "pink" },
+  { id: "surup", enabled: true, image: "firsat", tab: "Şuruplar", tabSub: "Unicomix · Da Vinci · Bonmiel", kicker: "Kahve ve kokteyl şurupları", title: "Üç markada *100'den fazla* şurup aroması", text: "Unicomix, Da Vinci ve Bonmiel şurupları tek adreste: karamel, vanilya ve fındıktan chai tea latte'ye, barınızın tüm aromaları.", chips: ["115 çeşit şurup", "700–750 ml şişe", "Koli içi 6–12 adet"], ctaLabel: "Şurupları Gör", ctaHref: "/kategori/surup", altLabel: "Meyve püreleri", altHref: "/kategori/pure", accent: "orange" },
+  { id: "kahve", enabled: true, image: "kahve", tab: "Kahve", tabSub: "Espresso, filtre, Türk kahvesi", kicker: "Kahve · reçetenize özel blend", title: "Barınıza özel *espresso* harmanları", text: "Espresso Blend, Special ve Platinium çekirdekler, Türk kahvesi ve filtre kahve. Kahve grubunda reçetenize göre özel blend hazırlanır.", chips: ["Espresso çekirdek 1 kg", "Türk kahvesi ve filtre", "Reçeteye özel blend"], ctaLabel: "Kahveleri Keşfet", ctaHref: "/kategori/kahve", altLabel: "Özel harman", altHref: "/ozel-harman", accent: "gold" },
+  { id: "sos", enabled: true, image: "pasta", tab: "Soslar", tabSub: "Dekor, gurme, waffle", kicker: "Soslar · dekor, gurme, waffle", title: "Tatlı ve kahveler için *gurme soslar*", text: "Unicomix dekor ve profesyonel soslar, Da Vinci soslar ve Efes waffle sosları; mocha, frappe, waffle ve tatlı servisi için.", chips: ["750 ml dekor sos", "2,5 kg profesyonel sos", "Waffle sosları"], ctaLabel: "Sosları İncele", ctaHref: "/kategori/sos", altLabel: "Toz içecekler", altHref: "/kategori/toz-icecek", accent: "pink" },
   { id: "harman", enabled: true, image: "harman", tab: "Özel Harman", tabSub: "Kendi markanızla espresso", kicker: "Private label · Özel harman", title: "Kendi markanızla *espresso harmanı* oluşturun", text: "Orijin oranlarını belirleyin, kavurma derecesini seçin, markanızın adını yazın. Yavuz Gıda kavursun, etiketlesin, göndersin.", chips: ["11 orijin, 3 kavurma derecesi", "Markanızın adıyla etiket", "Minimum 10 kg"], ctaLabel: "Harmanınızı Oluşturun", ctaHref: "/ozel-harman", altLabel: "Nasıl çalışır?", altHref: "/ozel-harman#nasil", accent: "gold" },
   { id: "panel", enabled: true, image: "panel", tab: "Anlaşmalı Müşteri", tabSub: "Fiyatsız sipariş paneli", kicker: "Anlaşmalı müşteriler için", title: "Listele, onayla; siparişiniz *WhatsApp'a* düşsün", text: "Çalıştığımız kafeler için üyeliksiz sipariş paneli: ürünleri listeye ekleyin, firma adınızla onaylayın; numaralı PDF fiş saniyeler içinde bize ulaşsın.", chips: ["Tek tıkla WhatsApp", "Numaralı PDF fiş", "Üyelik ve şifre yok"], ctaLabel: "Panele Gir", ctaHref: "/panel", altLabel: "Kurumsal satış", altHref: "/kurumsal", accent: "sky" },
 ];
 
 export const defaultTiles: TileCfg[] = [
-  { id: "kargo", title: "2.500 ₺ üzeri kargo bedava", text: "Türkiye geneli 81 il", href: "/teslimat-ve-kargo", style: "green", icon: "truck" },
-  { id: "indirim", title: "Sepette ek indirim", text: "5.000 ₺ üzeri alışverişte %4", href: "/urunler", style: "orange", icon: "percent" },
-  { id: "koli", title: "Koli fiyatı avantajı", text: "6'lı ve 12'li kolide birim fiyat düşer", href: "/urunler", style: "blue", icon: "boxes" },
-  { id: "vade", title: "Kurumsal vade", text: "Onaylı hesaplara 30 gün", href: "/kurumsal", style: "white", icon: "building" },
+  { id: "kargo", title: "2.500 ₺ üzeri kargo bedava", text: "Türkiye geneli gönderim", href: "/teslimat-ve-kargo", style: "green", icon: "truck" },
+  { id: "indirim", title: "Sepette kademeli indirim", text: "2.000 ₺ üzeri alışverişlerde", href: "/urunler", style: "orange", icon: "percent" },
+  { id: "harman", title: "Özel harman", text: "Kendi markanızla espresso", href: "/ozel-harman", style: "coal", icon: "coffee" },
+  { id: "panel", title: "Anlaşmalı müşteri paneli", text: "Fiyatsız sipariş listesi", href: "/panel", style: "white", icon: "store" },
 ];
 
 const placeholderLegal = (title: string) => `Bu sayfa yer tutucudur. ${site.legal.companyName} için hazırlanacak “${title}” metni hukuk danışmanı onayından sonra yönetim panelinden (Ayarlar → Yasal metinler) eklenecektir.`;
@@ -186,6 +186,8 @@ export type ProductPatch = {
   image?: string;
   specs?: { label: string; value: string }[];
   hidden?: boolean;
+  /** Yalnızca anlaşmalı müşteri panelinde göster */
+  panelOnly?: boolean;
   variants?: VariantPatch[];
   /** Vitrinde öne çıkarma sırası (küçük önce) */
   featured?: number;

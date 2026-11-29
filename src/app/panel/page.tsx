@@ -9,7 +9,7 @@ import { ProductRail } from "@/components/product/ProductRail";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default async function PanelHome() {
-  const [counts, best, categories, config] = await Promise.all([categoryCounts(), bestSellers(12), getCategories(), getSiteConfig()]);
+  const [counts, best, categories, config] = await Promise.all([categoryCounts("panel"), bestSellers(12, "panel"), getCategories(), getSiteConfig()]);
   const tx = (k: string) => t(config, k);
   return (
     <div className="mx-auto max-w-[1320px] space-y-10 px-4 pb-10 pt-5">

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const noop = () => () => {};
 const useBeforeCutoff = () => useSyncExternalStore(noop, () => new Date().getHours() < 14, () => true);
-import { Minus, Plus, ShoppingCart, Zap, Check, Truck, ShieldCheck, RotateCcw, Building2 } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Zap, Check, Truck, ShieldCheck, RotateCcw, Building2, MessageCircle } from "lucide-react";
+import { priceOnRequest } from "@/lib/index-of";
+import { whatsappLink } from "@/lib/whatsapp";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
 import { useCart } from "@/components/cart/CartProvider";
@@ -14,7 +16,8 @@ import { useSiteConfig } from "@/components/config/ConfigProvider";
 
 export function BuyBox({ product }: { product: Product }) {
   const { add, showPrices, inPanel } = useCart();
-  const { commerce } = useSiteConfig();
+  const { commerce, contact, texts } = useSiteConfig();
+  const vatNote = texts["price.vatNote"] ?? "";
   const inlineRef = useRef<HTMLButtonElement>(null);
   const [inlineVisible, setInlineVisible] = useState(true);
   useEffect(() => {
@@ -31,7 +34,9 @@ export function BuyBox({ product }: { product: Product }) {
   const v = product.variants.find((x) => x.id === vid)!;
   const beforeCutoff = useBeforeCutoff();
   const pct = v.oldPrice ? Math.round((1 - v.price / v.oldPrice) * 100) : 0;
-  const freeShip = v.price * qty >= commerce.freeShippingThreshold;
+  const ask = showPrices && priceOnRequest(v.price);
+  const freeShip = !ask && v.price * qty >= commerce.freeShippingThreshold;
+  const askHref = whatsappLink(`Merhaba, ${product.brand} ${product.name} ${v.label} için fiyat almak istiyorum.`, contact.whatsapp);
 
   const addNow = () => {
     add(toCartItem(product, v, qty));
@@ -47,6 +52,14 @@ export function BuyBox({ product }: { product: Product }) {
           <p className="font-bold text-ink-900">Mevcut müşteri modu</p>
           <p className="mt-1">Fiyatlar gösterilmez; anlaşmalı fiyatlarınız geçerlidir. Ürünleri listeye ekleyip WhatsApp&apos;tan gönderin.</p>
         </div>
+      ) : ask ? (
+        <div className="rounded-lg border border-ink-200 bg-white p-4">
+          <p className="text-2xl font-extrabold text-ink-900">Fiyat sorunuz</p>
+          <p className="mt-1 text-sm text-ink-600">Bu ürünün güncel fiyatı için bize WhatsApp&apos;tan yazın; hemen dönüş yapalım.{v.caseQty ? ` Koli içi ${v.caseQty} adet.` : ""}</p>
+          <a href={askHref} target="_blank" rel="noopener" className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#25d366] text-base font-bold text-white hover:bg-[#1ebe5b]">
+            <MessageCircle className="size-5" /> WhatsApp&apos;tan Fiyat Al
+          </a>
+        </div>
       ) : (
       <div className="rounded-lg border border-ink-200 bg-white p-4">
         <div className="flex flex-wrap items-end gap-3">
@@ -56,10 +69,11 @@ export function BuyBox({ product }: { product: Product }) {
             <p className={`text-3xl font-extrabold ${pct > 0 ? "text-orange-600" : "text-ink-900"}`}>{formatPrice(v.price)}</p>
           </div>
           <p className="pb-1 text-xs text-ink-500">
-            {unitPrice(v.price, v.amount, v.amountUnit)} · KDV dâhil
+            {unitPrice(v.price, v.amount, v.amountUnit)}
+            {vatNote ? ` · ${vatNote}` : ""}
           </p>
         </div>
-        {v.caseQty && <p className="mt-2 text-xs text-ink-500">Koli içi {v.caseQty} adet · koli alımında sepette kademeli indirim</p>}
+        {v.caseQty && <p className="mt-2 text-xs text-ink-500">Koli içi {v.caseQty} adet</p>}
       </div>
       )}
 
@@ -77,14 +91,14 @@ export function BuyBox({ product }: { product: Product }) {
               className={`rounded-lg border-2 px-3 py-2 text-left transition disabled:cursor-not-allowed disabled:opacity-40 ${x.id === vid ? "border-orange-500 bg-orange-50" : "border-ink-200 bg-white hover:border-ink-400"}`}
             >
               <span className="block text-sm font-bold text-ink-900">{x.label}</span>
-              {showPrices ? <span className="block text-xs text-ink-600">{formatPrice(x.price)}</span> : x.caseQty ? <span className="block text-xs text-ink-600">Koli: {x.caseQty}</span> : null}
+              {showPrices ? <span className="block text-xs text-ink-600">{priceOnRequest(x.price) ? "Fiyat sorunuz" : formatPrice(x.price)}</span> : x.caseQty ? <span className="block text-xs text-ink-600">Koli: {x.caseQty}</span> : null}
             </button>
           ))}
         </div>
       </div>
 
       {/* Adet + butonlar */}
-      <div className="flex flex-wrap gap-2">
+      <div className={ask ? "hidden" : "flex flex-wrap gap-2"}>
         <div className="flex h-12 items-center rounded-lg border border-ink-200 bg-white">
           <button aria-label="Azalt" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-12 place-items-center hover:bg-paper-100">
             <Minus className="size-4" />
@@ -113,7 +127,7 @@ export function BuyBox({ product }: { product: Product }) {
       </div>
 
       {/* Mobil yapışkan çubuk */}
-      <div id="mobil-satin-al" data-panel={inPanel ? "" : undefined} className={`fixed inset-x-0 z-30 [margin:0] border-t border-ink-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgb(0_0_0/0.06)] backdrop-blur transition-transform duration-200 md:hidden print:hidden ${inPanel ? "bottom-0 pb-[calc(0.5rem+env(safe-area-inset-bottom))]" : "bottom-[calc(3.5rem+env(safe-area-inset-bottom))]"} ${inlineVisible ? "pointer-events-none translate-y-[200%] opacity-0" : "translate-y-0"}`}>
+      <div id={ask ? undefined : "mobil-satin-al"} data-panel={inPanel ? "" : undefined} className={`${ask ? "hidden " : ""}fixed inset-x-0 z-30 [margin:0] border-t border-ink-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_rgb(0_0_0/0.06)] backdrop-blur transition-transform duration-200 md:hidden print:hidden ${inPanel ? "bottom-0 pb-[calc(0.5rem+env(safe-area-inset-bottom))]" : "bottom-[calc(3.5rem+env(safe-area-inset-bottom))]"} ${inlineVisible ? "pointer-events-none translate-y-[200%] opacity-0" : "translate-y-0"}`}>
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[0.7rem] text-ink-500">{v.label}{qty > 1 ? ` × ${qty}` : ""}</p>
