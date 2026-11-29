@@ -107,7 +107,7 @@ const uniSyrups = [
   ["152072201", "Acı Badem Şurubu", "Bitter Almond"],
   ["152072301", "Limon Şurubu", "Lemon"],
   ["152072401", "Şeker Şurubu", "Sugar"],
-  ["152072501", "Sakız Şurubu", "Mastic"],
+  ["152072501", "Sakız Şurubu", ""],
   ["152072601", "Frambuaz Şurubu", "Raspberry"],
   ["152072701", "Tropikal Şurup", "Tropical"],
   ["152072801", "Mango Şurubu", "Mango"],
@@ -136,7 +136,7 @@ const uniSyrups = [
   ["152078801-CB", "Cool Berry Şurubu", "Cool Berry", 383.18],
 ];
 for (const [code, name, en, price = 292.14] of uniSyrups)
-  add({ brand: U, name, category: "surup", subcategory: "unicomix-surup", label: "700 ml", amount: 700, unit: "ml", price, caseQty: 6, code, alias: `${en} Syrup`, pop: 60, short: "Kahve ve kokteyl şurubu, 700 ml cam şişe", description: `Unicomix ${name}; kahve, kokteyl, limonata ve soğuk içecekler için aroma şurubu. 700 ml cam şişe, koli içi 6 adet.` });
+  add({ brand: U, name, category: "surup", subcategory: "unicomix-surup", label: "700 ml", amount: 700, unit: "ml", price, caseQty: 6, code, alias: en ? `${en} Syrup` : undefined, pop: 60, short: "Kahve ve kokteyl şurubu, 700 ml cam şişe", description: `Unicomix ${name}; kahve, kokteyl, limonata ve soğuk içecekler için aroma şurubu. 700 ml cam şişe, koli içi 6 adet.` });
 
 const uniPurees = [
   ["152121901", "Çarkıfelek Püresi", "Passion Fruit", 597.5],
