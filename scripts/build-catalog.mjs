@@ -203,9 +203,9 @@ for (const [name, sub, price, desc] of [
   ["Filtre Kahve", "filtre-kahve", 990, "Filtre kahve makineleri için öğütülmüş kahve."],
 ])
   add({ brand: Y, name, category: "kahve", subcategory: sub, label: "1 kg", amount: 1000, unit: "g", price, caseQty: 10, art: "pouch", pop: 78, brandInSlug: false, short: `${name}, 1 kg`, description: `Yavuz Gıda ${name} 1 kg. ${desc} Koli içi 10 adet.${sub === "espresso" ? blendNote : ""}` });
-add({ brand: "Hazar", name: "Menengiç Kahvesi", category: "kahve", subcategory: "turk-kahvesi", label: "1 kg", amount: 1000, unit: "g", price: 625, caseQty: 6, art: "pouch", pop: 55, short: "Menengiç kahvesi, 1 kg", description: "Hazar Menengiç Kahvesi 1 kg. Koli içi 6 adet." });
-add({ brand: "Hazar", name: "Dibek Kahvesi", category: "kahve", subcategory: "turk-kahvesi", label: "2 kg", amount: 2000, unit: "g", price: 600, caseQty: 6, art: "pouch", pop: 55, short: "Dibek kahvesi, 2 kg", description: "Hazar Dibek Kahvesi 2 kg. Koli içi 6 adet." });
-add({ brand: "Myday", name: "Gold Kahve", category: "kahve", subcategory: "hazir-kahve", label: "500 g", amount: 500, unit: "g", price: 950, art: "jar", pop: 52, short: "Gold hazır kahve, 500 g", description: "Myday Gold Kahve 500 g; çözünebilir hazır kahve." });
+add({ brand: "Hazar", name: "Menengiç Kahvesi", category: "kahve", subcategory: "turk-kahvesi", label: "1 kg", amount: 1000, unit: "g", price: 625, caseQty: 6, art: "pouch", pop: 55, alias: "Çedene Menengiç Kahvesi", short: "Çedene menengiç kahvesi, 1 kg", description: "Hazar Dibek Çedene Menengiç Kahvesi 1000 g. Koli içi 6 adet." });
+add({ brand: "Hazar", name: "Dibek Kahvesi", category: "kahve", subcategory: "turk-kahvesi", label: "2 kg", amount: 2000, unit: "g", price: 600, caseQty: 6, art: "pouch", pop: 55, short: "Dibek kahvesi, 2 kg", description: "Hazar Dibek Kahvesi 2000 g. Koli içi 6 adet." });
+add({ brand: Y, name: "Gold Kahve", category: "kahve", subcategory: "hazir-kahve", label: "500 g", amount: 500, unit: "g", price: 950, art: "jar", pop: 52, brandInSlug: false, short: "Gold hazır kahve, 500 g", description: "Gold Kahve 500 g; çözünebilir granül hazır kahve." });
 
 for (const [name, sub, price] of [
   ["Toz Sıcak Çikolata", "sicak-cikolata", 550],
@@ -222,11 +222,11 @@ for (const [name, sub, price] of [
 ])
   add({ brand: U, name, category: "toz-icecek", subcategory: sub, label: "1000 g", amount: 1000, unit: "g", price, caseQty: 6, art: "pouch", pop: 58, short: `${name}, 1 kg`, description: `Unicomix ${name} 1000 g; kafe ve restoranlar için toz içecek karışımı. Koli içi 6 adet.` });
 
-add({ brand: "Myday", name: "Sprey Şanti", category: "bar-servis", subcategory: "santi-seker", label: "250 ml", amount: 250, unit: "ml", price: 130, caseQty: 12, art: "can", pop: 56, short: "Sprey krem şanti, 250 ml", description: "Myday Sprey Şanti 250 ml; kahve, sıcak çikolata ve tatlı süslemesi için. Koli içi 12 adet." });
+add({ brand: "Myday", name: "Cremio Sprey Krem Şanti", category: "bar-servis", subcategory: "santi-seker", label: "250 ml", amount: 250, unit: "ml", price: 130, caseQty: 12, art: "can", pop: 56, short: "Sprey krem şanti, 250 ml", description: "Myday Cremio Sprey Krem Şanti 250 ml; kahve, sıcak çikolata ve tatlı süslemesi için. Koli içi 12 adet." });
 add({ brand: Y, name: "Limonata Konsantresi", category: "bar-servis", subcategory: "konsantre", label: "2 L", amount: 2000, unit: "ml", price: 350, caseQty: 6, pop: 40, panelOnly: true, brandInSlug: false, short: "Limonata konsantresi, 2 L (1'e 8)", description: "Limonata konsantresi 2 L; 1 ölçü konsantre 8 ölçü su ile hazırlanır. Koli içi 6 adet. Yalnızca anlaşmalı müşterilere satılır." });
 add({ brand: Y, name: "Karadut Konsantresi", category: "bar-servis", subcategory: "konsantre", label: "250 g", amount: 250, unit: "g", price: 225, caseQty: 10, art: "jar", pop: 40, brandInSlug: false, short: "Karadut konsantresi, 250 g (1'e 10)", description: "Karadut konsantresi 250 g; 1 ölçü konsantre 10 ölçü su ile hazırlanır. Koli içi 10 adet." });
 add({ brand: Y, name: "Stick Şeker", category: "bar-servis", subcategory: "santi-seker", label: "5 kg", amount: 5000, unit: "g", price: 475, art: "box", pop: 45, brandInSlug: false, short: "Stick şeker, 5 kg koli", description: "Tek kullanımlık stick şeker, 5 kg koli." });
-add({ brand: "Viola", name: "Demlik Poşet Çay", category: "cay", subcategory: "siyah-cay", label: "1 kg (40 g'lık poşet)", amount: 1000, unit: "g", price: 455, caseQty: 6, art: "box", pop: 62, short: "Demlik poşet çay, 40 g'lık poşetler, 1 kg", description: "Viola Demlik Poşet Çay; 40 g'lık demlik poşetleri, 1 kg paket. Koli içi 6 paket." });
+add({ brand: "Viola", name: "Demlik Poşet Çay 40 g", category: "cay", subcategory: "siyah-cay", label: "1 kg (25 × 40 g)", amount: 1000, unit: "g", price: 455, art: "box", pop: 62, specs: [{ label: "Koli", value: "6 kg (150 × 40 g poşet)" }], short: "Demlik süzen poşet siyah çay, 40 g'lık poşetler", description: "Viola Demlik Süzen Poşet Çay; işletmeler için 40 g'lık demlik poşetleri. Fiyat 1 kg (25 poşet) içindir; koli 6 kg (150 × 40 g) gelir." });
 
 for (const [name, grams, price, sub] of [
   ["Hibiskus Çayı", 250, 350, "bitki-cayi"],
@@ -250,13 +250,13 @@ for (const [name, price] of [
   ["Çilek Waffle Sos", 250],
   ["Fildişi Waffle Sos", 245],
 ])
-  add({ brand: E, name, category: "sos", subcategory: "waffle-sos", label: "800 g", amount: 800, unit: "g", price, caseQty: 12, art: "jar", pop: 50, short: "Waffle ve tatlı sosu, 800 g", description: `Efes ${name} 800 g; waffle, krep ve tatlılar için sos. Koli içi 12 adet.` });
+  add({ brand: E, name, category: "sos", subcategory: "waffle-sos", label: "800 g", amount: 800, unit: "g", price, caseQty: 12, art: "bottle", pop: 50, ...(name.startsWith("Fildişi") ? { alias: "Beyaz / White" } : {}), short: "Waffle ve krep sosu, 800 g sıkma şişe", description: `Efes ${name} 800 g; waffle, krep ve tatlılar için sos, sıkma şişe. Koli içi 12 adet.` });
 for (const [name, price] of [
   ["Sütlü Çikolata Waffle Sos", 2500],
   ["Fildişi Waffle Sos", 2325],
   ["Antep Fıstıklı Waffle Sos", 3250],
 ])
-  add({ brand: E, name: `${name} 10 kg`, category: "sos", subcategory: "waffle-sos", label: "10 kg", amount: 10000, unit: "g", price, art: "box", pop: 42, short: "Waffle ve tatlı sosu, 10 kg kova", description: `Efes ${name} 10 kg; yüksek tüketimli işletmeler için büyük boy.` });
+  add({ brand: E, name: `${name} 10 kg`, category: "sos", subcategory: "waffle-sos", label: "10 kg", amount: 10000, unit: "g", price, art: "box", pop: 42, short: "Waffle ve krep sosu, 10 kg kova", description: `Efes ${name} 10 kg; yüksek tüketimli işletmeler için büyük boy.` });
 
 /* ============================ DA VINCI GOURMET ============================ */
 const D = "Da Vinci";
