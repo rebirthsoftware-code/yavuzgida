@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { PackArt as ArtType } from "@/lib/types";
-import { imageUrl } from "@/lib/images";
+import { imageUrl, isRepresentativePhoto } from "@/lib/images";
 import { PackArt } from "./PackArt";
 
 /**
@@ -9,6 +9,12 @@ import { PackArt } from "./PackArt";
  */
 export function ProductImage({ name, brand, art, hue, image, label, className = "", priority }: { name: string; brand: string; art: ArtType; hue: number; image?: string; label?: string; className?: string; sizes?: string; priority?: boolean }) {
   const src = imageUrl(image);
+  if (src && isRepresentativePhoto(image))
+    return (
+      <div className={`absolute inset-0 ${className}`}>
+        <img src={src} alt={`${brand} ${name}`} loading={priority ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
+      </div>
+    );
   if (src)
     return (
       <div className={`absolute inset-0 ${className}`}>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product } from "@/lib/types";
 import { ProductImage } from "./ProductImage";
 import { PackArt } from "./PackArt";
+import { isRepresentativePhoto } from "@/lib/images";
 
 /** Görsel + küçük resimler (fotoğraf yoksa her boy için ambalaj görseli). */
 export function Gallery({ product }: { product: Product }) {
@@ -20,6 +21,7 @@ export function Gallery({ product }: { product: Product }) {
       </div>
       <div className="product-stage relative aspect-square flex-1 overflow-hidden rounded-xl border border-ink-200/80">
         <ProductImage name={product.name} brand={product.brand} art={product.art} hue={product.hue} image={product.image} label={v.label} sizes="(min-width: 1024px) 40vw, 100vw" priority />
+        {isRepresentativePhoto(product.image) && <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-medium text-ink-600 shadow-card backdrop-blur">Temsili görsel</span>}
       </div>
     </div>
   );
