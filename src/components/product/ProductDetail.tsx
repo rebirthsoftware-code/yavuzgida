@@ -15,7 +15,7 @@ import { ProductTabs } from "@/components/product/ProductTabs";
 
 /** Ürün detayı: mağaza ve anlaşmalı müşteri paneli ortak kullanır (base: "" | "/panel"). */
 export async function ProductDetail({ p, base = "" }: { p: Product; base?: string }) {
-  const [relRaw, products, cats] = await Promise.all([related(p, 8, base ? "panel" : "shop"), getProducts(base ? "panel" : "shop"), getCategories()]);
+  const [relRaw, products, cats] = await Promise.all([related(p, 8, base ? "panel" : "shop"), getProducts(base ? "panel" : "shop"), getCategories(base ? "panel" : "shop")]);
   const cat = cats.find((c) => c.slug === p.category) ?? { slug: p.category, name: p.category, subcategories: [] as { slug: string; name: string }[] };
   const sub = cat.subcategories.find((s) => s.slug === p.subcategory);
   const rel = relRaw.map(toIndex);

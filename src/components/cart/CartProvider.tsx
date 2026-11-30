@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cartCount, cartSubtotal, type CartItem } from "@/lib/cart";
 import { cartStore, panelStore } from "@/lib/cart-store";
+import { CatalogScopeProvider } from "@/components/config/ConfigProvider";
 
 export const PANEL_BASE = "/panel";
 
@@ -80,7 +81,11 @@ export function CartProvider({ children, inPanel = false }: { children: ReactNod
     [items, ready, inPanel, catsOpen, searchOpen, add, setQty, remove, clear, qtyOf, lastKey],
   );
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={value}>
+      <CatalogScopeProvider scope={inPanel ? "panel" : "shop"}>{children}</CatalogScopeProvider>
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {

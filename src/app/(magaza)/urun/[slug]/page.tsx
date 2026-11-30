@@ -5,7 +5,8 @@ import { baseProducts, getProduct } from "@/lib/catalog";
 import { ProductDetail } from "@/components/product/ProductDetail";
 
 export function generateStaticParams() {
-  return baseProducts.map((p) => ({ slug: p.slug }));
+  // Yalnızca panele özel ürünlerin mağazada sayfası olmaz
+  return baseProducts.filter((p) => !p.panelOnly).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/urun/[slug]">): Promise<Metadata> {

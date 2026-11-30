@@ -10,7 +10,7 @@ export function generateStaticParams() {
 
 async function Content({ params }: Pick<PageProps<"/panel/kategori/[slug]/[sub]">, "params">) {
   const { slug, sub } = await params;
-  const c = await getCategoryBySlug(slug);
+  const c = await getCategoryBySlug(slug, "panel");
   const s = c?.subcategories.find((x) => x.slug === sub);
   if (!c || !s) notFound();
   return <CatalogPage base="/panel" title={s.name} count={await countIn(c.slug, s.slug, "panel")} crumbs={[{ label: "Tüm Ürünler", href: "/panel/urunler" }, { label: c.name, href: `/panel/kategori/${c.slug}` }, { label: s.name }]} fixedCategory={c.slug} fixedSub={s.slug} category={c} />;

@@ -10,14 +10,17 @@ import { readDemoContent, subscribeDemoContent } from "./demo-content";
 import { toIndex } from "./index-of";
 import type { Product } from "./types";
 import catalogJson from "@/data/catalog.json";
+import { useCategories } from "@/components/config/ConfigProvider";
 
 /**
  * İstemci tarafı ürün dizini: derlemeyle gelen JSON ile başlar; sunucu varsa yayınlanan (yönetimde
  * düzenlenmiş) dizinle değiştirilir; demoda tarayıcıdaki düzenlemeler uygulanır.
  */
 const staticIndex = indexJson as ProductIndex[];
-let current: ProductIndex[] = staticIndex;
-let fetched = false;
+type Scope = "shop" | "panel";
+/** Sunucudan gelen dizin kapsam başına ayrı tutulur: panel dizini yalnızca panele özel ürünleri de içerir. */
+const current: Record<Scope, ProductIndex[] | null> = { shop: null, panel: null };
+const fetched: Record<Scope, boolean> = { shop: false, panel: false };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -31,31 +34,40 @@ function subscribe(l: () => void) {
 }
 
 let demoCache: { version: number; index: ProductIndex[] } | null = null;
-function snapshot(): ProductIndex[] {
-  if (DEMO_ADMIN) {
-    const st = readDemoContent();
-    if (!demoCache || demoCache.version !== st.version) demoCache = { version: st.version, index: mergeCatalog(catalogJson as Product[], st.patches, st.customs).map(toIndex) };
-    return demoCache.index;
-  }
-  return current;
+function demoIndex(): ProductIndex[] {
+  const st = readDemoContent();
+  if (!demoCache || demoCache.version !== st.version) demoCache = { version: st.version, index: mergeCatalog(catalogJson as Product[], st.patches, st.customs).map(toIndex) };
+  return demoCache.index;
 }
 
-/** @param includePanelOnly anlaşmalı müşteri panelinde true: yalnızca panele özel ürünler de gelir */
+/**
+ * @param includePanelOnly anlaşmalı müşteri panelinde true: yalnızca panele özel ürün ve kategoriler de gelir.
+ * Mağazada (false) bu ürünler listelerde ve aramada hiç yer almaz.
+ */
 export function useCatalogIndex(includePanelOnly = false): ProductIndex[] {
-  const all = useSyncExternalStore(subscribe, snapshot, () => staticIndex);
-  const index = useMemo(() => (includePanelOnly ? all : all.filter((p) => !p.panelOnly)), [all, includePanelOnly]);
+  const scope: Scope = includePanelOnly ? "panel" : "shop";
+  const all = useSyncExternalStore(
+    subscribe,
+    () => (DEMO_ADMIN ? demoIndex() : (current[scope] ?? staticIndex)),
+    () => staticIndex,
+  );
+  const categories = useCategories(scope);
+  const index = useMemo(() => {
+    const visible = new Set(categories.map((c) => c.slug));
+    return all.filter((p) => visible.has(p.category) && (includePanelOnly || !p.panelOnly));
+  }, [all, categories, includePanelOnly]);
   useEffect(() => {
-    if (DEMO_ADMIN || fetched || !site.api.url) return;
-    fetched = true;
-    fetch(`${site.api.url}/catalog-index`)
+    if (DEMO_ADMIN || fetched[scope] || !site.api.url) return;
+    fetched[scope] = true;
+    fetch(`${site.api.url}/catalog-index${scope === "panel" ? "?scope=panel" : ""}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { index?: ProductIndex[] } | null) => {
         if (d?.index?.length) {
-          current = d.index;
+          current[scope] = d.index;
           emit();
         }
       })
       .catch(() => {});
-  }, []);
+  }, [scope]);
   return index;
 }

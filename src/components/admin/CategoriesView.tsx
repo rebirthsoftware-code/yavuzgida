@@ -104,7 +104,7 @@ function TreeEditor({ token, initial }: { token: string; initial: Category[] }) 
                 <button type="button" onClick={() => setOpen(open === i ? null : i)} className="min-w-0 flex-1 text-left">
                   <span className={cn("block truncate text-sm font-bold", c.hidden ? "text-ink-400 line-through" : "text-ink-900")}>{c.name}</span>
                   <span className="block truncate text-xs text-ink-500">
-                    {c.slug} · {c.subcategories.length} alt kategori
+                    {c.slug} · {c.subcategories.length} alt kategori{c.panelOnly ? " · yalnızca panel" : ""}
                   </span>
                 </button>
                 <div className="flex shrink-0 items-center gap-1">
@@ -219,7 +219,8 @@ function CategoryForm({ c, isNew, onChange }: { c: Category; isNew: boolean; onC
         </div>
       </div>
       <div className="sm:col-span-2">
-        <Toggle checked={!c.hidden} onChange={(on) => onChange({ hidden: !on })} label={c.hidden ? "Mağazada gizli" : "Mağazada yayında"} />
+        <Toggle checked={!c.hidden} onChange={(on) => onChange({ hidden: !on })} label={c.hidden ? "Gizli (hiçbir yerde görünmez)" : "Yayında"} />
+        <Toggle checked={Boolean(c.panelOnly)} onChange={(on) => onChange({ panelOnly: on })} label="Yalnızca anlaşmalı müşteri panelinde göster (mağazada görünmez)" />
       </div>
     </div>
   );

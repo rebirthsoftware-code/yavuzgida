@@ -12,14 +12,19 @@ const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://yavuzgida.com").repla
 mkdirSync(join(root, "public"), { recursive: true });
 const products = JSON.parse(readFileSync(join(root, "src/data/catalog.json"), "utf8"));
 const catSrc = readFileSync(join(root, "src/lib/categories.ts"), "utf8");
-const catSlugs = [...catSrc.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]);
+// Yalnızca mağazada yayınlanan kategoriler: gizli ve yalnızca panele özel olanlar site haritasına girmez
+const catSlugs = catSrc
+  .split(/\n  \{\n(?=    slug: ")/)
+  .slice(1)
+  .filter((block) => !/^\s{4}(hidden|panelOnly): true/m.test(block))
+  .map((block) => /slug: "([^"]+)"/.exec(block)[1]);
 const subSlugs = [...catSrc.matchAll(/\{ slug: "([^"]+)", name: "[^"]+" \}/g)].map((m) => m[1]);
 
 const statics = ["", "/urunler", "/kurumsal", "/hakkimizda", "/iletisim", "/sss", "/siparis-takip"];
 const urls = [
   ...statics.map((p) => ({ loc: `${base}${p}`, pri: p === "" ? "1.0" : "0.7" })),
   ...catSlugs.map((c) => ({ loc: `${base}/kategori/${c}`, pri: "0.8" })),
-  ...products.map((p) => ({ loc: `${base}/urun/${p.slug}`, pri: "0.5", mod: p.createdAt })),
+  ...products.filter((p) => !p.panelOnly).map((p) => ({ loc: `${base}/urun/${p.slug}`, pri: "0.5", mod: p.createdAt })),
 ];
 void subSlugs;
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

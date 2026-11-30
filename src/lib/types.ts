@@ -88,6 +88,8 @@ export type Category = {
   image?: string;
   /** Yönetimden gizlendi (mağazada görünmez) */
   hidden?: boolean;
+  /** Yalnızca anlaşmalı müşteri panelinde görünür (mağaza menüsünde, aramasında ve adreslerinde yer almaz) */
+  panelOnly?: boolean;
 };
 
 export type Brand = { slug: string; name: string };

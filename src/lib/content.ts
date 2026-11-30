@@ -275,11 +275,17 @@ export function fillLegal(text: string, config: SiteConfig): string {
 /** Metin anahtarı (bkz. lib/texts.ts) */
 export const t = (config: SiteConfig, key: string) => textOf(config.texts, key);
 
-/** Yayınlanan kategori ağacı: yönetimden düzenlenen ağaç (yoksa varsayılan) + eski ayarlar; gizliler düşer, sıraya dizilir. */
-export function effectiveCategories(config: SiteConfig, base: Category[] = baseCategories): Category[] {
+/** "shop": herkese açık mağaza · "panel": anlaşmalı müşteri paneli (yalnızca panele özel kategori ve ürünler dâhil) */
+export type CatalogScope = "shop" | "panel";
+
+/**
+ * Yayınlanan kategori ağacı: yönetimden düzenlenen ağaç (yoksa varsayılan) + eski ayarlar; gizliler düşer, sıraya dizilir.
+ * Mağaza kapsamında yalnızca panele özel (`panelOnly`) kategoriler de düşer.
+ */
+export function effectiveCategories(config: SiteConfig, base: Category[] = baseCategories, scope: CatalogScope = "shop"): Category[] {
   const tree = withDefaultImages(config.categoryTree?.length ? config.categoryTree : base, base);
   return applyCategoryOverrides(tree, config.categories)
-    .filter((c) => !c.hidden)
+    .filter((c) => !c.hidden && (scope === "panel" || !c.panelOnly))
     .slice()
     .sort((a, b) => a.order - b.order);
 }

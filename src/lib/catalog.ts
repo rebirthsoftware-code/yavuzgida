@@ -26,7 +26,7 @@ export type Scope = "shop" | "panel";
 
 export async function getCatalog(scope: Scope = "shop"): Promise<Catalog> {
   const { patches, customs, config } = await loadContent();
-  const visible = new Set(effectiveCategories(config).map((c) => c.slug));
+  const visible = new Set(effectiveCategories(config, undefined, scope).map((c) => c.slug));
   const products = mergeCatalog(baseProducts, patches, customs).filter((p) => visible.has(p.category) && (scope === "panel" || !p.panelOnly));
   const counts: Record<string, number> = {};
   for (const p of products) counts[p.category] = (counts[p.category] ?? 0) + 1;
@@ -87,13 +87,13 @@ export async function getBrands(): Promise<string[]> {
 }
 
 /** Yönetim ayarları uygulanmış kategori listesi (gizliler hariç, adlar güncel). */
-export async function getCategories(): Promise<Category[]> {
+export async function getCategories(scope: Scope = "shop"): Promise<Category[]> {
   const { config } = await loadContent();
-  return effectiveCategories(config);
+  return effectiveCategories(config, undefined, scope);
 }
 
-export async function getCategoryBySlug(slug: string): Promise<Category | undefined> {
-  return (await getCategories()).find((c) => c.slug === slug);
+export async function getCategoryBySlug(slug: string, scope: Scope = "shop"): Promise<Category | undefined> {
+  return (await getCategories(scope)).find((c) => c.slug === slug);
 }
 
 export { categories, categoryMap };

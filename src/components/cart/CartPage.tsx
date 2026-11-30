@@ -159,9 +159,6 @@ export function CartPage() {
               <ButtonLink href="/odeme" size="lg" className="mt-4 w-full">
                 Sepeti Onayla <ArrowRight className="size-4" />
               </ButtonLink>
-              <a href={waHref} target="_blank" rel="noopener" className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#25d366] text-sm font-semibold text-[#128c4a] hover:bg-[#25d366]/10">
-                <MessageCircle className="size-4" /> WhatsApp ile sipariş ver
-              </a>
               <p className="mt-2 flex items-center justify-center gap-1 text-[0.7rem] text-ink-400">
                 <ShieldCheck className="size-3" /> 256-bit SSL ile güvenli ödeme
               </p>

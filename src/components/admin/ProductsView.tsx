@@ -32,7 +32,7 @@ const FILTERS = [
 ];
 
 export function ProductsView({ token }: { token: string }) {
-  const published = useCategories();
+  const published = useCategories("panel");
   const [categories, setCategories] = useState<Category[]>(published);
   useEffect(() => {
     admin.config(token).then((r) => r.status === "success" && setCategories(allCategories(r.config)));

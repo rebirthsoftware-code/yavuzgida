@@ -10,7 +10,7 @@ export function generateStaticParams() {
 
 async function Content({ params }: Pick<PageProps<"/panel/kategori/[slug]">, "params">) {
   const { slug } = await params;
-  const c = await getCategoryBySlug(slug);
+  const c = await getCategoryBySlug(slug, "panel");
   if (!c) notFound();
   const subCounts = Object.fromEntries(await Promise.all(c.subcategories.map(async (s) => [s.slug, await countIn(c.slug, s.slug, "panel")] as const)));
   const total = await countIn(c.slug, undefined, "panel");

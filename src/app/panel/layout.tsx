@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 /** Anlaşmalı müşteri paneli kabuğu: fiyatsız katalog, sipariş listesi, WhatsApp/PDF fiş. */
 export default async function PanelLayout({ children }: LayoutProps<"/panel">) {
-  const [counts, cats, config] = await Promise.all([categoryCounts("panel"), getCategories(), getSiteConfig()]);
+  const [counts, cats, config] = await Promise.all([categoryCounts("panel"), getCategories("panel"), getSiteConfig()]);
   return (
     <CartProvider inPanel>
       <Suspense fallback={<div className="h-16 bg-coal-900" />}>
