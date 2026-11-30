@@ -226,7 +226,7 @@ function LegalSection({ token, initial, legal }: { token: string; initial: Recor
         void run(() => admin.saveConfig(token, { legal: { ...legal, texts } }));
       }}
     >
-      <Section title="Yasal metinler" desc="Boş satırla ayrılan paragraflar; '## ' ile başlayan satır başlık, '- ' ile başlayan satırlar madde olur." footer={<><ErrorNote text={error} /><SaveButton state={state} /></>}>
+      <Section title="Yasal metinler" desc="Boş satırla ayrılan paragraflar; '## ' ile başlayan satır başlık, '- ' ile başlayan satırlar madde olur. {firma} {adres} {telefon} {eposta} {site} {satici} {kargoUcreti} {ucretsizKargo} {teslimat} {saat} alanları sayfada ayarlardaki güncel bilgiyle doldurulur." footer={<><ErrorNote text={error} /><SaveButton state={state} /></>}>
         <div className="flex flex-wrap gap-1.5">
           {(Object.keys(legalTitles) as LegalKey[]).map((k) => (
             <button key={k} type="button" onClick={() => setActive(k)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${active === k ? "border-ink-900 bg-ink-900 text-white" : "border-ink-200 bg-white hover:border-ink-900"}`}>

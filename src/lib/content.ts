@@ -6,6 +6,7 @@ import type { Product, Variant, ProductTag, Category } from "./types";
 import { categories as baseCategories } from "./categories";
 import { textOf } from "./texts";
 import { site } from "./site";
+import { defaultLegalTexts } from "./legal-texts";
 import { references as defaultReferences, referenceStats as defaultReferenceStats } from "./references";
 
 /* ------------------------------- Site ayarları ------------------------------ */
@@ -111,7 +112,6 @@ export const defaultTiles: TileCfg[] = [
   { id: "kurumsal", title: "Kurumsal satış", text: "İşletmenize özel fiyat listesi", href: "/kurumsal", style: "white", icon: "building" },
 ];
 
-const placeholderLegal = (title: string) => `Bu sayfa yer tutucudur. ${site.legal.companyName} için hazırlanacak “${title}” metni hukuk danışmanı onayından sonra yönetim panelinden (Ayarlar → Yasal metinler) eklenecektir.`;
 
 export const defaultConfig: SiteConfig = {
   announcement: { enabled: true, text: "2.500 ₺ üzeri kargo bedava · 14:00'a kadar verilen siparişler aynı gün kargoda", href: "/teslimat-ve-kargo" },
@@ -122,7 +122,7 @@ export const defaultConfig: SiteConfig = {
   legal: {
     companyName: site.legal.companyName,
     mersis: site.legal.mersis,
-    texts: { kvkk: placeholderLegal(legalTitles.kvkk), mesafeli: placeholderLegal(legalTitles.mesafeli), iade: placeholderLegal(legalTitles.iade), gizlilik: placeholderLegal(legalTitles.gizlilik), teslimat: placeholderLegal(legalTitles.teslimat) },
+    texts: { ...defaultLegalTexts },
   },
   hero: defaultHero,
   tiles: defaultTiles,
@@ -244,6 +244,32 @@ export function mergeCatalog(base: Product[], patches: Record<string, ProductPat
     if (r) out.push(r);
   }
   return out;
+}
+
+const tl = (n: number) => n.toLocaleString("tr-TR");
+/** MERSİS numarası girilmiş mi (boş veya tümü sıfır değilse) */
+export const hasMersis = (m: string) => /[1-9]/.test(m);
+
+/**
+ * Yasal metinlerdeki {alan} yer tutucularını ayarlardaki güncel bilgilerle doldurur (bkz. lib/legal-texts.ts).
+ * Böylece telefon, adres, kargo ücreti gibi bilgiler değişince yasal sayfalar da kendiliğinden güncellenir.
+ */
+export function fillLegal(text: string, config: SiteConfig): string {
+  const { contact, legal, commerce } = config;
+  const seller = [`Unvan: ${legal.companyName}`, `Adres: ${contact.address}`, `Telefon: ${contact.phone}`, `E-posta: ${contact.email}`, hasMersis(legal.mersis) ? `MERSİS No: ${legal.mersis}` : ""].filter(Boolean).join("\n");
+  const vars: Record<string, string> = {
+    firma: legal.companyName,
+    adres: contact.address,
+    telefon: contact.phone,
+    eposta: contact.email,
+    site: site.url.replace(/^https?:\/\//, ""),
+    satici: seller,
+    kargoUcreti: tl(commerce.shippingFee),
+    ucretsizKargo: tl(commerce.freeShippingThreshold),
+    teslimat: commerce.deliveryEstimate,
+    saat: String(commerce.cutoffHour),
+  };
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
 }
 
 /** Metin anahtarı (bkz. lib/texts.ts) */

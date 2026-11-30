@@ -19,7 +19,7 @@ export const site = {
     whatsappNumbers,
     whatsappHref: `https://wa.me/${whatsapp}?text=${encodeURIComponent("Merhaba Yavuz Gıda, kafe ürünleriniz ve toptan fiyatlar hakkında bilgi almak istiyorum.")}`,
     email: pick(process.env.NEXT_PUBLIC_EMAIL, "info@yavuzgida.com"),
-    address: pick(process.env.NEXT_PUBLIC_ADDRESS, "Adres bilgisi eklenecek"),
+    address: pick(process.env.NEXT_PUBLIC_ADDRESS, "Barış Mahallesi, Kastamonu Yolu Üzeri Sokak No: 57"),
     workingHours: "Hafta içi 08:30 – 18:30 · Cumartesi 09:00 – 14:00",
   },
   social: {

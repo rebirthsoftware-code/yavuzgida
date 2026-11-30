@@ -425,7 +425,15 @@ export function CheckoutForm() {
             {submitting ? (form.paymentMethod === "kart" ? "Ödeme sayfası açılıyor…" : "Sipariş oluşturuluyor…") : form.paymentMethod === "kart" ? "Güvenli ödemeye geç" : "Siparişi tamamla"}
           </button>
           <p className="mt-3 text-center text-xs text-ink-500">
-            Siparişi tamamlayarak ödeme yükümlülüğü altına girdiğinizi kabul edersiniz.
+            Siparişi tamamlayarak{" "}
+            <Link href="/mesafeli-satis-sozlesmesi" target="_blank" className="font-medium text-brand-700 underline-offset-2 hover:underline">
+              Mesafeli Satış Sözleşmesi
+            </Link>
+            &apos;ni ve{" "}
+            <Link href="/kvkk" target="_blank" className="font-medium text-brand-700 underline-offset-2 hover:underline">
+              KVKK Aydınlatma Metni
+            </Link>
+            &apos;ni okuduğunuzu, ödeme yükümlülüğü altına girdiğinizi kabul edersiniz.
           </p>
         </div>
       </aside>
