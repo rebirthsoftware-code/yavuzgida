@@ -1,4 +1,4 @@
-import { db, dbConfigured } from "@/server/db";
+import { db, dbConfigured, dbEnvNames } from "@/server/db";
 import { cardPaymentsAvailable, paymentDemoMode, paytrConfigured, paytrTestMode } from "@/server/paytr";
 import { pushConfigured } from "@/server/push";
 import { adminPasswordProblem, json, requireAdmin } from "@/server/http";
@@ -22,5 +22,5 @@ export async function GET(req: Request) {
       dbOk = false;
     }
   }
-  return json({ status: "success", ok: true, db: dbConfigured(), db_ok: dbOk, paytr: paytrConfigured(), card: cardPaymentsAvailable(), test_mode: paytrTestMode(), demo_payment: paymentDemoMode(), admin: !adminPasswordProblem(), push: pushConfigured() });
+  return json({ status: "success", ok: true, db: dbConfigured(), db_ok: dbOk, db_vars: dbEnvNames(), region: process.env.VERCEL_REGION ?? null, paytr: paytrConfigured(), card: cardPaymentsAvailable(), test_mode: paytrTestMode(), demo_payment: paymentDemoMode(), admin: !adminPasswordProblem(), push: pushConfigured() });
 }

@@ -166,11 +166,14 @@ function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number 
       text: (
         <>
           Vercel&apos;de projeyi açın → <b>Storage</b> → <b>Turso</b> ekleyin (<code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> kendiliğinden gelir) → <b>Deployments</b> → <b>Redeploy</b>. Bağlanana kadar mağazada sipariş alınamaz; ürün, kategori ve ayar değişiklikleri de kaydedilemez.
+          <span className="mt-1.5 block text-xs text-ink-500">
+            Bu dağıtımda görünen veritabanı değişkenleri: {h.db_vars?.related.length ? h.db_vars.related.join(", ") : "hiçbiri (veritabanı projeye bağlanmamış ya da bağlandıktan sonra Redeploy yapılmamış)"}
+          </span>
         </>
       ),
     });
   else if (h.db_ok === false)
-    items.push({ tone: "red", title: "Veritabanına bağlanılamıyor", text: <>Vercel&apos;deki <code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> değerleri hatalı ya da süresi dolmuş olabilir. Düzeltip <b>Redeploy</b> yapın.</> });
+    items.push({ tone: "red", title: "Veritabanına bağlanılamıyor", text: <>Vercel&apos;deki <code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> değerleri hatalı ya da süresi dolmuş olabilir. Düzeltip <b>Redeploy</b> yapın.<span className="mt-1.5 block text-xs text-ink-500">Kullanılan değişkenler: {h.db_vars?.used.join(", ") || "?"}</span></> });
   if (h.paytr === false)
     items.push({ tone: "amber", title: "Kart ödemesi kapalı", text: <>PayTR anahtarları girilmemiş; mağazada yalnızca Havale/EFT görünür. Vercel → Settings → Environment Variables: <code>PAYTR_MERCHANT_ID</code>, <code>PAYTR_MERCHANT_KEY</code>, <code>PAYTR_MERCHANT_SALT</code> → Redeploy. PayTR panelinde Bildirim URL: <code>{site.url}/api/paytr/callback</code></> });
   else if (h.test_mode)

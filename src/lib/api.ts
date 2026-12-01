@@ -194,7 +194,7 @@ export type AdminStats = { byStatus: { status: OrderStatus; n: number; sum: numb
 export type AdminListParams = { status?: string; q?: string; page?: number };
 export type AdminPatch = { status?: OrderStatus; carrier?: string; trackingNo?: string; trackingUrl?: string; adminNote?: string; message?: string };
 
-export type SetupHealth = { db?: boolean; db_ok?: boolean; paytr?: boolean; card?: boolean; test_mode?: boolean; push?: boolean };
+export type SetupHealth = { db?: boolean; db_ok?: boolean; db_vars?: { used: string[]; related: string[] }; paytr?: boolean; card?: boolean; test_mode?: boolean; push?: boolean };
 
 const realAdmin = {
   /** Kurulum durumu: hangi entegrasyonlar (veritabanı, PayTR, bildirim) hazır. */

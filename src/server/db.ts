@@ -87,18 +87,27 @@ declare global {
 }
 
 /**
- * Veritabanı bağlantı bilgileri. Vercel'in Turso entegrasyonu değişkenlere ön ek verebildiği için
- * (ör. STORAGE_TURSO_DATABASE_URL) adı `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` ile biten değişkenler de kabul edilir.
+ * Veritabanı bağlantı bilgileri. Vercel'in Turso entegrasyonu değişken adlarını sürüme ve seçilen ön eke göre
+ * farklı verebildiği için (TURSO_DATABASE_URL, STORAGE_TURSO_DATABASE_URL, TURSO_CONNECTION_URL, LIBSQL_URL …)
+ * ad yerine içeriğe de bakılır: değeri `libsql://` ile başlayan değişken adres, adı TURSO/LIBSQL + TOKEN içeren değişken anahtardır.
  */
-function dbEnv(): { url?: string; authToken?: string } {
+function dbEnv(): { url?: string; authToken?: string; urlVar?: string; tokenVar?: string } {
   const env = process.env;
-  const find = (suffix: string) => {
-    const key = Object.keys(env).find((k) => k.endsWith(suffix) && env[k]);
-    return key ? env[key] : undefined;
-  };
-  const url = env.TURSO_DATABASE_URL || env.DATABASE_URL || find("TURSO_DATABASE_URL") || find("LIBSQL_URL");
-  const authToken = env.TURSO_AUTH_TOKEN || find("TURSO_AUTH_TOKEN") || find("LIBSQL_AUTH_TOKEN");
-  return { url: url?.trim() || undefined, authToken: authToken?.trim() || undefined };
+  const keys = Object.keys(env).filter((k) => env[k]?.trim());
+  const isDbUrl = (v: string) => /^(libsql|wss?|https?):\/\/[^\s]*turso\.(io|tech)/i.test(v) || /^libsql:\/\//i.test(v) || /^file:/i.test(v);
+  const urlVar =
+    ["TURSO_DATABASE_URL", "DATABASE_URL"].find((k) => env[k]?.trim()) ??
+    keys.find((k) => /(TURSO|LIBSQL)/i.test(k) && /URL$/i.test(k) && isDbUrl(env[k]!.trim())) ??
+    keys.find((k) => /^libsql:\/\//i.test(env[k]!.trim()));
+  const tokenVar = ["TURSO_AUTH_TOKEN"].find((k) => env[k]?.trim()) ?? keys.find((k) => /(TURSO|LIBSQL)/i.test(k) && /TOKEN$/i.test(k));
+  return { url: urlVar ? env[urlVar]!.trim() : undefined, authToken: tokenVar ? env[tokenVar]!.trim() : undefined, urlVar, tokenVar };
+}
+
+/** Tanı için: veritabanıyla ilgili görünen ortam değişkenlerinin yalnızca ADLARI (değerleri asla dönmez). */
+export function dbEnvNames(): { used: string[]; related: string[] } {
+  const { urlVar, tokenVar } = dbEnv();
+  const related = Object.keys(process.env).filter((k) => /(TURSO|LIBSQL|DATABASE)/i.test(k)).sort();
+  return { used: [urlVar, tokenVar].filter((x): x is string => Boolean(x)), related };
 }
 
 export function dbConfigured(): boolean {
