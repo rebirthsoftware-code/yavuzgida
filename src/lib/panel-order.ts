@@ -8,7 +8,11 @@ const KEY = "yavuz-panel-orders-v1";
 
 export function newPanelRef(date = new Date()): string {
   const ymd = `${String(date.getFullYear()).slice(2)}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}`;
-  const rand = Math.floor(Math.random() * 36 ** 3).toString(36).toUpperCase().padStart(3, "0");
+  // Fiş bağlantısı numarayı bilen herkese açıldığı için son ek kriptografik rastgele 6 karakterdir (~1 milyar olasılık)
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  const rand = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
   return `YL-${ymd}-${rand}`;
 }
 

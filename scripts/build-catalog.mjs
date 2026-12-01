@@ -223,7 +223,7 @@ for (const [name, sub, price] of [
   add({ brand: U, name, category: "toz-icecek", subcategory: sub, label: "1000 g", amount: 1000, unit: "g", price, caseQty: 6, art: "pouch", pop: 58, short: `${name}, 1 kg`, description: `Unicomix ${name} 1000 g; kafe ve restoranlar için toz içecek karışımı. Koli içi 6 adet.` });
 
 add({ brand: "Myday", name: "Cremio Sprey Krem Şanti", category: "bar-servis", subcategory: "santi-seker", label: "250 ml", amount: 250, unit: "ml", price: 130, caseQty: 12, art: "can", pop: 56, short: "Sprey krem şanti, 250 ml", description: "Myday Cremio Sprey Krem Şanti 250 ml; kahve, sıcak çikolata ve tatlı süslemesi için. Koli içi 12 adet." });
-add({ brand: Y, name: "Limonata Konsantresi", category: "bar-servis", subcategory: "konsantre", label: "2 L", amount: 2000, unit: "ml", price: 350, caseQty: 6, pop: 40, panelOnly: true, brandInSlug: false, short: "Limonata konsantresi, 2 L (1'e 8)", description: "Limonata konsantresi 2 L; 1 ölçü konsantre 8 ölçü su ile hazırlanır. Koli içi 6 adet. Yalnızca anlaşmalı müşterilere satılır." });
+add({ brand: Y, name: "Limonata Konsantresi", category: "bar-servis", subcategory: "konsantre", label: "2 L", amount: 2000, unit: "ml", price: 0, caseQty: 6, pop: 40, panelOnly: true, brandInSlug: false, short: "Limonata konsantresi, 2 L (1'e 8)", description: "Limonata konsantresi 2 L; 1 ölçü konsantre 8 ölçü su ile hazırlanır. Koli içi 6 adet. Yalnızca anlaşmalı müşterilere satılır." });
 add({ brand: Y, name: "Karadut Konsantresi", category: "bar-servis", subcategory: "konsantre", label: "250 g", amount: 250, unit: "g", price: 225, caseQty: 10, art: "jar", pop: 40, brandInSlug: false, short: "Karadut konsantresi, 250 g (1'e 10)", description: "Karadut konsantresi 250 g; 1 ölçü konsantre 10 ölçü su ile hazırlanır. Koli içi 10 adet." });
 add({ brand: Y, name: "Stick Şeker", category: "bar-servis", subcategory: "santi-seker", label: "5 kg", amount: 5000, unit: "g", price: 475, art: "box", pop: 45, brandInSlug: false, short: "Stick şeker, 5 kg koli", description: "Tek kullanımlık stick şeker, 5 kg koli." });
 add({ brand: "Viola", name: "Demlik Poşet Çay 40 g", category: "cay", subcategory: "siyah-cay", label: "1 kg (25 × 40 g)", amount: 1000, unit: "g", price: 455, art: "box", pop: 62, specs: [{ label: "Koli", value: "6 kg (150 × 40 g poşet)" }], short: "Demlik süzen poşet siyah çay, 40 g'lık poşetler", description: "Viola Demlik Süzen Poşet Çay; işletmeler için 40 g'lık demlik poşetleri. Fiyat 1 kg (25 poşet) içindir; koli 6 kg (150 × 40 g) gelir." });
@@ -351,72 +351,72 @@ for (const [name, en] of [
 /* ============================ Görsel eşleme ve çıktı ============================ */
 /* ------------------------------------------------------------------ MyCake (01.10.2026 yurtiçi fiyat listesi)
  * Yalnızca anlaşmalı müşteri panelinde görünür (panelOnly); mağazada (e-ticaret) yer almaz.
- * Satış birimi kutudur. Sütunlar: ad, kutu ağırlığı (g), dilim ağırlığı (g), kutu içi dilim, koli içi kutu,
- * dilim fiyatı, kutu fiyatı, alt kategori, yeni ürün mü. Fiyat = listedeki kutu fiyatı (panelde gösterilmez).
+ * Satış birimi kutudur. Sütunlar: ad, kutu ağırlığı (g), dilim ağırlığı (g), kutu içi dilim, koli içi kutu, alt kategori, yeni ürün mü.
+ * Fiyat tutulmaz: panel fiyatsızdır ve ürün verisi tarayıcıya gönderildiği için tedarikçi liste fiyatı burada yer almaz.
  */
 const MYCAKE = [
-  ["Çilekli Tart", 1000, 110, 9, 12, 115, 1035, "tart-rulo", 1],
-  ["Çikolatalı Tart", 1000, 110, 9, 12, 116.5, 1048.5, "tart-rulo", 1],
-  ["Fındıklı Tart", 1000, 100, 10, 12, 120, 1200, "tart-rulo", 1],
-  ["Kedidilli Tiramisu", 1000, 125, 8, 12, 115, 920, "tart-rulo", 1],
-  ["Antep Fıstıklı Mono Cheesecake", 1800, 200, 9, 12, 120, 1080, "cheesecake", 1],
-  ["Vişneli Mono Cheesecake", 1800, 200, 9, 12, 115, 1035, "cheesecake", 1],
-  ["Kahveli Mono Cheesecake", 1800, 200, 9, 12, 115, 1035, "cheesecake", 1],
-  ["Salted Karamel Cheesecake", 1800, 200, 9, 12, 115, 1035, "cheesecake", 1],
-  ["Yaban Mersinli Mono Cheesecake", 1800, 200, 9, 12, 115, 1035, "cheesecake", 1],
-  ["Oreolu Mono Cheesecake", 1800, 200, 9, 12, 117, 1053, "cheesecake", 1],
-  ["Çikolatalı Rulo Pasta", 1750, 145, 12, 9, 83.5, 1002, "tart-rulo", 1],
-  ["Meyveli Rulo Pasta", 1750, 145, 12, 9, 83.5, 1002, "tart-rulo", 1],
-  ["Muzlu Rulo Pasta", 1750, 145, 12, 9, 83.5, 1002, "tart-rulo", 1],
-  ["Beyaz Çikolatalı Brownie", 1650, 145, 12, 12, 119, 1428, "kek-kurabiye", 1],
-  ["Vişneli Çikolatalı Kubbe", 1250, 138, 9, 12, 110, 990, "mono-pasta", 1],
-  ["Lotus Kubbe", 1250, 138, 9, 12, 110, 990, "mono-pasta", 1],
-  ["Hindistan Cevizli Kubbe", 1250, 138, 9, 12, 110, 990, "mono-pasta", 1],
-  ["Çikolatalı Kubbe", 1250, 138, 9, 12, 110, 990, "mono-pasta", 1],
-  ["Dağ Meyveli Cup", 1950, 215, 9, 9, 115, 1035, "cup", 0],
-  ["Lotus Cup", 1700, 190, 9, 9, 115, 1035, "cup", 0],
-  ["Tiramisu Cup", 2050, 255, 8, 12, 120, 960, "cup", 0],
-  ["Profiterol Cup", 1280, 160, 8, 12, 120, 960, "cup", 0],
-  ["Spoonful Cup", 1600, 200, 8, 12, 120, 960, "cup", 0],
-  ["Frambuazlı Cheesecake", 1920, 160, 12, 12, 92.5, 1110, "cheesecake", 0],
-  ["Limonlu Cheesecake", 1920, 160, 12, 12, 92.5, 1110, "cheesecake", 0],
-  ["Oreolu Cheesecake", 2100, 160, 12, 12, 105, 1260, "cheesecake", 0],
-  ["Lotus Cheesecake", 1920, 160, 12, 12, 105, 1260, "cheesecake", 0],
-  ["Sebastian Cheesecake", 1920, 160, 12, 12, 110, 1320, "cheesecake", 0],
-  ["Beyaz Orman Meyveli Pasta", 1600, 133, 12, 9, 101, 1212, "dilim-pasta", 0],
-  ["Devils Pasta", 1650, 137, 12, 12, 101, 1212, "dilim-pasta", 0],
-  ["Red Velvet", 1600, 133, 12, 12, 92, 1104, "dilim-pasta", 0],
-  ["Tiramisu", 1300, 130, 12, 12, 84.5, 1014, "dilim-pasta", 0],
-  ["Ballı Cevizli Pasta", 2100, 175, 12, 12, 105, 1260, "dilim-pasta", 0],
-  ["Fıstıklı Pasta", 1250, 105, 12, 12, 98.5, 1182, "dilim-pasta", 0],
-  ["Çikolatalı Pasta", 1500, 125, 12, 12, 101, 1212, "dilim-pasta", 0],
-  ["Double Chocolate Cake", 1650, 137, 12, 12, 104, 1248, "dilim-pasta", 0],
-  ["Karaorman Meyveli Pasta", 1600, 135, 12, 9, 101, 1212, "dilim-pasta", 0],
-  ["Organizasyon Pastası", 1600, 64, 25, 12, 64, 1600, "dilim-pasta", 0],
-  ["Karamelli Mono Latte", 1650, 180, 9, 12, 110.5, 994.5, "mono-pasta", 0],
-  ["Siyah Profiterollü Mono", 1650, 180, 9, 12, 115.5, 1039.5, "mono-pasta", 0],
-  ["Beyaz Profiterollü Mono", 1750, 195, 9, 12, 115.5, 1039.5, "mono-pasta", 0],
-  ["Bella Vista", 1550, 170, 9, 12, 115.5, 1039.5, "mono-pasta", 0],
-  ["Fıstıklı Mono Pasta", 1750, 145, 12, 12, 115.5, 1386, "mono-pasta", 0],
-  ["Tiramisu Mono Pasta", 1450, 160, 9, 12, 90.56, 815.04, "mono-pasta", 0],
-  ["Dubai Çikolatalı Pasta", 2000, 165, 12, 12, 132, 1584, "mono-pasta", 0],
-  ["Mozaik Pasta", 2000, 140, 14, 12, 80, 1120, "mono-pasta", 0],
-  ["Snickers", 1650, 165, 10, 12, 115.5, 1155, "mono-pasta", 0],
-  ["My Love Pasta", 1600, 200, 8, 12, 120, 960, "mono-pasta", 0],
-  ["Trileçe Karamelli", 3000, 200, 15, 6, 84.5, 1267.5, "kek-kurabiye", 0],
-  ["Trileçe Frambuazlı", 3000, 200, 15, 6, 84.5, 1267.5, "kek-kurabiye", 0],
-  ["Trileçe Antep Fıstıklı", 3000, 200, 15, 6, 145, 2175, "kek-kurabiye", 0],
-  ["Amerikan Brownie", 1650, 140, 12, 12, 115, 1380, "kek-kurabiye", 0],
-  ["Cookie Fındıklı", 1800, 90, 20, 9, 63, 1260, "kek-kurabiye", 0],
-  ["Cookie Double Chocolate", 1800, 90, 20, 9, 68.5, 1370, "kek-kurabiye", 0],
-  ["Çikolatalı Sufle (Çiğ)", 2520, 140, 18, 9, 90.5, 1629, "kek-kurabiye", 0],
-  ["Çikolatalı Sufle (Pişmiş)", 2520, 140, 18, 9, 96.6, 1738.8, "kek-kurabiye", 0],
-  ["Muffin Çikolatalı", 1000, 110, 9, 12, 89, 801, "kek-kurabiye", 0],
-  ["Muffin Karamelli", 1000, 110, 9, 12, 89, 801, "kek-kurabiye", 0],
-  ["Muffin Dağ Meyveli", 1000, 110, 9, 12, 89, 801, "kek-kurabiye", 0],
-  ["Elmalı Pie", 1500, 150, 10, 12, 84, 840, "kek-kurabiye", 0],
-  ["Havuçlu Kek", 1600, 135, 12, 9, 73, 876, "kek-kurabiye", 0],
-  ["Kremalı Havuçlu Kek", 2000, 165, 12, 9, 89.5, 1074, "kek-kurabiye", 0],
+  ["Çilekli Tart", 1000, 110, 9, 12, "tart-rulo", 1],
+  ["Çikolatalı Tart", 1000, 110, 9, 12, "tart-rulo", 1],
+  ["Fındıklı Tart", 1000, 100, 10, 12, "tart-rulo", 1],
+  ["Kedidilli Tiramisu", 1000, 125, 8, 12, "tart-rulo", 1],
+  ["Antep Fıstıklı Mono Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Vişneli Mono Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Kahveli Mono Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Salted Karamel Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Yaban Mersinli Mono Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Oreolu Mono Cheesecake", 1800, 200, 9, 12, "cheesecake", 1],
+  ["Çikolatalı Rulo Pasta", 1750, 145, 12, 9, "tart-rulo", 1],
+  ["Meyveli Rulo Pasta", 1750, 145, 12, 9, "tart-rulo", 1],
+  ["Muzlu Rulo Pasta", 1750, 145, 12, 9, "tart-rulo", 1],
+  ["Beyaz Çikolatalı Brownie", 1650, 145, 12, 12, "kek-kurabiye", 1],
+  ["Vişneli Çikolatalı Kubbe", 1250, 138, 9, 12, "mono-pasta", 1],
+  ["Lotus Kubbe", 1250, 138, 9, 12, "mono-pasta", 1],
+  ["Hindistan Cevizli Kubbe", 1250, 138, 9, 12, "mono-pasta", 1],
+  ["Çikolatalı Kubbe", 1250, 138, 9, 12, "mono-pasta", 1],
+  ["Dağ Meyveli Cup", 1950, 215, 9, 9, "cup", 0],
+  ["Lotus Cup", 1700, 190, 9, 9, "cup", 0],
+  ["Tiramisu Cup", 2050, 255, 8, 12, "cup", 0],
+  ["Profiterol Cup", 1280, 160, 8, 12, "cup", 0],
+  ["Spoonful Cup", 1600, 200, 8, 12, "cup", 0],
+  ["Frambuazlı Cheesecake", 1920, 160, 12, 12, "cheesecake", 0],
+  ["Limonlu Cheesecake", 1920, 160, 12, 12, "cheesecake", 0],
+  ["Oreolu Cheesecake", 2100, 160, 12, 12, "cheesecake", 0],
+  ["Lotus Cheesecake", 1920, 160, 12, 12, "cheesecake", 0],
+  ["Sebastian Cheesecake", 1920, 160, 12, 12, "cheesecake", 0],
+  ["Beyaz Orman Meyveli Pasta", 1600, 133, 12, 9, "dilim-pasta", 0],
+  ["Devils Pasta", 1650, 137, 12, 12, "dilim-pasta", 0],
+  ["Red Velvet", 1600, 133, 12, 12, "dilim-pasta", 0],
+  ["Tiramisu", 1300, 130, 12, 12, "dilim-pasta", 0],
+  ["Ballı Cevizli Pasta", 2100, 175, 12, 12, "dilim-pasta", 0],
+  ["Fıstıklı Pasta", 1250, 105, 12, 12, "dilim-pasta", 0],
+  ["Çikolatalı Pasta", 1500, 125, 12, 12, "dilim-pasta", 0],
+  ["Double Chocolate Cake", 1650, 137, 12, 12, "dilim-pasta", 0],
+  ["Karaorman Meyveli Pasta", 1600, 135, 12, 9, "dilim-pasta", 0],
+  ["Organizasyon Pastası", 1600, 64, 25, 12, "dilim-pasta", 0],
+  ["Karamelli Mono Latte", 1650, 180, 9, 12, "mono-pasta", 0],
+  ["Siyah Profiterollü Mono", 1650, 180, 9, 12, "mono-pasta", 0],
+  ["Beyaz Profiterollü Mono", 1750, 195, 9, 12, "mono-pasta", 0],
+  ["Bella Vista", 1550, 170, 9, 12, "mono-pasta", 0],
+  ["Fıstıklı Mono Pasta", 1750, 145, 12, 12, "mono-pasta", 0],
+  ["Tiramisu Mono Pasta", 1450, 160, 9, 12, "mono-pasta", 0],
+  ["Dubai Çikolatalı Pasta", 2000, 165, 12, 12, "mono-pasta", 0],
+  ["Mozaik Pasta", 2000, 140, 14, 12, "mono-pasta", 0],
+  ["Snickers", 1650, 165, 10, 12, "mono-pasta", 0],
+  ["My Love Pasta", 1600, 200, 8, 12, "mono-pasta", 0],
+  ["Trileçe Karamelli", 3000, 200, 15, 6, "kek-kurabiye", 0],
+  ["Trileçe Frambuazlı", 3000, 200, 15, 6, "kek-kurabiye", 0],
+  ["Trileçe Antep Fıstıklı", 3000, 200, 15, 6, "kek-kurabiye", 0],
+  ["Amerikan Brownie", 1650, 140, 12, 12, "kek-kurabiye", 0],
+  ["Cookie Fındıklı", 1800, 90, 20, 9, "kek-kurabiye", 0],
+  ["Cookie Double Chocolate", 1800, 90, 20, 9, "kek-kurabiye", 0],
+  ["Çikolatalı Sufle (Çiğ)", 2520, 140, 18, 9, "kek-kurabiye", 0],
+  ["Çikolatalı Sufle (Pişmiş)", 2520, 140, 18, 9, "kek-kurabiye", 0],
+  ["Muffin Çikolatalı", 1000, 110, 9, 12, "kek-kurabiye", 0],
+  ["Muffin Karamelli", 1000, 110, 9, 12, "kek-kurabiye", 0],
+  ["Muffin Dağ Meyveli", 1000, 110, 9, 12, "kek-kurabiye", 0],
+  ["Elmalı Pie", 1500, 150, 10, 12, "kek-kurabiye", 0],
+  ["Havuçlu Kek", 1600, 135, 12, 9, "kek-kurabiye", 0],
+  ["Kremalı Havuçlu Kek", 2000, 165, 12, 9, "kek-kurabiye", 0],
 ];
 /* Listede olup satışa alınmayan MyCake ürünleri (firma isteğiyle çıkarıldı) */
 const MYCAKE_REMOVED = new Set([
@@ -425,7 +425,7 @@ const MYCAKE_REMOVED = new Set([
   "Karaorman Meyveli Pasta", "Trileçe Antep Fıstıklı", "Cookie Double Chocolate", "Muffin Dağ Meyveli", "Elmalı Pie", "Havuçlu Kek", "Kremalı Havuçlu Kek",
 ]);
 for (const n of MYCAKE_REMOVED) if (!MYCAKE.some((r) => r[0] === n)) throw new Error("MyCake listesinde yok: " + n);
-for (const [name, boxG, sliceG, slices, perCase, , boxPrice, sub, isNew] of MYCAKE) {
+for (const [name, boxG, sliceG, slices, perCase, sub, isNew] of MYCAKE) {
   if (MYCAKE_REMOVED.has(name)) continue;
   add({
     brand: "MyCake",
@@ -435,7 +435,7 @@ for (const [name, boxG, sliceG, slices, perCase, , boxPrice, sub, isNew] of MYCA
     label: `${slices} porsiyon (kutu)`,
     amount: boxG,
     unit: "g",
-    price: boxPrice,
+    price: 0, // panel fiyatsızdır; tedarikçi liste fiyatı siteye ve depoya konmaz
     caseQty: perCase,
     art: /cookie|muffin|sufle|kubbe|cup/i.test(name) ? "cake" : "slice",
     pop: isNew ? 62 : 55,
@@ -449,6 +449,9 @@ for (const [name, boxG, sliceG, slices, perCase, , boxPrice, sub, isNew] of MYCA
   });
   if (isNew) products[products.length - 1].tags.push("yeni");
 }
+
+/* Yalnızca panele özel ürünlerin fiyatı çıktıya yazılmaz: katalog verisi tarayıcıya gönderilir, panel ise fiyatsızdır. */
+for (const p of products) if (p.panelOnly) for (const v of p.variants) { v.price = 0; delete v.oldPrice; }
 
 const brandDir = (b) => slugify(b);
 let withImage = 0;

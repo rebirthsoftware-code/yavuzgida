@@ -41,11 +41,13 @@ export function parseCsv(text: string): Record<string, string>[] {
   if (row.some((c) => c.trim() !== "")) rows.push(row);
   if (!rows.length) return [];
   const header = rows[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, "_"));
-  return rows.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? "").trim()])));
+  return rows.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? "").trim().replace(/^'(?=[=+\-@])/, "")])));
 }
 
 const esc = (v: unknown) => {
-  const s = v === undefined || v === null ? "" : String(v);
+  let s = v === undefined || v === null ? "" : String(v);
+  // Tablo programlarında formül olarak çalışabilecek hücreler etkisizleştirilir (CSV enjeksiyonu)
+  if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

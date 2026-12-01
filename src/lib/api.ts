@@ -195,7 +195,8 @@ export type AdminListParams = { status?: string; q?: string; page?: number };
 export type AdminPatch = { status?: OrderStatus; carrier?: string; trackingNo?: string; trackingUrl?: string; adminNote?: string; message?: string };
 
 const realAdmin = {
-  login: (password: string) => call<object>("/admin/login", { method: "POST", body: JSON.stringify({ password }) }),
+  /** Başarılıysa `token` (süreli oturum belirteci) döner; sonraki isteklerde parola yerine o kullanılır. */
+  login: (password: string) => call<{ token?: string; expiresAt?: number }>("/admin/login", { method: "POST", body: JSON.stringify({ password }) }),
   stats: (token: string) =>
     call<{ byStatus: { status: OrderStatus; n: number; sum: number }[]; today: { n: number; sum: number }; month: { n: number; sum: number } }>("/admin/stats", {}, token),
   list: (token: string, params: { status?: string; q?: string; page?: number }) => {

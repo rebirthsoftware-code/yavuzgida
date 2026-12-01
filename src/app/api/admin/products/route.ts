@@ -1,4 +1,4 @@
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { fail, guard, requireAdmin, json, readJson } from "@/server/http";
 import { listAdminProducts, invalidateContent } from "@/server/content-admin";
 import { writeCustom } from "@/server/content-store";
 import { CUSTOM_PREFIX, slugify } from "@/lib/content";
@@ -6,7 +6,8 @@ import type { Product } from "@/lib/types";
 
 /** Yönetim: ürün listesi (gizliler dâhil) ve yeni ürün ekleme. */
 export async function GET(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
     const url = new URL(req.url);
     const q = (url.searchParams.get("q") ?? "").trim().toLowerCase();
@@ -27,9 +28,10 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
-    const body = (await req.json().catch(() => null)) as Partial<Product> | null;
+    const body = await readJson<Partial<Product>>(req, 300_000);
     if (!body?.name || !body.category || !Array.isArray(body.variants) || !body.variants.length) return fail("Ad, kategori ve en az bir varyant gerekli");
     const slug = CUSTOM_PREFIX + slugify(body.slug || `${body.brand ?? ""} ${body.name}`);
     const product: Product = {

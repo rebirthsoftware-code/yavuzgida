@@ -1,9 +1,10 @@
 import { listPanelOrders, panelStats } from "@/server/panel-orders";
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { guard, requireAdmin, json } from "@/server/http";
 
 /** Anlaşmalı müşteri fişleri (yönetim). */
 export async function GET(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
     const url = new URL(req.url);
     const [data, stats] = await Promise.all([

@@ -1,8 +1,9 @@
 import { stats } from "@/server/orders";
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { guard, requireAdmin, json } from "@/server/http";
 
 
 export async function GET(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => json({ status: "success", ...(await stats()) }));
 }

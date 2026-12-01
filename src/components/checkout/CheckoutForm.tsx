@@ -78,7 +78,9 @@ function PaymentIcon({ icon: Icon }: { icon: React.ElementType }) {
   return <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" />;
 }
 
-const PAYMENTS: { id: PaymentMethod; title: string; text: string; icon: React.ElementType; disabled: boolean; extra?: string }[] = [
+type PaymentOption = { id: PaymentMethod; title: string; text: string; icon: React.ElementType; disabled: boolean; extra?: string };
+/** Kart seçeneği yalnızca arayüz ayarı açıkken ve sunucuda ödeme altyapısı hazırken etkindir. */
+const paymentOptions = (card: boolean): PaymentOption[] => [
   {
     id: "havale",
     title: "Havale / EFT",
@@ -89,10 +91,10 @@ const PAYMENTS: { id: PaymentMethod; title: string; text: string; icon: React.El
   {
     id: "kart",
     title: "Kredi / Banka kartı",
-    text: paytrEnabled() ? "PayTR güvencesiyle 3D Secure ödeme. Tüm kartlar ve taksit seçenekleri." : "Çok yakında.",
+    text: card ? "PayTR güvencesiyle 3D Secure ödeme. Tüm kartlar ve taksit seçenekleri." : "Çok yakında.",
     icon: CreditCard,
-    disabled: !paytrEnabled(),
-    extra: paytrEnabled() ? "PayTR" : undefined,
+    disabled: !card,
+    extra: card ? "PayTR" : undefined,
   },
 ];
 
@@ -109,6 +111,7 @@ export function CheckoutForm() {
 
   const { commerce, discountTiers } = useSiteConfig();
   const rules = useMemo(() => ({ freeShippingThreshold: commerce.freeShippingThreshold, shippingFee: commerce.shippingFee, cardPayments: commerce.cardPayments, discountTiers }), [commerce, discountTiers]);
+  const PAYMENTS = useMemo(() => paymentOptions(paytrEnabled() && commerce.cardPayments !== false), [commerce.cardPayments]);
   const totals = useMemo(() => computeCartTotals(lines, rules), [lines, rules]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {

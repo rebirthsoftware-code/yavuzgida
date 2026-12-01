@@ -46,3 +46,4 @@ public/sitemap.xml
 public/robots.txt
 out/
 data/
+!.env.example

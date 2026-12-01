@@ -190,7 +190,8 @@ function Login() {
     setLoading(true);
     setError(null);
     const res = await admin.login(password);
-    if (res.status === "success") session.write(password);
+    // Tarayıcıda parola değil, sunucunun verdiği süreli oturum belirteci saklanır (demo modunda belirteç yoktur)
+    if (res.status === "success") session.write(("token" in res && typeof res.token === "string" && res.token) || password);
     else setError(res.reason ?? "Giriş başarısız");
     setLoading(false);
   };

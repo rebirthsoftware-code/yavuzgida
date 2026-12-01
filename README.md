@@ -43,13 +43,34 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 
 İki hedef vardır:
 
-- **GitHub Pages (demo, statik):** `.github/workflows/pages.yml` her push'ta `GITHUB_PAGES=1` ile `output: export` derlemesi yapar; sunucu rotaları (`src/app/api`) derleme öncesi çıkarılır. Sepet, özel harman, anlaşmalı panel (fiş cihazda) ve yönetim paneli (demo modu) çalışır; gerçek sipariş kaydı ve kart ödemesi çalışmaz (havale seçilirse özet WhatsApp ile iletilir). Adres: https://rebirthsoftware-code.github.io/yavuzgida/
-- **Vercel (canlı):** tam Next.js. Adımlar Umba ile aynı:
-  1. Vercel'de projeyi depoya bağlayın (Framework: Next.js).
-  2. Storage → **Turso** ekleyin (`TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` otomatik gelir; tablolar ilk istekte oluşur).
-  3. Ortam değişkenleri: `ADMIN_PASSWORD`, `PAYTR_MERCHANT_ID/KEY/SALT`, `PAYTR_TEST_MODE=1`, `NEXT_PUBLIC_SITE_URL`, iletişim ve banka bilgileri (`.env.example`).
-  4. PayTR paneli → Bildirim URL: `https://<alan-adi>/api/paytr/callback`
-  5. Kontrol: `/api/health` → `{"ok":true,"db":true,"paytr":true,...}`. PayTR anahtarları girilmemişken kart ödemesi **demo ekranıyla** simüle edilir.
+- **GitHub Pages (demo, statik):** arama motorlarına kapalıdır (`noindex`, `robots.txt: Disallow: /`); asıl site Vercel'deki alan adıdır. `.github/workflows/pages.yml` her push'ta `GITHUB_PAGES=1` ile `output: export` derlemesi yapar; sunucu rotaları (`src/app/api`) derleme öncesi çıkarılır. Sepet, özel harman, anlaşmalı panel (fiş cihazda) ve yönetim paneli (demo modu) çalışır; gerçek sipariş kaydı ve kart ödemesi çalışmaz (havale seçilirse özet WhatsApp ile iletilir). Adres: https://rebirthsoftware-code.github.io/yavuzgida/
+- **Vercel (canlı):** tam Next.js; depoya bağlıdır, her push'ta otomatik dağıtılır. Ayarlar aşağıdaki "Canlı site: Vercel ayarları" bölümündedir. Kontrol: yönetim panelinde oturum açıkken `/api/health` hangi entegrasyonların kurulu olduğunu döner (oturumsuz yalnızca `{"ok":true}`).
+
+### Canlı site: Vercel ayarları
+
+Canlı adres **https://www.yavuzgidakarabuk.com** (Vercel; `yavuzgidakarabuk.com` → `www` yönlendirmesi Vercel'dedir). Vercel → Project → Settings → Environment Variables altında **Production** için tanımlanacaklar (ayrıntı `.env.example`):
+
+| Değişken | Ne için | Zorunlu mu |
+|---|---|---|
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Sipariş, fiş ve içerik veritabanı (Vercel → Storage → Turso entegrasyonu otomatik ekler) | Sipariş alabilmek için evet |
+| `ADMIN_PASSWORD` | `/yonetim` parolası; en az 10 karakter, tahmin edilemez | Yönetim paneli için evet |
+| `PAYTR_MERCHANT_ID`, `PAYTR_MERCHANT_KEY`, `PAYTR_MERCHANT_SALT` | Kartla ödeme (PayTR). Yokken kart seçeneği mağazada "Çok yakında" görünür, yalnızca Havale/EFT alınır | Kart için evet |
+| `PAYTR_TEST_MODE` | `1` = test (tahsilat yok). Canlıda tanımlanmazsa `0` kabul edilir | Hayır |
+| `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_HOLDER`, `NEXT_PUBLIC_IBAN`, `NEXT_PUBLIC_MERSIS` | İletişim ve havale bilgileri (yönetim panelinden de değiştirilebilir) | Önerilir |
+| `NOTIFY_WEBHOOK`, `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_SUBJECT` | Yeni sipariş bildirimi | Hayır |
+
+PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/paytr/callback`. Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
+
+### Güvenlik
+
+- **Yönetim:** parola yalnızca girişte gönderilir; tarayıcı 12 saat geçerli imzalı oturum belirteci saklar (`server/security.ts`). Giriş IP başına 15 dakikada 8 deneme, geçersiz belirteç 30 deneme ile sınırlıdır; karşılaştırmalar sabit sürelidir. Parolayı değiştirmek açık oturumların hepsini düşürür.
+- **Ödeme:** fiyat, indirim ve kargo sunucuda katalogdan yeniden hesaplanır. PayTR bildirimi imzası doğrulanır, anahtarlar tanımsızken bildirim reddedilir, tahsil edilen tutar sipariş tutarıyla karşılaştırılır, tekrar eden bildirim bir kez işlenir. Deneme (sahte) kart ekranı canlıda kapalıdır.
+- **Numaralar:** sipariş (`YVZ-yymmdd-XXXXXX`) ve fiş (`YL-yymmdd-XXXXXX`) numaraları kriptografik rastgeledir. Sipariş takibi numara + telefon ister; fiş PDF'i bağlantıyı bilen herkese açılır, üzerine yazılamaz.
+- **Oran sınırları** (veritabanında, tüm sunucu örnekleri ortak): sipariş 20/saat, takip 20/10 dk, fiş 15/saat, fiş görüntüleme 60/10 dk (IP başına).
+- **Başlıklar** (`next.config.ts`): içerik güvenlik politikası (betik yalnızca kendi alan adı + PayTR), HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; yönetim, panel, ödeme ve API `noindex`.
+- **Panel fiyatsızdır:** yalnızca panele özel ürünlerin fiyatı tarayıcıya giden veride ve depoda tutulmaz (`price: 0`).
+- **Hata mesajları:** beklenmeyen hatalar sunucu kaydına yazılır, kullanıcıya genel mesaj döner.
+- **Bilinen sınırlar:** depo herkese açıktır (görseller jsDelivr ile GitHub'dan çekildiği için), bu yüzden depoya parola / maliyet fiyatı konmaz. Fiş PDF'i tarayıcıda üretilip yüklenir (yalnızca PDF kabul edilir, boyut ve oran sınırlıdır). İçerik güvenlik politikası Next.js nedeniyle `'unsafe-inline'` içerir.
 
 ### Sipariş akışı
 
@@ -65,7 +86,7 @@ Panelden: Hazırlanıyor → Kargoya verildi (kargo firması + takip no) → Tes
 
 `POST /api/orders` · `POST /api/fis` · `GET /api/fis/:ref` · `POST /api/paytr/callback` · `POST /api/paytr/demo` · `GET /api/track?no=&phone=` · `POST /api/admin/login` · `GET /api/admin/orders` · `GET|PATCH /api/admin/orders/:no` · `GET /api/admin/stats` · `GET /api/admin/panel-orders` · `GET|PATCH /api/admin/panel-orders/:ref` · `GET|POST /api/admin/products` · `GET|PATCH|DELETE /api/admin/products/:slug` · `GET|PUT /api/admin/config` · `POST /api/admin/import` · `GET /api/admin/export` · `GET /api/catalog-index` · `GET|POST|DELETE|PUT /api/admin/push` · `GET /api/health`
 
-Yerel test: `mkdir data && DATABASE_URL=file:./data/yavuz.db ADMIN_PASSWORD=admin123 npm run build && npm start`
+Yerel test: `mkdir data && DATABASE_URL=file:./data/yavuz.db ADMIN_PASSWORD=<en az 10 karakter> ALLOW_DEMO=1 npm run build && npm start` (`ALLOW_DEMO=1` yalnızca yerelde deneme kart ekranını açar; Vercel üretiminde hiçbir zaman açılmaz).
 
 ## Katalog veri modeli
 

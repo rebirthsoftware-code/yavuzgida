@@ -1,4 +1,4 @@
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { fail, guard, requireAdmin, json, readJson } from "@/server/http";
 import { listAdminProducts, invalidateContent } from "@/server/content-admin";
 import { removeProductRow, writeCustom, writePatch } from "@/server/content-store";
 import type { ProductPatch } from "@/lib/content";
@@ -7,7 +7,8 @@ import type { Product } from "@/lib/types";
 type Ctx = { params: Promise<{ slug: string }> };
 
 export async function GET(req: Request, ctx: Ctx) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
     const { slug } = await ctx.params;
     const p = (await listAdminProducts()).find((x) => x.slug === slug);
@@ -17,10 +18,11 @@ export async function GET(req: Request, ctx: Ctx) {
 
 /** Yama: temel ürün için fark kaydı; yönetimde eklenen ürün için tam kaydı günceller. */
 export async function PATCH(req: Request, ctx: Ctx) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
     const { slug } = await ctx.params;
-    const body = (await req.json().catch(() => null)) as (ProductPatch & { full?: Product }) | null;
+    const body = await readJson<ProductPatch & { full?: Product }>(req, 300_000);
     if (!body) return fail("Geçersiz istek");
     const existing = (await listAdminProducts()).find((x) => x.slug === slug);
     if (!existing) return fail("Ürün bulunamadı", 404);
@@ -40,7 +42,8 @@ export async function PATCH(req: Request, ctx: Ctx) {
 
 /** Temel üründe yamayı siler (varsayılana döner); eklenen ürünü kaldırır. */
 export async function DELETE(req: Request, ctx: Ctx) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
     const { slug } = await ctx.params;
     await removeProductRow(slug);

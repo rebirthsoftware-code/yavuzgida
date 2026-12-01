@@ -1,11 +1,16 @@
 import { dbConfigured } from "@/server/db";
-import { paymentDemoMode, paytrConfigured, paytrTestMode } from "@/server/paytr";
+import { cardPaymentsAvailable, paymentDemoMode, paytrConfigured, paytrTestMode } from "@/server/paytr";
 import { pushConfigured } from "@/server/push";
-import { json } from "@/server/http";
+import { adminPasswordProblem, json, requireAdmin } from "@/server/http";
 import { connection } from "next/server";
 
-
-export async function GET() {
+/**
+ * Durum denetimi. Herkese yalnızca "çalışıyor" bilgisi verilir; hangi entegrasyonların
+ * kurulu olduğu ayrıntısı yalnızca yönetim parolasıyla görülür.
+ */
+export async function GET(req: Request) {
   await connection();
-  return json({ ok: true, db: dbConfigured(), paytr: paytrConfigured(), test_mode: paytrTestMode(), demo_payment: paymentDemoMode(), admin: Boolean(process.env.ADMIN_PASSWORD), push: pushConfigured() });
+  // Yetkisiz isteklerde ayrıntı verilmez; geçersiz belirteç denemeleri sayılır
+  if (await requireAdmin(req)) return json({ ok: true });
+  return json({ ok: true, db: dbConfigured(), paytr: paytrConfigured(), card: cardPaymentsAvailable(), test_mode: paytrTestMode(), demo_payment: paymentDemoMode(), admin: !adminPasswordProblem(), push: pushConfigured() });
 }

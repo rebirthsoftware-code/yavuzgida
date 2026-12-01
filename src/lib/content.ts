@@ -135,6 +135,36 @@ export const defaultConfig: SiteConfig = {
   discountTiers: defaultDiscountTiers,
 };
 
+const num = (v: unknown, fallback: number, min: number, max: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+};
+
+/** Kargo / ödeme ayarlarını makul aralıklara sıkıştırır (hatalı kayıt siparişleri bozamaz). */
+function cleanCommerce(c: SiteConfig["commerce"]): SiteConfig["commerce"] {
+  const d = defaultConfig.commerce;
+  return {
+    freeShippingThreshold: num(c.freeShippingThreshold, d.freeShippingThreshold, 0, 10_000_000),
+    shippingFee: num(c.shippingFee, d.shippingFee, 0, 100_000),
+    deliveryEstimate: typeof c.deliveryEstimate === "string" && c.deliveryEstimate.trim() ? c.deliveryEstimate.trim().slice(0, 60) : d.deliveryEstimate,
+    cutoffHour: Math.round(num(c.cutoffHour, d.cutoffHour, 0, 23)),
+    cardPayments: c.cardPayments !== false,
+  };
+}
+
+/** İndirim kademeleri: geçersiz satırlar atılır; indirim sepet alt sınırının yarısını aşamaz. */
+function cleanTiers(tiers: unknown[]): SiteConfig["discountTiers"] {
+  const out: SiteConfig["discountTiers"] = [];
+  for (const t of tiers.slice(0, 100)) {
+    if (!t || typeof t !== "object") continue;
+    const min = Number((t as { min?: unknown }).min);
+    const amount = Number((t as { amount?: unknown }).amount);
+    if (!Number.isFinite(min) || !Number.isFinite(amount) || min <= 0 || amount <= 0) continue;
+    out.push({ min: Math.round(min * 100) / 100, amount: Math.min(Math.round(amount * 100) / 100, Math.round(min * 50) / 100) });
+  }
+  return out.sort((a, b) => a.min - b.min);
+}
+
 /** Kayıtlı (kısmi) yapılandırmayı varsayılanların üstüne bindirir; eksik alanlar varsayılandan tamamlanır. */
 export function mergeConfig(saved: unknown): SiteConfig {
   const s = (saved && typeof saved === "object" ? saved : {}) as Partial<Record<keyof SiteConfig, unknown>>;
@@ -145,7 +175,7 @@ export function mergeConfig(saved: unknown): SiteConfig {
     announcement: obj(defaultConfig.announcement, s.announcement),
     contact: obj(defaultConfig.contact, s.contact),
     social: obj(defaultConfig.social, s.social),
-    commerce: obj(defaultConfig.commerce, s.commerce),
+    commerce: cleanCommerce(obj(defaultConfig.commerce, s.commerce)),
     bank: obj(defaultConfig.bank, s.bank),
     legal: { ...legal, texts: obj(defaultConfig.legal.texts, (s.legal as { texts?: unknown } | undefined)?.texts) },
     hero: arr(defaultConfig.hero, s.hero),
@@ -157,7 +187,7 @@ export function mergeConfig(saved: unknown): SiteConfig {
     categoryTree: Array.isArray(s.categoryTree) ? (s.categoryTree as Category[]) : undefined,
     texts: obj(defaultConfig.texts, s.texts),
     faq: arr(defaultConfig.faq, s.faq),
-    discountTiers: arr(defaultConfig.discountTiers, s.discountTiers),
+    discountTiers: cleanTiers(arr(defaultConfig.discountTiers, s.discountTiers)),
   };
 }
 

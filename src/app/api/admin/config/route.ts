@@ -1,18 +1,20 @@
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { fail, guard, requireAdmin, json, readJson } from "@/server/http";
 import { readContentState, writeConfig } from "@/server/content-store";
 import { invalidateContent } from "@/server/content-admin";
 import type { SiteConfig } from "@/lib/content";
 
 export async function GET(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => json({ status: "success", config: (await readContentState()).config }));
 }
 
 /** Kısmi güncelleme: yalnızca gönderilen bölümler değişir. */
 export async function PUT(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
-    const body = (await req.json().catch(() => null)) as Partial<SiteConfig> | null;
+    const body = await readJson<Partial<SiteConfig>>(req, 800_000);
     if (!body || typeof body !== "object") return fail("Geçersiz istek");
     const config = await writeConfig(body);
     invalidateContent();

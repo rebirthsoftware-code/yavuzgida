@@ -1,6 +1,7 @@
 import type { InValue, Row } from "@libsql/client";
 import { db } from "./db";
-import { getPaytrToken, paymentDemoMode, paytrTestMode } from "./paytr";
+import { cardPaymentsAvailable, getPaytrToken, paymentDemoMode, paytrTestMode } from "./paytr";
+import { randomCode } from "./security";
 import { getProducts } from "@/lib/catalog";
 import { getSiteConfig } from "@/lib/site-config";
 import { site } from "@/lib/site";
@@ -27,11 +28,14 @@ const digits = (s: unknown) => String(s ?? "").replace(/\D/g, "").slice(-10);
 
 export function generateOrderNo(date = new Date()): string {
   const ymd = `${String(date.getFullYear()).slice(2)}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}`;
-  const rand = Math.floor(Math.random() * 36 ** 4).toString(36).toUpperCase().padStart(4, "0");
-  return `YVZ-${ymd}-${rand}`;
+  // Kriptografik rastgele 6 karakter (~1 milyar olasılık): sipariş numarası tahmin edilemez
+  return `YVZ-${ymd}-${randomCode(6)}`;
 }
 
 /* ----------------------------- Hesaplama ---------------------------------- */
+
+const MAX_ORDER_LINES = 80;
+const MAX_LINE_QTY = 999;
 
 export interface ComputedOrder {
   lines: OrderLine[];
@@ -46,10 +50,20 @@ export interface ComputedOrder {
 export async function computeOrder(items: { productSlug: string; variantId: string; quantity: number }[], paymentMethod: PaymentMethod): Promise<ComputedOrder> {
   const [products, config] = await Promise.all([getProducts(), getSiteConfig()]);
   const lines: OrderLine[] = [];
-  for (const it of items) {
+  // Aynı ürün-boy tekrar gelirse birleştirilir; satır sayısı sınırlıdır
+  const merged = new Map<string, { productSlug: string; variantId: string; quantity: number }>();
+  for (const raw of items.slice(0, MAX_ORDER_LINES)) {
+    if (!raw || typeof raw.productSlug !== "string" || typeof raw.variantId !== "string") continue;
+    const q = Math.floor(Number(raw.quantity));
+    if (!Number.isFinite(q) || q < 1) continue;
+    const key = `${raw.productSlug}\u0000${raw.variantId}`;
+    const cur = merged.get(key);
+    merged.set(key, { productSlug: raw.productSlug, variantId: raw.variantId, quantity: (cur?.quantity ?? 0) + q });
+  }
+  for (const it of merged.values()) {
     const product = products.find((p) => p.slug === it.productSlug);
     const variant = product?.variants.find((v) => v.id === it.variantId);
-    const qty = Math.min(99, Math.max(1, Number(it.quantity) || 0));
+    const qty = Math.min(MAX_LINE_QTY, Math.max(1, it.quantity));
     if (!product || !variant || !variant.inStock || qty < 1 || !(variant.price > 0)) continue;
     lines.push({
       productSlug: product.slug,
@@ -69,7 +83,8 @@ export async function computeOrder(items: { productSlug: string; variantId: stri
   const cod = 0;
   void paymentMethod;
   void codFee;
-  const discount = computeDiscount(subtotal, config.discountTiers).amount;
+  // İndirim hiçbir koşulda ara toplamın yarısını aşamaz (hatalı kademe ayarına karşı)
+  const discount = Math.min(Math.max(0, computeDiscount(subtotal, config.discountTiers).amount || 0), Math.round(subtotal * 50) / 100);
   const total = Math.round((subtotal - discount + shipping + cod) * 100) / 100;
   return { lines, subtotal, shipping, codFee: cod, discount, total };
 }
@@ -138,9 +153,11 @@ export type CreateResult =
 export async function createOrder(body: CreateOrderBody, userIp: string): Promise<CreateResult> {
   const c = body.customer ?? {};
   const paymentMethod: PaymentMethod = body.paymentMethod === "kart" ? "kart" : "havale";
-  const email = String(c.email ?? "").trim().toLowerCase();
-  const phone = digits(c.phone);
-  if (!email.includes("@") || phone.length < 10 || !c.fullName || !c.address || !c.city) return { ok: false, status: 400, reason: "Müşteri bilgileri eksik" };
+  const str = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v).trim() : "");
+  const email = str(c.email).toLowerCase();
+  const phone = digits(str(c.phone));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120 || phone.length < 10 || str(c.fullName).length < 3 || str(c.address).length < 5 || !str(c.city)) return { ok: false, status: 400, reason: "Müşteri bilgileri eksik veya hatalı" };
+  if (paymentMethod === "kart" && !cardPaymentsAvailable()) return { ok: false, status: 400, reason: "Kart ile ödeme şu anda kullanılamıyor. Lütfen Havale/EFT seçin." };
   const demo = paymentMethod === "kart" && paymentDemoMode();
 
   const order = await computeOrder(body.items ?? [], paymentMethod);
@@ -149,18 +166,18 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
   const orderNo = generateOrderNo();
   const merchantOid = orderNo.replace(/[^a-zA-Z0-9]/g, "");
   const customer = {
-    fullName: String(c.fullName).slice(0, 80),
+    fullName: str(c.fullName).slice(0, 80),
     email,
-    phone: String(c.phone).slice(0, 20),
-    address: String(c.address).slice(0, 400),
-    district: String(c.district ?? "").slice(0, 60),
-    city: String(c.city).slice(0, 60),
-    postalCode: String(c.postalCode ?? "").slice(0, 10),
-    note: String(c.note ?? "").slice(0, 500),
+    phone: str(c.phone).slice(0, 20),
+    address: str(c.address).slice(0, 400),
+    district: str(c.district).slice(0, 60),
+    city: str(c.city).slice(0, 60),
+    postalCode: str(c.postalCode).slice(0, 10),
+    note: str(c.note).slice(0, 500),
     invoiceType: c.invoiceType === "kurumsal" ? "kurumsal" : "bireysel",
-    companyName: String(c.companyName ?? "").slice(0, 120),
-    taxOffice: String(c.taxOffice ?? "").slice(0, 80),
-    taxNo: String(c.taxNo ?? "").slice(0, 11),
+    companyName: str(c.companyName).slice(0, 120),
+    taxOffice: str(c.taxOffice).slice(0, 80),
+    taxNo: str(c.taxNo).replace(/\D/g, "").slice(0, 11),
   };
   const status: OrderStatus = paymentMethod === "kart" ? "odeme-bekliyor" : "beklemede";
   const paymentStatus = "bekliyor";
@@ -183,8 +200,10 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
     try {
       token = await getPaytrToken({ orderNo, merchantOid, userIp, customer, lines: order.lines, shipping: order.shipping, discount: order.discount, total: order.total });
     } catch (err) {
-      const reason = err instanceof Error ? err.message : "PayTR hatası";
-      await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: `PayTR token hatası: ${reason}`, actor: "paytr" });
+      // Ayrıntı yalnızca sunucu kaydına yazılır; müşteriye ve takip geçmişine genel mesaj gider
+      console.error("[paytr token]", orderNo, err);
+      const reason = "Kart ödemesi başlatılamadı. Lütfen tekrar deneyin veya Havale/EFT seçin.";
+      await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: "Kart ödemesi başlatılamadı", actor: "paytr" });
       await client.execute({ sql: "UPDATE orders SET status = 'odeme-basarisiz', payment_status = 'basarisiz', updated_at = ?2 WHERE order_no = ?1", args: [orderNo, now()] });
       return { ok: false, status: 502, reason, orderNo };
     }
@@ -199,21 +218,38 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
 
 export async function applyPaymentCallback(merchantOid: string, status: string, totalAmount: string, extra: { failedReason?: string; testMode?: boolean }) {
   const client = await db();
-  const r = await client.execute({ sql: "SELECT order_no, payment_status FROM orders WHERE merchant_oid = ?1", args: [merchantOid] });
+  const r = await client.execute({ sql: "SELECT order_no, payment_status, payment_method, total FROM orders WHERE merchant_oid = ?1", args: [merchantOid] });
   const row = r.rows[0];
-  // Yalnızca ilk bildirim işlenir; tekrarlar için sadece OK dönülür.
-  if (!row || row.payment_status !== "bekliyor") return;
+  // Yalnızca kartla verilmiş ve ödemesi bekleyen sipariş için ilk bildirim işlenir; tekrarlar için sadece OK dönülür.
+  if (!row || row.payment_status !== "bekliyor" || row.payment_method !== "kart") return;
   const orderNo = String(row.order_no);
   const paid = Number(totalAmount) / 100;
+  const due = Number(row.total);
+  if (status === "success" && extra.testMode && !paytrTestMode() && !paymentDemoMode()) {
+    // Canlı modda test bildirimi: tahsilat yok, sipariş onaylanmaz
+    const upd = await client.execute({ sql: "UPDATE orders SET status = 'odeme-basarisiz', payment_status = 'basarisiz', updated_at = ?2 WHERE order_no = ?1 AND payment_status = 'bekliyor'", args: [orderNo, now()] });
+    if (upd.rowsAffected) await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: "Test modunda ödeme bildirimi geldi; tahsilat yapılmadığı için sipariş onaylanmadı.", actor: "paytr" });
+    return;
+  }
+  if (status === "success" && !(Number.isFinite(paid) && paid + 0.01 >= due)) {
+    // Tahsil edilen tutar sipariş tutarından düşük: onaylama, elle incelensin
+    await client.execute({ sql: "UPDATE orders SET status = 'beklemede', payment_status = 'odendi', paid_amount = ?2, updated_at = ?3 WHERE order_no = ?1 AND payment_status = 'bekliyor'", args: [orderNo, Number.isFinite(paid) ? paid : null, now()] });
+    await addEvent(orderNo, "payment", { status: "beklemede", message: `Tutar uyuşmazlığı: tahsil edilen ${Number.isFinite(paid) ? paid.toFixed(2) : "?"} TL, sipariş ${due.toFixed(2)} TL. Elle kontrol edin.`, actor: "paytr" });
+    await notify(`Ödeme tutarı uyuşmuyor · ${orderNo}`, `${site.url}/yonetim?no=${orderNo}`);
+    return;
+  }
   if (status === "success") {
-    await client.execute({ sql: "UPDATE orders SET status = 'onaylandi', payment_status = 'odendi', paid_amount = ?2, updated_at = ?3 WHERE order_no = ?1", args: [orderNo, paid, now()] });
+    // Koşullu güncelleme: eşzamanlı iki bildirimden yalnızca biri işlenir
+    const upd = await client.execute({ sql: "UPDATE orders SET status = 'onaylandi', payment_status = 'odendi', paid_amount = ?2, updated_at = ?3 WHERE order_no = ?1 AND payment_status = 'bekliyor'", args: [orderNo, paid, now()] });
+    if (!upd.rowsAffected) return;
     await addEvent(orderNo, "payment", { status: "onaylandi", message: `Kart ödemesi alındı · ${paid.toFixed(2)} TL${extra.testMode ? " (test)" : ""}`, actor: "paytr" });
     await notify(`Ödeme alındı · ${orderNo} · ${paid.toFixed(2)} TL`, `${site.url}/yonetim?no=${orderNo}`);
     const cust = JSON.parse(String((await client.execute({ sql: "SELECT customer_json FROM orders WHERE order_no = ?1", args: [orderNo] })).rows[0]?.customer_json ?? "{}")) as { fullName?: string };
     await sendPushToAdmins({ title: `Yeni sipariş · ${formatPrice(paid)}`, body: `${orderNo} · ${cust.fullName ?? ""} · Kart ödemesi alındı${extra.testMode ? " (test)" : ""}`, url: `/yonetim?no=${orderNo}`, tag: orderNo });
   } else {
-    await client.execute({ sql: "UPDATE orders SET status = 'odeme-basarisiz', payment_status = 'basarisiz', updated_at = ?2 WHERE order_no = ?1", args: [orderNo, now()] });
-    await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: `Ödeme başarısız: ${extra.failedReason ?? "Ödeme reddedildi"}`, actor: "paytr" });
+    const upd = await client.execute({ sql: "UPDATE orders SET status = 'odeme-basarisiz', payment_status = 'basarisiz', updated_at = ?2 WHERE order_no = ?1 AND payment_status = 'bekliyor'", args: [orderNo, now()] });
+    if (!upd.rowsAffected) return;
+    await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: `Ödeme başarısız: ${(extra.failedReason ?? "Ödeme reddedildi").slice(0, 200)}`, actor: "paytr" });
   }
 }
 
@@ -222,7 +258,8 @@ export async function completeDemoPayment(orderNo: string, approve: boolean): Pr
   if (!paymentDemoMode()) return { ok: false, status: 403, reason: "Demo ödeme kapalı" };
   const order = await getOrder(orderNo.toUpperCase());
   if (!order) return { ok: false, status: 404, reason: "Sipariş bulunamadı" };
-  if (order.paymentMethod !== "kart" || order.paymentStatus !== "bekliyor") return { ok: false, status: 400, reason: "Bu sipariş için ödeme beklenmiyor" };
+  // Yalnızca demo olarak açılmış (test işaretli) siparişler demo ile kapatılabilir
+  if (order.paymentMethod !== "kart" || order.paymentStatus !== "bekliyor" || !order.testMode) return { ok: false, status: 400, reason: "Bu sipariş için ödeme beklenmiyor" };
   await applyPaymentCallback(order.merchantOid!, approve ? "success" : "failed", String(Math.round(order.totals.total * 100)), { failedReason: "Demo: kart reddedildi", testMode: true });
   return { ok: true };
 }
@@ -230,7 +267,9 @@ export async function completeDemoPayment(orderNo: string, approve: boolean): Pr
 /* --------------------------------- Takip ---------------------------------- */
 
 export async function trackOrder(no: string, phone: string): Promise<ApiOrder | null> {
-  const order = await getOrder(no.trim().toUpperCase());
+  const clean = no.trim().toUpperCase();
+  if (!/^YVZ-\d{6}-[A-Z0-9]{4,8}$/.test(clean)) return null;
+  const order = await getOrder(clean);
   if (!order || order.customer.phone.replace(/\D/g, "").slice(-10) !== digits(phone)) return null;
   const { adminNote: _n, merchantOid: _m, ...pub } = order;
   void _n;

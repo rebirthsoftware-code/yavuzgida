@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { site } from "@/lib/site";
+import { isProduction, safeEqual } from "./security";
 
 /**
  * PayTR iFrame API (sunucu tarafı). Belgeler: https://dev.paytr.com/iframe-api
@@ -11,13 +12,24 @@ export function paytrConfigured(): boolean {
   return Boolean(process.env.PAYTR_MERCHANT_ID && process.env.PAYTR_MERCHANT_KEY && process.env.PAYTR_MERCHANT_SALT);
 }
 
-/** PayTR anahtarları yokken (veya PAYMENT_DEMO=1) kart ödemesi sahte "demo" ekranıyla simüle edilir. */
+/**
+ * Deneme (demo) kart ödemesi: tahsilat yapılmadan siparişi "ödendi" işaretleyen sahte ekran.
+ * Yalnızca geliştirme / önizleme ortamında çalışır; canlı ortamda HİÇBİR koşulda açılmaz
+ * (aksi hâlde herkes ödeme yapmadan sipariş onaylatabilir).
+ */
 export function paymentDemoMode(): boolean {
+  if (isProduction()) return false;
   return process.env.PAYMENT_DEMO === "1" || !paytrConfigured();
 }
 
+/** Kart ile ödeme alınabiliyor mu (PayTR tanımlı ya da canlı dışı ortamda demo)? */
+export function cardPaymentsAvailable(): boolean {
+  return paytrConfigured() || paymentDemoMode();
+}
+
+/** PayTR test modu. Canlı ortamda varsayılan KAPALI (gerçek tahsilat); yalnızca PAYTR_TEST_MODE=1 ile açılır. */
 export function paytrTestMode(): boolean {
-  return (process.env.PAYTR_TEST_MODE ?? "1") === "1";
+  return (process.env.PAYTR_TEST_MODE ?? (isProduction() ? "0" : "1")) === "1";
 }
 
 export function hmacBase64(message: string, key: string): string {
@@ -90,6 +102,8 @@ export async function getPaytrToken(input: PaytrTokenInput): Promise<string> {
 
 /** Bildirim imzasını doğrular. */
 export function verifyCallbackHash(merchantOid: string, status: string, totalAmount: string, hash: string): boolean {
-  const expected = hmacBase64(`${merchantOid}${process.env.PAYTR_MERCHANT_SALT}${status}${totalAmount}`, process.env.PAYTR_MERCHANT_KEY ?? "");
-  return expected === hash;
+  // Anahtarlar tanımlı değilken imza boş anahtarla hesaplanır ve herkes sahte bildirim üretebilir: baştan reddet.
+  if (!paytrConfigured() || !merchantOid || !hash) return false;
+  const expected = hmacBase64(`${merchantOid}${process.env.PAYTR_MERCHANT_SALT}${status}${totalAmount}`, process.env.PAYTR_MERCHANT_KEY!);
+  return safeEqual(expected, hash);
 }

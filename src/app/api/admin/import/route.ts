@@ -1,12 +1,14 @@
-import { fail, guard, isAdmin, json } from "@/server/http";
+import { fail, guard, requireAdmin, json } from "@/server/http";
 import { listAdminProducts, invalidateContent } from "@/server/content-admin";
 import { writeCustom, writePatch } from "@/server/content-store";
 import { parseCsv, rowsToImport } from "@/lib/csv";
 
 /** CSV içe aktarma: gövde düz metin (text/csv) veya { csv: string }. */
 export async function POST(req: Request) {
-  if (!isAdmin(req)) return fail("Yetkisiz", 401);
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   return guard(async () => {
+    if (Number(req.headers.get("content-length") ?? "0") > 6_000_000) return fail("Dosya çok büyük (5 MB sınırı)");
     const ct = req.headers.get("content-type") ?? "";
     const text = ct.includes("application/json") ? String(((await req.json().catch(() => ({}))) as { csv?: string }).csv ?? "") : await req.text();
     if (!text.trim()) return fail("Boş dosya");

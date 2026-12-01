@@ -1,3 +1,4 @@
+import { jsonLdString } from "@/lib/json-ld";
 import Link from "next/link";
 import { Heart, Share2 } from "lucide-react";
 import type { Product } from "@/lib/types";
@@ -31,7 +32,8 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
     description: p.description,
     ...(p.reviews > 0 ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviews } } : {}),
     ...(imageUrl(p.image) ? { image: imageUrl(p.image) } : {}),
-    ...(minPrice(p) > 0
+    // Fiyat bilgisi yalnızca mağazada yayımlanır; panel fiyatsızdır
+    ...(!base && minPrice(p) > 0
       ? {
           offers: {
             "@type": "AggregateOffer",
@@ -47,7 +49,7 @@ export async function ProductDetail({ p, base = "" }: { p: Product; base?: strin
 
   return (
     <div className="mx-auto max-w-[1320px] px-4 pb-24 pt-3 md:pb-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <Breadcrumbs home={home} items={[{ label: "Tüm Ürünler", href: `${base}/urunler` }, { label: cat.name, href: `${base}/kategori/${cat.slug}` }, ...(sub ? [{ label: sub.name, href: `${base}/kategori/${cat.slug}/${sub.slug}` }] : []), { label: p.name }]} />
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">

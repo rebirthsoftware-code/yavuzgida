@@ -9,8 +9,8 @@ export const site = {
   name: "Yavuz Gıda",
   tagline: "Kafenizin tedarik ortağı",
   description:
-    "Yavuz Gıda: espresso çekirdek, aroma şurubu, çay, sıcak çikolata, barista sütleri, karton bardak ve barista ekipmanları dâhil 600'den fazla kafe ürünü. Kafe, restoran ve oteller için toptan fiyat, aynı gün kargo.",
-  url: pick(process.env.NEXT_PUBLIC_SITE_URL, "https://yavuzgida.com").replace(/\/$/, ""),
+    "Yavuz Gıda: Unicomix, Da Vinci ve Bonmiel şurupları, meyve püreleri, dekor ve gurme soslar, espresso çekirdek, toz içecekler ve bitki çayları. Karabük merkezli kafe, restoran ve otel tedarikçisi.",
+  url: pick(process.env.NEXT_PUBLIC_SITE_URL, "https://www.yavuzgidakarabuk.com").replace(/\/$/, ""),
   locale: "tr_TR",
   contact: {
     phone,
@@ -18,8 +18,8 @@ export const site = {
     whatsapp,
     whatsappNumbers,
     whatsappHref: `https://wa.me/${whatsapp}?text=${encodeURIComponent("Merhaba Yavuz Gıda, kafe ürünleriniz ve toptan fiyatlar hakkında bilgi almak istiyorum.")}`,
-    email: pick(process.env.NEXT_PUBLIC_EMAIL, "info@yavuzgida.com"),
-    address: pick(process.env.NEXT_PUBLIC_ADDRESS, "Barış Mahallesi, Kastamonu Yolu Üzeri Sokak No: 57"),
+    email: pick(process.env.NEXT_PUBLIC_EMAIL, "info@yavuzgidakarabuk.com"),
+    address: pick(process.env.NEXT_PUBLIC_ADDRESS, "Barış Mahallesi, Kastamonu Yolu Üzeri Sokak No: 57, Karabük"),
     workingHours: "Hafta içi 08:30 – 18:30 · Cumartesi 09:00 – 14:00",
   },
   social: {

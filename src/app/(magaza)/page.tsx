@@ -12,7 +12,9 @@ import { References } from "@/components/home/References";
 import { bestSellers, newArrivals, discounted, categoryCounts, getBrands, getCategories } from "@/lib/catalog";
 import { toIndex } from "@/lib/index-of";
 import { getSiteConfig } from "@/lib/site-config";
-import { t } from "@/lib/content";
+import { t, hasMersis } from "@/lib/content";
+import { site } from "@/lib/site";
+import { jsonLdString } from "@/lib/json-ld";
 
 export default async function HomePage() {
   const [counts, best, brands, deals, fresh, categories, config] = await Promise.all([categoryCounts(), bestSellers(60), getBrands(), discounted(12), newArrivals(12), getCategories(), getSiteConfig()]);
@@ -26,8 +28,26 @@ export default async function HomePage() {
   const featured = new Set(best.slice(0, 12).map((p) => p.slug));
   const showFresh = fresh.some((p) => !featured.has(p.slug));
 
+  // Arama motorları için işletme bilgisi (yerel işletme / toptancı)
+  const business = {
+    "@context": "https://schema.org",
+    "@type": "WholesaleStore",
+    name: site.name,
+    legalName: config.legal.companyName,
+    url: site.url,
+    logo: `${site.url}/brand/logo-dark.jpg`,
+    image: `${site.url}/brand/logo-dark.jpg`,
+    description: tx("seo.description"),
+    email: config.contact.email,
+    ...(/[1-9]/.test(config.contact.phone.replace(/^0500 000 00 00$/, "")) ? { telephone: config.contact.phone } : {}),
+    address: { "@type": "PostalAddress", streetAddress: config.contact.address, addressLocality: "Karabük", addressCountry: "TR" },
+    areaServed: "TR",
+    ...(hasMersis(config.legal.mersis) ? { identifier: config.legal.mersis } : {}),
+  };
+
   return (
     <div className="mx-auto max-w-[1320px] space-y-12 px-4 pb-12 pt-5">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(business) }} />
       <section className="space-y-4">
         <HeroSlider />
         <CampaignTiles />
