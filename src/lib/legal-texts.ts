@@ -253,4 +253,40 @@ Bu politika, mevzuat veya hizmetlerimizdeki değişikliklere göre güncellenebi
 Gizlilikle ilgili sorularınız için: {eposta} · {telefon}
 {adres}`;
 
-export const defaultLegalTexts = { kvkk, mesafeli, iade, gizlilik, teslimat };
+const onbilgi = `Son güncelleme: ${LEGAL_UPDATED}
+
+Bu form, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği'nin 5. maddesi uyarınca, siparişinizi onaylamadan önce bilgilendirilmeniz amacıyla hazırlanmıştır. Siparişi onaylamanız, bu formu okuduğunuz ve elektronik ortamda teyit ettiğiniz anlamına gelir.
+
+## 1. Satıcı bilgileri
+
+{satici}
+
+## 2. Sözleşme konusu ürün ve hizmet
+
+Satın alınan ürünlerin cinsi, türü, miktarı, marka ve ambalaj boyu ile tüm vergiler dâhil satış fiyatı ürün sayfasında ve sipariş özetinde gösterilir. Sipariş özeti, siparişin onaylanmasından önce ödeme sayfasında ayrıca sunulur.
+
+## 3. Toplam bedel ve ödeme
+
+Siparişin toplam bedeli (ürün bedeli, varsa indirim ve kargo ücreti dâhil) ödeme sayfasında açıkça gösterilir. {ucretsizKargo} ₺ ve üzeri siparişlerde kargo ücretsizdir; altındaki siparişlerde {kargoUcreti} ₺ kargo ücreti alınır.
+
+Ödeme yöntemleri: kredi kartı / banka kartı (PayTR güvenli ödeme altyapısı, 3D Secure) ve havale / EFT. Kart bilgileri satıcı tarafından görülmez ve saklanmaz.
+
+## 4. Teslimat
+
+Ürünler alıcının bildirdiği teslimat adresine anlaşmalı kargo firmasıyla gönderilir. Hafta içi saat {saat}:00'a kadar verilen ve ödemesi tamamlanan siparişler aynı gün kargoya verilir; tahmini teslim süresi: {teslimat}. Teslimat her hâlde siparişten itibaren en geç 30 gün içinde yapılır.
+
+## 5. Cayma hakkı
+
+Alıcı, ürünü teslim aldığı tarihten itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin cayma hakkına sahiptir. Cayma bildirimi {eposta} adresine, {telefon} numaralı telefona veya satıcının adresine yazılı olarak yapılabilir. Ürün, bildirimden itibaren 10 gün içinde faturası ve ambalajıyla birlikte iade edilir; bedel, bildirimin satıcıya ulaşmasından itibaren 14 gün içinde ödeme yapılan araca iade edilir.
+
+Cayma hakkının kullanılamayacağı ürünler: çabuk bozulabilen veya son kullanma tarihi geçebilecek ürünler; teslimden sonra ambalajı, bandı, mührü veya kapağı açılmış ve iadesi sağlık ve hijyen açısından uygun olmayan ürünler (açılmış şurup, sos, püre, kahve, çay ve toz içecekler dâhil); alıcının isteğine göre hazırlanan ürünler (özel harman kahve dâhil).
+
+## 6. Şikâyet ve itiraz
+
+Şikâyetlerinizi {eposta} adresine veya {telefon} numaralı telefona iletebilirsiniz. Uyuşmazlıklarda, Ticaret Bakanlığı'nca her yıl ilan edilen parasal sınırlar dâhilinde alıcının yerleşim yerindeki veya işlemin yapıldığı yerdeki Tüketici Hakem Heyetleri ile Tüketici Mahkemeleri yetkilidir.
+
+## 7. Diğer
+
+Bu formdaki bilgiler Mesafeli Satış Sözleşmesi'nin ayrılmaz parçasıdır. Sözleşme ve bu form, sipariş onayıyla birlikte alıcının e-posta adresine iletilir ve satıcı tarafından en az 3 yıl saklanır.`;
+
+export const defaultLegalTexts = { mesafeli, onbilgi, iade, teslimat, kvkk, gizlilik };

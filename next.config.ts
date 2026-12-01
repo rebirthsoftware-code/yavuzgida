@@ -15,6 +15,15 @@ const basePath = pages ? "/yavuzgida" : "";
  */
 const dev = process.env.NODE_ENV !== "production";
 // İletişim / teklif formları harici bir uca gönderiliyorsa (NEXT_PUBLIC_FORM_ENDPOINT) o adres de izinlidir
+// Görsel sunucusu http ise (yerel test) izin listesine eklenir; canlıda jsDelivr (https) zaten kapsanır
+const imageOrigin = (() => {
+  try {
+    const u = new URL(process.env.NEXT_PUBLIC_IMAGE_BASE ?? "");
+    return u.protocol === "http:" ? ` ${u.origin}` : "";
+  } catch {
+    return "";
+  }
+})();
 const formOrigin = (() => {
   try {
     return process.env.NEXT_PUBLIC_FORM_ENDPOINT ? ` ${new URL(process.env.NEXT_PUBLIC_FORM_ENDPOINT).origin}` : "";
@@ -26,7 +35,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://www.paytr.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  `img-src 'self' data: blob: https:${imageOrigin}`,
   "font-src 'self' data:",
   `connect-src 'self' https://cdn.jsdelivr.net https://api.web3forms.com https://formspree.io${formOrigin}${dev ? " ws: http://localhost:*" : ""}`,
   "frame-src 'self' blob: https://www.paytr.com",

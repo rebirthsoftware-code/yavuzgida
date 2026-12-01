@@ -22,7 +22,8 @@ export function References({ compact = false }: { compact?: boolean }) {
   const title = useText("home.refs.title");
   const sub = useText("home.refs.sub");
   const note = useText("home.refs.note");
-  if (references.length === 0 && stats.length === 0) return null;
+  // Referans girilmemişse bölüm hiç gösterilmez (örnek / uydurma işletme listelenmez)
+  if (references.length === 0) return null;
   const side = !compact;
   return (
     <section className={`overflow-hidden rounded-3xl border border-ink-200/70 bg-white ${side ? "lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.65fr)]" : ""}`}>

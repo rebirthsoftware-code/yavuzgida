@@ -24,6 +24,7 @@ import {
   type SetupHealth,
 } from "@/lib/api";
 import { paymentLabels } from "@/lib/order";
+import { ibanReady, phoneReady, type SiteConfig } from "@/lib/content";
 import { formatPrice, cn } from "@/lib/format";
 import { OrderTimeline } from "@/components/order/OrderTracking";
 import { site } from "@/lib/site";
@@ -148,10 +149,14 @@ const SECTIONS: { key: Section; label: string; icon: ReactNode; sub: string }[] 
  */
 function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number }) {
   const [h, setH] = useState<SetupHealth | null>(null);
+  const [cfg, setCfg] = useState<SiteConfig | null>(null);
   useEffect(() => {
     let alive = true;
     admin.health(token).then((r) => {
       if (alive && r.status === "success") setH(r);
+    });
+    admin.config(token).then((r) => {
+      if (alive && r.status === "success") setCfg(r.config);
     });
     return () => {
       alive = false;
@@ -178,6 +183,26 @@ function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number 
     items.push({ tone: "amber", title: "Kart ödemesi kapalı", text: <>PayTR anahtarları girilmemiş; mağazada yalnızca Havale/EFT görünür. Vercel → Settings → Environment Variables: <code>PAYTR_MERCHANT_ID</code>, <code>PAYTR_MERCHANT_KEY</code>, <code>PAYTR_MERCHANT_SALT</code> → Redeploy. PayTR panelinde Bildirim URL: <code>{site.url}/api/paytr/callback</code></> });
   else if (h.test_mode)
     items.push({ tone: "amber", title: "PayTR test modunda", text: <>Kart ödemeleri test olarak işlenir, gerçek tahsilat yapılmaz. Canlıya geçmek için Vercel&apos;de <code>PAYTR_TEST_MODE=0</code> yapıp Redeploy edin.</> });
+  // PayTR başvurusu ve tüketici mevzuatı için sitede görünmesi gereken firma bilgileri
+  if (cfg) {
+    const missing: string[] = [];
+    if (!phoneReady(cfg.contact.phone)) missing.push("Gerçek telefon numarası (şu an örnek numara görünüyor)");
+    if (!ibanReady(cfg.bank.iban)) missing.push("IBAN (havale ile ödeyen müşteriye gösterilir)");
+    if (!cfg.bank.bankName.trim() || /^banka ad/i.test(cfg.bank.bankName.trim())) missing.push("Banka adı");
+    if (!cfg.legal.taxOffice?.trim() || !cfg.legal.taxNo?.trim()) missing.push("Vergi dairesi ve vergi numarası");
+    if (!/[1-9]/.test(cfg.legal.mersis ?? "")) missing.push("MERSİS numarası (şirket ise)");
+    if (missing.length)
+      items.push({
+        tone: "amber",
+        title: "PayTR başvurusu öncesi tamamlanacak firma bilgileri",
+        text: (
+          <>
+            Bu bilgiler footer&apos;da, iletişim sayfasında ve sözleşmelerde görünür; PayTR inceleme ekibi sitede arar. <b>Ayarlar</b> bölümünden girin:
+            <span className="mt-1 block">{missing.map((m) => `• ${m}`).join("  ")}</span>
+          </>
+        ),
+      });
+  }
   if (!items.length) return null;
   return (
     <div className="mt-3 space-y-2 sm:mt-4" role="status">

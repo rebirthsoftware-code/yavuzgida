@@ -7,7 +7,8 @@ import { apiEnabled, trackOrder, statusLabels, statusTone, progressSteps, type A
 import { paymentLabels } from "@/lib/order";
 import { formatPrice, formatDate, cn } from "@/lib/format";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { site } from "@/lib/site";
+import { ibanReady } from "@/lib/content";
+import { useSiteConfig } from "@/components/config/ConfigProvider";
 
 const stepIndex: Partial<Record<OrderStatus, number>> = { onaylandi: 0, hazirlaniyor: 1, kargolandi: 2, "teslim-edildi": 3 };
 
@@ -55,6 +56,7 @@ export function OrderTimeline({ order }: { order: ApiOrder }) {
 }
 
 export function OrderTracking() {
+  const { bank } = useSiteConfig();
   const params = useSearchParams();
   const [no, setNo] = useState(params.get("no") ?? "");
   const [phone, setPhone] = useState("");
@@ -138,7 +140,12 @@ export function OrderTracking() {
             </div>
             {order.status === "beklemede" && (
               <p className="mt-5 rounded-xl bg-brand-100/30 px-4 py-3 text-sm text-ink-800">
-                Havale/EFT ödemeniz bekleniyor. Dekontu WhatsApp&rsquo;tan iletirseniz siparişinizi hemen onaylıyoruz. IBAN: <span className="font-mono font-semibold">{site.bank.iban}</span>
+                Havale/EFT ödemeniz bekleniyor. Dekontu WhatsApp&rsquo;tan iletirseniz siparişinizi hemen onaylıyoruz.{" "}
+                {ibanReady(bank.iban) && (
+                  <>
+                    IBAN: <span className="font-mono font-semibold">{bank.iban}</span>
+                  </>
+                )}
               </p>
             )}
             {(order.trackingNo || order.trackingUrl) && (

@@ -15,7 +15,7 @@ export type HeroAccent = "gold" | "orange" | "pink" | "sky";
 export type HeroSlideCfg = {
   id: string;
   enabled: boolean;
-  /** /hero/<anahtar> yerleşik fotoğrafı veya tam URL */
+  /** Yerleşik fotoğraf anahtarı (depoda gorseller/hero/<anahtar>.webp, CDN'den çekilir) veya tam URL */
   image: string;
   tab: string;
   tabSub: string;
@@ -37,13 +37,14 @@ export type TileCfg = { id: string; title: string; text: string; href: string; s
 
 export type ReferenceCfg = { name: string; city: string; type: string; since?: number; logo?: string };
 
-export type LegalKey = "kvkk" | "mesafeli" | "iade" | "gizlilik" | "teslimat";
+export type LegalKey = "mesafeli" | "onbilgi" | "iade" | "teslimat" | "kvkk" | "gizlilik";
 export const legalTitles: Record<LegalKey, string> = {
-  kvkk: "KVKK Aydınlatma Metni",
   mesafeli: "Mesafeli Satış Sözleşmesi",
+  onbilgi: "Ön Bilgilendirme Formu",
   iade: "İptal ve İade Koşulları",
-  gizlilik: "Gizlilik ve Çerez Politikası",
   teslimat: "Teslimat ve Kargo",
+  kvkk: "KVKK Aydınlatma Metni",
+  gizlilik: "Gizlilik ve Çerez Politikası",
 };
 
 export type SiteConfig = {
@@ -52,7 +53,7 @@ export type SiteConfig = {
   social: { instagram: string; facebook: string };
   commerce: { freeShippingThreshold: number; shippingFee: number; deliveryEstimate: string; cutoffHour: number; cardPayments: boolean };
   bank: { holder: string; bankName: string; iban: string };
-  legal: { companyName: string; mersis: string; texts: Record<LegalKey, string> };
+  legal: { companyName: string; mersis: string; taxOffice: string; taxNo: string; texts: Record<LegalKey, string> };
   hero: HeroSlideCfg[];
   tiles: TileCfg[];
   references: ReferenceCfg[];
@@ -78,8 +79,8 @@ export const defaultFaq: FaqItem[] = [
   { q: "Kargo ücreti ne kadar?", a: "2.500 ₺ ve üzeri siparişlerde kargo ücretsizdir; altında 149 ₺ kargo ücreti uygulanır." },
   { q: "Siparişim ne zaman kargoya verilir?", a: "Hafta içi 14:00'a kadar verilen siparişler aynı gün kargoya teslim edilir; teslimat 1–3 iş günüdür." },
   { q: "Toplu alımda indirim var mı?", a: "Sepet tutarına göre kademeli indirim uygulanır. Yüksek hacimli ve düzenli alımlar için kurumsal teklif isteyebilirsiniz." },
-  { q: "Numune alabilir miyim?", a: "Kurumsal müşterilerimize şurup, kahve ve toz içeceklerde ücretsiz numune gönderiyoruz; teklif formundan talep edebilirsiniz." },
-  { q: "Kurumsal fatura kesiyor musunuz?", a: "Evet, e-fatura mükellefiyiz. Ödeme adımında kurumsal fatura bilgilerinizi girebilirsiniz." },
+  { q: "Numune alabilir miyim?", a: "Kurumsal müşterilerimiz numune taleplerini Kurumsal sayfasındaki teklif formundan veya WhatsApp üzerinden iletebilir." },
+  { q: "Kurumsal fatura kesiyor musunuz?", a: "Evet. Ödeme adımında fatura türü olarak \"Kurumsal\" seçip firma unvanı, vergi dairesi ve vergi numaranızı girebilirsiniz." },
   { q: "İade koşulları nedir?", a: "Açılmamış ve ambalajı bozulmamış ürünler 14 gün içinde iade edilebilir." },
 ];
 
@@ -122,6 +123,8 @@ export const defaultConfig: SiteConfig = {
   legal: {
     companyName: site.legal.companyName,
     mersis: site.legal.mersis,
+    taxOffice: site.legal.taxOffice,
+    taxNo: site.legal.taxNo,
     texts: { ...defaultLegalTexts },
   },
   hero: defaultHero,
@@ -277,6 +280,17 @@ export function mergeCatalog(base: Product[], patches: Record<string, ProductPat
 }
 
 const tl = (n: number) => n.toLocaleString("tr-TR");
+/** IBAN gerçek mi (örnek "TR00 0000 …" değil, TR + 24 hane)? */
+export const ibanReady = (iban: string) => {
+  const d = iban.replace(/\s/g, "").toUpperCase();
+  return /^TR\d{24}$/.test(d) && /[1-9]/.test(d.slice(4));
+};
+/** Telefon gerçek mi (örnek 0500 000 00 00 değil)? */
+export const phoneReady = (phone: string) => {
+  const d = phone.replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "");
+  return d.length === 10 && d !== "5000000000" && /[1-9]/.test(d.slice(3));
+};
+
 /** MERSİS numarası girilmiş mi (boş veya tümü sıfır değilse) */
 export const hasMersis = (m: string) => /[1-9]/.test(m);
 
@@ -286,7 +300,7 @@ export const hasMersis = (m: string) => /[1-9]/.test(m);
  */
 export function fillLegal(text: string, config: SiteConfig): string {
   const { contact, legal, commerce } = config;
-  const seller = [`Unvan: ${legal.companyName}`, `Adres: ${contact.address}`, `Telefon: ${contact.phone}`, `E-posta: ${contact.email}`, hasMersis(legal.mersis) ? `MERSİS No: ${legal.mersis}` : ""].filter(Boolean).join("\n");
+  const seller = [`Unvan: ${legal.companyName}`, `Adres: ${contact.address}`, `Telefon: ${contact.phone}`, `E-posta: ${contact.email}`, legal.taxOffice || legal.taxNo ? `Vergi Dairesi / No: ${[legal.taxOffice, legal.taxNo].filter(Boolean).join(" / ")}` : "", hasMersis(legal.mersis) ? `MERSİS No: ${legal.mersis}` : ""].filter(Boolean).join("\n");
   const vars: Record<string, string> = {
     firma: legal.companyName,
     adres: contact.address,

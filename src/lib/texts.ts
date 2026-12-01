@@ -64,7 +64,7 @@ export const TEXTS: TextDef[] = [
   { key: "about.stat3.n", label: "Sayı 3", group: "Hakkımızda", default: "1 gün" },
   { key: "about.stat3.t", label: "Sayı 3 başlık", group: "Hakkımızda", default: "teklif süresi" },
   { key: "about.stat3.d", label: "Sayı 3 açıklama", group: "Hakkımızda", default: "Kurumsal fiyat listesi" },
-  { key: "about.body", label: "Hikâye metni", group: "Hakkımızda", multiline: true, default: "Kahve şurubundan meyve püresine, gurme soslardan espresso çekirdeğe uzanan bir katalogla, kafelerin dağınık tedarikçilerle uğraşmadan tek noktadan alışveriş yapmasını sağlıyoruz.\n\nBu bölümün metni, firmanın hikâyesi ve fotoğraflarıyla birlikte güncellenecektir." },
+  { key: "about.body", label: "Hikâye metni", group: "Hakkımızda", multiline: true, default: "Kahve şurubundan meyve püresine, gurme soslardan espresso çekirdeğe uzanan bir katalogla, kafelerin dağınık tedarikçilerle uğraşmadan tek noktadan alışveriş yapmasını sağlıyoruz.\n\nUnicomix, Da Vinci ve Bonmiel gibi markaların şurup, sos ve püreleri; kendi harmanladığımız espresso, Türk kahvesi ve filtre kahveler; toz içecekler, bitki çayları ve bar malzemeleri Karabük'teki depomuzdan Türkiye'nin her yerine gönderilir. Kafeniz için ürün seçimi, reçete ve toplu alım konusunda bize telefon ya da WhatsApp üzerinden ulaşabilirsiniz." },
   // Kurumsal
   { key: "corp.title", label: "Sayfa başlığı", group: "Kurumsal", default: "Kurumsal & toptan satış" },
   { key: "corp.lead", label: "Giriş cümlesi", group: "Kurumsal", multiline: true, default: "Kafe, otel ve zincir işletmeler için aylık alım hacmine göre kademeli fiyat, vade ve atanmış satış temsilcisi. Formu doldurun, 1 iş günü içinde fiyat listenizi gönderelim." },

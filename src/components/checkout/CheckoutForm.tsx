@@ -9,10 +9,10 @@ import { ProductThumb } from "@/components/product/ProductThumb";
 import { checkoutSchema, cities, buildOrderRecord, computeCartTotals, type CheckoutInput, type PaymentMethod } from "@/lib/order";
 import { saveLastOrder } from "@/lib/last-order";
 import { paytrEnabled } from "@/lib/paytr";
+import { ibanReady } from "@/lib/content";
 import { apiEnabled, createRemoteOrder } from "@/lib/api";
 import { whatsappUrl } from "@/lib/forms";
 import { formatPrice, cn } from "@/lib/format";
-import { site } from "@/lib/site";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
 import { MessageCircle } from "lucide-react";
 
@@ -109,7 +109,7 @@ export function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const { commerce, discountTiers } = useSiteConfig();
+  const { commerce, discountTiers, bank } = useSiteConfig();
   const rules = useMemo(() => ({ freeShippingThreshold: commerce.freeShippingThreshold, shippingFee: commerce.shippingFee, cardPayments: commerce.cardPayments, discountTiers }), [commerce, discountTiers]);
   const PAYMENTS = useMemo(() => paymentOptions(paytrEnabled() && commerce.cardPayments !== false), [commerce.cardPayments]);
   const totals = useMemo(() => computeCartTotals(lines, rules), [lines, rules]);
@@ -327,8 +327,14 @@ export function CheckoutForm() {
           {form.paymentMethod === "havale" && (
             <div className="mt-4 rounded-xl bg-paper-50 p-4 text-sm text-ink-700">
               <p className="font-semibold text-ink-900">Havale/EFT bilgileri</p>
-              <p className="mt-1">{site.bank.bankName} · {site.bank.holder}</p>
-              <p className="font-mono text-xs">{site.bank.iban}</p>
+              {ibanReady(bank.iban) ? (
+                <>
+                  <p className="mt-1">{bank.bankName} · {bank.holder}</p>
+                  <p className="font-mono text-xs">{bank.iban}</p>
+                </>
+              ) : (
+                <p className="mt-1">IBAN bilgisi siparişiniz alındıktan sonra telefon / WhatsApp ile iletilecektir.</p>
+              )}
               <p className="mt-1 text-xs">Açıklama kısmına sipariş numaranızı yazmayı unutmayın. Ödeme 1 iş günü içinde kontrol edilir.</p>
             </div>
           )}

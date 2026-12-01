@@ -22,7 +22,7 @@ const catSlugs = catSrc
   .map((block) => /slug: "([^"]+)"/.exec(block)[1]);
 const subSlugs = [...catSrc.matchAll(/\{ slug: "([^"]+)", name: "[^"]+" \}/g)].map((m) => m[1]);
 
-const statics = ["", "/urunler", "/ozel-harman", "/kurumsal", "/hakkimizda", "/iletisim", "/sss", "/siparis-takip", "/teslimat-ve-kargo", "/iptal-ve-iade", "/mesafeli-satis-sozlesmesi", "/kvkk", "/gizlilik-politikasi"];
+const statics = ["", "/urunler", "/ozel-harman", "/kurumsal", "/hakkimizda", "/iletisim", "/sss", "/siparis-takip", "/teslimat-ve-kargo", "/iptal-ve-iade", "/mesafeli-satis-sozlesmesi", "/on-bilgilendirme-formu", "/kvkk", "/gizlilik-politikasi"];
 const urls = [
   ...statics.map((p) => ({ loc: `${base}${p}`, pri: p === "" ? "1.0" : "0.7" })),
   ...catSlugs.map((c) => ({ loc: `${base}/kategori/${c}`, pri: "0.8" })),

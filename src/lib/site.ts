@@ -22,9 +22,10 @@ export const site = {
     address: pick(process.env.NEXT_PUBLIC_ADDRESS, "Barış Mahallesi, Kastamonu Yolu Üzeri Sokak No: 57, Karabük"),
     workingHours: "Hafta içi 08:30 – 18:30 · Cumartesi 09:00 – 14:00",
   },
+  // Gerçek hesap adresleri girilene kadar boş (boşken simgeler gösterilmez)
   social: {
-    instagram: "https://instagram.com/yavuzgida",
-    facebook: "https://facebook.com/yavuzgida",
+    instagram: pick(process.env.NEXT_PUBLIC_INSTAGRAM, ""),
+    facebook: pick(process.env.NEXT_PUBLIC_FACEBOOK, ""),
   },
   commerce: {
     freeShippingThreshold: 2500,
@@ -53,6 +54,8 @@ export const site = {
   },
   legal: {
     companyName: pick(process.env.NEXT_PUBLIC_COMPANY_NAME, "Yavuz Gıda Sanayi ve Ticaret Ltd. Şti."),
-    mersis: pick(process.env.NEXT_PUBLIC_MERSIS, "0000000000000000"),
+    mersis: pick(process.env.NEXT_PUBLIC_MERSIS, ""),
+    taxOffice: pick(process.env.NEXT_PUBLIC_TAX_OFFICE, ""),
+    taxNo: pick(process.env.NEXT_PUBLIC_TAX_NO, ""),
   },
 } as const;

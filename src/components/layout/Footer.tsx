@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Truck, RotateCcw, Headset } from "lucide-react";
 import { getCategories } from "@/lib/catalog";
-import { ConfigLink, ConfigValue, TextValue } from "@/components/config/ConfigValue";
+import { CompanyLegalLine, ConfigLink, ConfigValue, TextValue } from "@/components/config/ConfigValue";
 import { Logo } from "@/components/ui/Logo";
 import { CopyrightYear } from "./CopyrightYear";
 import { InstagramIcon, FacebookIcon } from "@/components/ui/SocialIcons";
@@ -21,6 +21,7 @@ const cols = {
   ],
   "Sözleşmeler": [
     ["Mesafeli Satış Sözleşmesi", "/mesafeli-satis-sozlesmesi"],
+    ["Ön Bilgilendirme Formu", "/on-bilgilendirme-formu"],
     ["KVKK Aydınlatma Metni", "/kvkk"],
     ["Gizlilik ve Çerez Politikası", "/gizlilik-politikasi"],
   ],
@@ -124,6 +125,7 @@ export async function Footer() {
             <Link href="/yonetim" className="ml-1 text-ink-500 hover:text-gold-400">
               Yönetim
             </Link>
+            <CompanyLegalLine />
           </p>
           <div className="flex items-center gap-1.5">
             {["VISA", "Mastercard", "Troy", "PayTR", "Havale/EFT"].map((p) => (

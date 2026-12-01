@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Copy, Mail, MessageCircle, Printer, Send } from "lucide-react";
 import { paymentLabels, orderToText } from "@/lib/order";
 import { formatPrice, formatDate } from "@/lib/format";
+import { ibanReady } from "@/lib/content";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
 import { mailtoUrl } from "@/lib/forms";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
@@ -84,33 +85,41 @@ export function OrderSuccess() {
       {order?.paymentMethod === "havale" && (
         <div className="mt-8 rounded-xl border border-brand-500/40 bg-paper-50 p-6">
           <h2 className="text-xl text-ink-900">Havale / EFT bilgileri</h2>
-          <p className="mt-2 text-sm text-ink-700">
-            Aşağıdaki hesaba <strong>{formatPrice(order.totals.total)}</strong> tutarını, açıklama kısmına{" "}
-            <strong>{order.orderNo}</strong> yazarak gönderin. Ödeme onaylandığında siparişiniz kargoya verilir.
-          </p>
-          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">Banka</dt>
-              <dd className="font-semibold text-ink-900">{bank.bankName}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">Hesap sahibi</dt>
-              <dd className="font-semibold text-ink-900">{bank.holder}</dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">IBAN</dt>
-              <dd className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-base font-bold text-ink-900">{bank.iban}</span>
-                <button
-                  type="button"
-                  onClick={copyIban}
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-ink-200 bg-white px-3 text-xs font-semibold hover:border-ink-900"
-                >
-                  <Copy className="h-3.5 w-3.5" /> {copied ? "Kopyalandı" : "Kopyala"}
-                </button>
-              </dd>
-            </div>
-          </dl>
+          {!ibanReady(bank.iban) ? (
+            <p className="mt-2 text-sm text-ink-700">
+              Ödeme için hesap bilgilerimiz (IBAN) en kısa sürede telefon / WhatsApp ile size iletilecektir. Havale açıklamasına sipariş numaranızı (<strong>{order.orderNo}</strong>) yazmayı unutmayın.
+            </p>
+          ) : (
+            <>
+            <p className="mt-2 text-sm text-ink-700">
+              Aşağıdaki hesaba <strong>{formatPrice(order.totals.total)}</strong> tutarını, açıklama kısmına{" "}
+              <strong>{order.orderNo}</strong> yazarak gönderin. Ödeme onaylandığında siparişiniz kargoya verilir.
+            </p>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">Banka</dt>
+                <dd className="font-semibold text-ink-900">{bank.bankName}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">Hesap sahibi</dt>
+                <dd className="font-semibold text-ink-900">{bank.holder}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">IBAN</dt>
+                <dd className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-base font-bold text-ink-900">{bank.iban}</span>
+                  <button
+                    type="button"
+                    onClick={copyIban}
+                    className="inline-flex h-8 items-center gap-1 rounded-full border border-ink-200 bg-white px-3 text-xs font-semibold hover:border-ink-900"
+                  >
+                    <Copy className="h-3.5 w-3.5" /> {copied ? "Kopyalandı" : "Kopyala"}
+                  </button>
+                </dd>
+              </div>
+            </dl>
+            </>
+          )}
         </div>
       )}
 

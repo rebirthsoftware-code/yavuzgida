@@ -3,12 +3,12 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
 import { Loader2, Plus, Trash2, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
+import { imageUrl } from "@/lib/images";
 import { admin } from "@/lib/api";
 import type { SiteConfig, HeroSlideCfg, TileCfg, ReferenceCfg, HeroAccent, TileStyle, TileIcon } from "@/lib/content";
 import { cn } from "@/lib/format";
 import { Field, Input, TextArea, Select, Toggle, Section, SaveButton, ErrorNote, useSaver } from "./fields";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const BUILTIN_IMAGES = [
   { v: "kahve", l: "Kahve çuvalı" },
   { v: "firsat", l: "Kafede latte" },
@@ -39,7 +39,7 @@ const ICONS: { v: TileIcon; l: string }[] = [
 ];
 
 const uid = () => Math.random().toString(36).slice(2, 8);
-const thumb = (image: string) => (/^(https?:)?\/\//.test(image) || image.startsWith("/") ? image : `${BASE}/hero/${image}-t.webp`);
+const thumb = (image: string) => (/^(https?:)?\/\//.test(image) || image.startsWith("/") ? image : imageUrl(`hero/${image}-t.webp`)!);
 
 export function HomepageView({ token }: { token: string }) {
   const [cfg, setCfg] = useState<SiteConfig | null>(null);

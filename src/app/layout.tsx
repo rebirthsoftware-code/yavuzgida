@@ -29,6 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  // Site yalnızca açık renk tasarlandı: telefonların "karanlık mod"u sayfayı zorla karartmasın (ürün fotoğrafları kararıyordu)
+  colorScheme: "only light",
   width: "device-width",
   initialScale: 1,
 };

@@ -124,7 +124,7 @@ function CommerceSection({ token, initial }: { token: string; initial: SiteConfi
 
 function BankSection({ token, initial, legal }: { token: string; initial: SiteConfig["bank"]; legal: SiteConfig["legal"] }) {
   const [b, setB] = useState(initial);
-  const [l, setL] = useState({ companyName: legal.companyName, mersis: legal.mersis });
+  const [l, setL] = useState({ companyName: legal.companyName, mersis: legal.mersis, taxOffice: legal.taxOffice ?? "", taxNo: legal.taxNo ?? "" });
   const { state, error, run } = useSaver();
   return (
     <form
@@ -133,13 +133,19 @@ function BankSection({ token, initial, legal }: { token: string; initial: SiteCo
         void run(() => admin.saveConfig(token, { bank: b, legal: { ...legal, ...l } }));
       }}
     >
-      <Section title="Firma ve banka bilgileri" desc="Havale/EFT ekranı, sipariş fişi ve footer." footer={<><ErrorNote text={error} /><SaveButton state={state} /></>}>
+      <Section title="Firma ve banka bilgileri" desc="Havale/EFT ekranı, sipariş fişi, footer ve yasal metinlerdeki satıcı bilgileri. PayTR başvurusunda bu bilgiler sitede görünür olmalıdır." footer={<><ErrorNote text={error} /><SaveButton state={state} /></>}>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Firma unvanı">
             <Input value={l.companyName} onChange={(e) => setL({ ...l, companyName: e.target.value })} />
           </Field>
           <Field label="MERSİS no">
             <Input value={l.mersis} onChange={(e) => setL({ ...l, mersis: e.target.value })} />
+          </Field>
+          <Field label="Vergi dairesi">
+            <Input value={l.taxOffice} onChange={(e) => setL({ ...l, taxOffice: e.target.value })} placeholder="ör. Karabük" />
+          </Field>
+          <Field label="Vergi no / TC kimlik no">
+            <Input value={l.taxNo} onChange={(e) => setL({ ...l, taxNo: e.target.value.replace(/\D/g, "").slice(0, 11) })} inputMode="numeric" />
           </Field>
           <Field label="Banka">
             <Input value={b.bankName} onChange={(e) => setB({ ...b, bankName: e.target.value })} />

@@ -2,6 +2,7 @@ import type { InValue, Row } from "@libsql/client";
 import { db } from "./db";
 import { cardPaymentsAvailable, getPaytrToken, paymentDemoMode, paytrTestMode } from "./paytr";
 import { randomCode } from "./security";
+import { LEGAL_UPDATED } from "@/lib/legal-texts";
 import { getProducts } from "@/lib/catalog";
 import { getSiteConfig } from "@/lib/site-config";
 import { site } from "@/lib/site";
@@ -142,6 +143,8 @@ export async function notify(subject: string, message: string) {
 
 export interface CreateOrderBody {
   customer: Record<string, unknown>;
+  /** Ön Bilgilendirme Formu + Mesafeli Satış Sözleşmesi ve KVKK onayı (yasal zorunluluk) */
+  consent?: { terms?: unknown; kvkk?: unknown };
   paymentMethod?: string;
   items: { productSlug: string; variantId: string; quantity: number }[];
 }
@@ -157,6 +160,7 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
   const email = str(c.email).toLowerCase();
   const phone = digits(str(c.phone));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120 || phone.length < 10 || str(c.fullName).length < 3 || str(c.address).length < 5 || !str(c.city)) return { ok: false, status: 400, reason: "Müşteri bilgileri eksik veya hatalı" };
+  if (body.consent?.terms !== true || body.consent?.kvkk !== true) return { ok: false, status: 400, reason: "Ön Bilgilendirme Formu, Mesafeli Satış Sözleşmesi ve KVKK Aydınlatma Metni onaylanmalıdır." };
   if (paymentMethod === "kart" && !cardPaymentsAvailable()) return { ok: false, status: 400, reason: "Kart ile ödeme şu anda kullanılamıyor. Lütfen Havale/EFT seçin." };
   const demo = paymentMethod === "kart" && paymentDemoMode();
 
@@ -178,6 +182,8 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
     companyName: str(c.companyName).slice(0, 120),
     taxOffice: str(c.taxOffice).slice(0, 80),
     taxNo: str(c.taxNo).replace(/\D/g, "").slice(0, 11),
+    // Onay kanıtı: ne zaman, hangi IP'den, hangi metin sürümleriyle onaylandı (Mesafeli Sözleşmeler Yönetmeliği)
+    consent: { terms: true, kvkk: true, at: now(), ip: userIp.slice(0, 64), version: LEGAL_UPDATED },
   };
   const status: OrderStatus = paymentMethod === "kart" ? "odeme-bekliyor" : "beklemede";
   const paymentStatus = "bekliyor";

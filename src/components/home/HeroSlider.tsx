@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { splitHighlight, type HeroAccent, type HeroSlideCfg } from "@/lib/content";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
+import { imageUrl } from "@/lib/images";
 import { ChevronLeft, ChevronRight, ArrowRight, Coffee, BadgePercent, CakeSlice, Sparkles, Store, Truck, Clock, Package, FileText, MessageCircle, Leaf, Snowflake } from "lucide-react";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const AUTOPLAY_MS = 7000;
 
 type Slide = {
@@ -58,7 +58,8 @@ const chipIcon = (text: string, k: number) => {
   return CHIP_ICONS[k % CHIP_ICONS.length];
 };
 
-const imageSrc = (image: string, variant: "" | "-m" | "-t") => (/^(https?:)?\/\//.test(image) || image.startsWith("/") ? image : `${BASE}/hero/${image}${variant}.webp`);
+/** Yerleşik slider fotoğrafları depodaki gorseller/hero/ klasöründedir ve CDN üzerinden çekilir (Vercel'e yüklenmez); tam adres de verilebilir. */
+const imageSrc = (image: string, variant: "" | "-m" | "-t") => (/^(https?:)?\/\//.test(image) || image.startsWith("/") ? image : imageUrl(`hero/${image}${variant}.webp`)!);
 
 function toSlide(c: HeroSlideCfg): Slide {
   const a = ACCENT[c.accent] ?? ACCENT.gold;

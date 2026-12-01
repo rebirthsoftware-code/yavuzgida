@@ -176,6 +176,8 @@ export function createRemoteOrder(order: OrderRecord) {
       customer: order.customer,
       paymentMethod: order.paymentMethod,
       items: order.lines.map((l) => ({ productSlug: l.productSlug, variantId: l.variantId, quantity: l.quantity })),
+      // Ödeme formunda iki onay kutusu işaretlenmeden sipariş gönderilemez (zod); sunucu da bu beyanı zorunlu tutar
+      consent: { terms: true, kvkk: true },
     }),
   });
 }

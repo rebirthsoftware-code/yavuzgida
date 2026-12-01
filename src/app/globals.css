@@ -78,7 +78,8 @@
 }
 
 :root {
-  color-scheme: light;
+  /* Tarayıcı karanlık modunun sayfayı zorla karartmasını engeller */
+  color-scheme: only light;
 }
 
 html {

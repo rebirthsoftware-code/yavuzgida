@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import { PageShell, Field, inputCls } from "@/components/ui/PageShell";
-import { Button } from "@/components/ui/Button";
+import { PageShell } from "@/components/ui/PageShell";
+import { ContactForm } from "@/components/forms/LeadForms";
 import { getSiteConfig } from "@/lib/site-config";
 import { telHrefFor, whatsappHrefFor, t } from "@/lib/content";
 
@@ -38,19 +38,7 @@ export default async function Page() {
             </div>
           ))}
         </div>
-        <form className="rounded-lg border border-ink-200 bg-white p-6 sm:p-8">
-          <h2 className="text-xl">Mesaj gönderin</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <Field label="Ad Soyad"><input className={inputCls} /></Field>
-            <Field label="Telefon"><input className={inputCls} inputMode="tel" /></Field>
-            <div className="sm:col-span-2">
-              <Field label="Mesaj"><textarea className={`${inputCls} h-32 py-2.5`} /></Field>
-            </div>
-          </div>
-          <Button type="button" size="lg" className="mt-5 w-full">
-            Gönder
-          </Button>
-        </form>
+        <ContactForm />
       </div>
     </PageShell>
   );
