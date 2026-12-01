@@ -61,6 +61,8 @@ Canlı adres **https://www.yavuzgidakarabuk.com** (Vercel; `yavuzgidakarabuk.com
 
 Yönetim panelinin üstündeki **Kurulum durumu** kutusu eksik ayarı (veritabanı bağlı değil / bağlanılamıyor, PayTR yok, test modu) ne yapılacağıyla birlikte gösterir; her şey hazırsa görünmez. Turso değişkenleri ön ekli gelirse (ör. `STORAGE_TURSO_DATABASE_URL`) da tanınır.
 
+Sunucu işlevleri `vercel.json` ile **Dublin (dub1)** bölgesinde çalışır; Turso veritabanı da aynı bölgede (EU West / Ireland) açılmalıdır ki sorgular hızlı olsun.
+
 PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/paytr/callback`. Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
 
 ### Güvenlik
