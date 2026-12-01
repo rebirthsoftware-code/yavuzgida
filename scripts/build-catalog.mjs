@@ -250,13 +250,13 @@ for (const [name, price] of [
   ["Çilek Waffle Sos", 250],
   ["Fildişi Waffle Sos", 245],
 ])
-  add({ brand: E, name, category: "sos", subcategory: "waffle-sos", label: "800 g", amount: 800, unit: "g", price, caseQty: 12, art: "bottle", pop: 50, ...(name.startsWith("Fildişi") ? { alias: "Beyaz / White" } : {}), short: "Waffle ve krep sosu, 800 g sıkma şişe", description: `Efes ${name} 800 g; waffle, krep ve tatlılar için sos, sıkma şişe. Koli içi 12 adet.` });
+  add({ brand: E, name, category: "waffle-sos", subcategory: "waffle-800-g", label: "800 g", amount: 800, unit: "g", price, caseQty: 12, art: "bottle", pop: 50, ...(name.startsWith("Fildişi") ? { alias: "Beyaz / White" } : {}), short: "Waffle ve krep sosu, 800 g sıkma şişe", description: `Efes ${name} 800 g; waffle, krep ve tatlılar için sos, sıkma şişe. Koli içi 12 adet.` });
 for (const [name, price] of [
   ["Sütlü Çikolata Waffle Sos", 2500],
   ["Fildişi Waffle Sos", 2325],
   ["Antep Fıstıklı Waffle Sos", 3250],
 ])
-  add({ brand: E, name: `${name} 10 kg`, category: "sos", subcategory: "waffle-sos", label: "10 kg", amount: 10000, unit: "g", price, art: "box", pop: 42, short: "Waffle ve krep sosu, 10 kg kova", description: `Efes ${name} 10 kg; yüksek tüketimli işletmeler için büyük boy.` });
+  add({ brand: E, name: `${name} 10 kg`, category: "waffle-sos", subcategory: "waffle-10-kg", label: "10 kg", amount: 10000, unit: "g", price, art: "box", pop: 42, short: "Waffle ve krep sosu, 10 kg kova", description: `Efes ${name} 10 kg; yüksek tüketimli işletmeler için büyük boy.` });
 
 /* ============================ DA VINCI GOURMET ============================ */
 const D = "Da Vinci";
@@ -418,12 +418,20 @@ const MYCAKE = [
   ["Havuçlu Kek", 1600, 135, 12, 9, 73, 876, "kek-kurabiye", 0],
   ["Kremalı Havuçlu Kek", 2000, 165, 12, 9, 89.5, 1074, "kek-kurabiye", 0],
 ];
+/* Listede olup satışa alınmayan MyCake ürünleri (firma isteğiyle çıkarıldı) */
+const MYCAKE_REMOVED = new Set([
+  "Çilekli Tart", "Muffin Karamelli", "Cookie Fındıklı", "Muffin Çikolatalı", "Trileçe Frambuazlı", "Hindistan Cevizli Kubbe",
+  "Dağ Meyveli Cup", "Tiramisu Cup", "Profiterol Cup", "Spoonful Cup", "Oreolu Cheesecake", "Lotus Cheesecake", "Red Velvet",
+  "Karaorman Meyveli Pasta", "Trileçe Antep Fıstıklı", "Cookie Double Chocolate", "Muffin Dağ Meyveli", "Elmalı Pie", "Havuçlu Kek", "Kremalı Havuçlu Kek",
+]);
+for (const n of MYCAKE_REMOVED) if (!MYCAKE.some((r) => r[0] === n)) throw new Error("MyCake listesinde yok: " + n);
 for (const [name, boxG, sliceG, slices, perCase, , boxPrice, sub, isNew] of MYCAKE) {
+  if (MYCAKE_REMOVED.has(name)) continue;
   add({
     brand: "MyCake",
     name,
     category: "pasta-tatli",
-    subcategory: sub,
+    subcategory: sub === "cup" ? "mono-pasta" : sub, // tek kalan cup ürünü mono pastalarla birlikte listelenir
     label: `${slices} porsiyon (kutu)`,
     amount: boxG,
     unit: "g",

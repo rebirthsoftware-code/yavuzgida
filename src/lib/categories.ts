@@ -36,8 +36,8 @@ export const categories: Category[] = [
   {
     slug: "sos",
     name: "Soslar",
-    short: "Dekor, gurme ve waffle sosları",
-    description: "Dekor sosları, profesyonel gurme soslar ve waffle sosları; kahve, tatlı ve waffle için.",
+    short: "Dekor ve gurme soslar",
+    description: "Dekor sosları ve profesyonel gurme soslar; kahve, tatlı ve sunum için.",
     icon: "candy",
     image: "kategoriler/sos.webp",
     color: "#7a3e12",
@@ -48,7 +48,21 @@ export const categories: Category[] = [
       { slug: "profesyonel-sos", name: "Profesyonel Soslar (2,5 kg)" },
       { slug: "da-vinci-sos", name: "Da Vinci Soslar" },
       { slug: "bonmiel-sos", name: "Bonmiel Soslar (2 L)" },
-      { slug: "waffle-sos", name: "Waffle Sosları" },
+    ],
+  },
+  {
+    slug: "waffle-sos",
+    name: "Waffle Sosları",
+    short: "Efes waffle ve krep sosları",
+    description: "Efes waffle ve krep sosları: sütlü çikolata, bitter, fildişi (beyaz), çilek ve Antep fıstıklı; 800 g ve 10 kg kova.",
+    icon: "cookie",
+    image: "kategoriler/waffle-sos.webp",
+    color: "#8a4b16",
+    colorSoft: "#f3e4d6",
+    order: 4,
+    subcategories: [
+      { slug: "waffle-800-g", name: "800 g" },
+      { slug: "waffle-10-kg", name: "10 kg Kova" },
     ],
   },
   {
@@ -60,7 +74,7 @@ export const categories: Category[] = [
     image: "kategoriler/kahve.webp",
     color: "#6b3e1e",
     colorSoft: "#f3e6dc",
-    order: 4,
+    order: 5,
     subcategories: [
       { slug: "espresso", name: "Espresso Çekirdek" },
       { slug: "turk-kahvesi", name: "Türk Kahvesi & Yöresel" },
@@ -77,7 +91,7 @@ export const categories: Category[] = [
     image: "kategoriler/toz-icecek.webp",
     color: "#8a4b2a",
     colorSoft: "#f5e4da",
-    order: 5,
+    order: 6,
     subcategories: [
       { slug: "sicak-cikolata", name: "Sıcak Çikolata" },
       { slug: "frappe-milkshake", name: "Frappe & Milkshake" },
@@ -93,7 +107,7 @@ export const categories: Category[] = [
     image: "kategoriler/cay.webp",
     color: "#2f7d4f",
     colorSoft: "#e0f1e7",
-    order: 6,
+    order: 7,
     subcategories: [
       { slug: "siyah-cay", name: "Siyah Çay" },
       { slug: "bitki-cayi", name: "Bitki Çayları" },
@@ -109,7 +123,7 @@ export const categories: Category[] = [
     image: "kategoriler/bar-servis.webp",
     color: "#475569",
     colorSoft: "#e8ecf1",
-    order: 7,
+    order: 8,
     subcategories: [
       { slug: "santi-seker", name: "Şanti & Şeker" },
       { slug: "konsantre", name: "Konsantreler" },
@@ -119,22 +133,21 @@ export const categories: Category[] = [
   {
     slug: "pasta-tatli",
     name: "Pasta & Tatlı",
-    short: "Cheesecake, dilim ve mono pasta, cup",
-    description: "MyCake dilim ve mono pastalar, cheesecake çeşitleri, cup tatlılar, tart, rulo, trileçe, sufle, muffin ve kurabiyeler; kutu ile satılır.",
+    short: "Cheesecake, dilim ve mono pasta",
+    description: "MyCake dilim ve mono pastalar, cheesecake çeşitleri, kubbe, tart, rulo, trileçe, sufle ve brownie; kutu ile satılır.",
     icon: "cake",
     image: "kategoriler/pasta-tatli.webp",
     color: "#be185d",
     colorSoft: "#fce7f3",
-    order: 8,
+    order: 9,
     // Yalnızca anlaşmalı müşteri panelinde görünür; mağazada (e-ticaret) yer almaz
     panelOnly: true,
     subcategories: [
       { slug: "cheesecake", name: "Cheesecake" },
       { slug: "dilim-pasta", name: "Dilim Pastalar" },
-      { slug: "mono-pasta", name: "Mono Pastalar & Kubbe" },
-      { slug: "cup", name: "Cup Tatlılar" },
+      { slug: "mono-pasta", name: "Mono Pasta, Kubbe & Cup" },
       { slug: "tart-rulo", name: "Tart, Rulo & Tiramisu" },
-      { slug: "kek-kurabiye", name: "Trileçe, Sufle, Kek & Kurabiye" },
+      { slug: "kek-kurabiye", name: "Trileçe, Sufle & Brownie" },
     ],
   },
   // Ürünleri geldiğinde yönetim panelinden (Kategoriler) yayına alınacak kategoriler:
