@@ -111,7 +111,7 @@ export function computeCartTotals(items: CartItem[], commerce: CommerceRules = d
 export function buildOrderRecord(data: CheckoutInput, items: CartItem[], commerce: CommerceRules = defaultCommerce): OrderRecord | { error: string } {
   const lines = items.filter((i) => !i.custom);
   if (lines.length === 0) return { error: "Sepetinizde katalog ürünü yok" };
-  if (data.paymentMethod === "kart" && commerce.cardPayments === false) return { error: "Kart ile ödeme şu anda kullanılamıyor. Lütfen Havale/EFT seçin." };
+  if (data.paymentMethod === "kart" && commerce.cardPayments === false) return { error: "Online ödeme kısa süre içinde açılacak. Şimdilik siparişinizi WhatsApp üzerinden verebilirsiniz." };
   const totals = computeCartTotals(items, commerce);
   const { items: _items, acceptTerms: _t, acceptKvkk: _k, ...customer } = data;
   void _items;

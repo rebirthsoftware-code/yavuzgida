@@ -13,11 +13,14 @@ import { useCart } from "@/components/cart/CartProvider";
 import { toCartItem } from "@/lib/cart";
 import { formatPrice, unitPrice, formatCompact } from "@/lib/format";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
+import { t } from "@/lib/content";
 
 export function BuyBox({ product }: { product: Product }) {
   const { add, showPrices, inPanel } = useCart();
-  const { commerce, contact, texts } = useSiteConfig();
-  const vatNote = texts["price.vatNote"] ?? "";
+  const config = useSiteConfig();
+  const { commerce, contact } = config;
+  // Varsayılan "KDV dahil"; yönetimde (Metinler) değiştirilebilir, boş bırakılırsa gösterilmez
+  const vatNote = t(config, "price.vatNote");
   const inlineRef = useRef<HTMLButtonElement>(null);
   const [inlineVisible, setInlineVisible] = useState(true);
   useEffect(() => {
@@ -163,7 +166,7 @@ export function BuyBox({ product }: { product: Product }) {
           <RotateCcw className="size-4 shrink-0 text-ink-400" /> 14 gün içinde koşulsuz iade
         </li>
         <li className="flex items-center gap-3 px-4 py-2.5">
-          <ShieldCheck className="size-4 shrink-0 text-ink-400" /> 3D Secure güvenli ödeme · Havale/EFT
+          <ShieldCheck className="size-4 shrink-0 text-ink-400" /> PayTR ile 3D Secure güvenli kart ödemesi
         </li>
         <li className="flex items-center gap-3 px-4 py-2.5">
           <Building2 className="size-4 shrink-0 text-ink-400" /> Kurumsal e-fatura ve vade seçeneği

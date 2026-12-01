@@ -24,7 +24,7 @@ import {
   type SetupHealth,
 } from "@/lib/api";
 import { paymentLabels } from "@/lib/order";
-import { ibanReady, phoneReady, type SiteConfig } from "@/lib/content";
+import { phoneReady, type SiteConfig } from "@/lib/content";
 import { formatPrice, cn } from "@/lib/format";
 import { OrderTimeline } from "@/components/order/OrderTracking";
 import { site } from "@/lib/site";
@@ -180,15 +180,13 @@ function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number 
   else if (h.db_ok === false)
     items.push({ tone: "red", title: "Veritabanına bağlanılamıyor", text: <>Vercel&apos;deki <code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> değerleri hatalı ya da süresi dolmuş olabilir. Düzeltip <b>Redeploy</b> yapın.<span className="mt-1.5 block text-xs text-ink-500">Kullanılan değişkenler: {h.db_vars?.used.join(", ") || "?"}</span></> });
   if (h.paytr === false)
-    items.push({ tone: "amber", title: "Kart ödemesi kapalı", text: <>PayTR anahtarları girilmemiş; mağazada yalnızca Havale/EFT görünür. Vercel → Settings → Environment Variables: <code>PAYTR_MERCHANT_ID</code>, <code>PAYTR_MERCHANT_KEY</code>, <code>PAYTR_MERCHANT_SALT</code> → Redeploy. PayTR panelinde Bildirim URL: <code>{site.url}/api/paytr/callback</code></> });
+    items.push({ tone: "amber", title: "Kart ödemesi kapalı", text: <>PayTR anahtarları girilmemiş; mağazada ödeme alınamıyor (müşteriye &ldquo;Online ödeme kısa süre içinde açılacak&rdquo; yazar ve WhatsApp ile sipariş önerilir). Vercel → Settings → Environment Variables: <code>PAYTR_MERCHANT_ID</code>, <code>PAYTR_MERCHANT_KEY</code>, <code>PAYTR_MERCHANT_SALT</code> → Redeploy. PayTR panelinde Bildirim URL: <code>{site.url}/api/paytr/callback</code></> });
   else if (h.test_mode)
     items.push({ tone: "amber", title: "PayTR test modunda", text: <>Kart ödemeleri test olarak işlenir, gerçek tahsilat yapılmaz. Canlıya geçmek için Vercel&apos;de <code>PAYTR_TEST_MODE=0</code> yapıp Redeploy edin.</> });
   // PayTR başvurusu ve tüketici mevzuatı için sitede görünmesi gereken firma bilgileri
   if (cfg) {
     const missing: string[] = [];
     if (!phoneReady(cfg.contact.phone)) missing.push("Gerçek telefon numarası (şu an örnek numara görünüyor)");
-    if (!ibanReady(cfg.bank.iban)) missing.push("IBAN (havale ile ödeyen müşteriye gösterilir)");
-    if (!cfg.bank.bankName.trim() || /^banka ad/i.test(cfg.bank.bankName.trim())) missing.push("Banka adı");
     if (!cfg.legal.taxOffice?.trim() || !cfg.legal.taxNo?.trim()) missing.push("Vergi dairesi ve vergi numarası");
     if (!/[1-9]/.test(cfg.legal.mersis ?? "")) missing.push("MERSİS numarası (şirket ise)");
     if (missing.length)

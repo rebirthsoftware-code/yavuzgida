@@ -128,7 +128,7 @@ export async function Footer() {
             <CompanyLegalLine />
           </p>
           <div className="flex items-center gap-1.5">
-            {["VISA", "Mastercard", "Troy", "PayTR", "Havale/EFT"].map((p) => (
+            {["VISA", "Mastercard", "Troy", "PayTR"].map((p) => (
               <span key={p} className="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[0.65rem] font-bold text-ink-300">
                 {p}
               </span>

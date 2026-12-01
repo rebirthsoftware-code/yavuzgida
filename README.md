@@ -54,9 +54,9 @@ Canlı adres **https://www.yavuzgidakarabuk.com** (Vercel; `yavuzgidakarabuk.com
 |---|---|---|
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Sipariş, fiş ve içerik veritabanı (Vercel → Storage → Turso entegrasyonu otomatik ekler) | Sipariş alabilmek için evet |
 | `ADMIN_PASSWORD` | `/yonetim` parolası; en az 10 karakter, tahmin edilemez | Yönetim paneli için evet |
-| `PAYTR_MERCHANT_ID`, `PAYTR_MERCHANT_KEY`, `PAYTR_MERCHANT_SALT` | Kartla ödeme (PayTR). Yokken kart seçeneği mağazada "Çok yakında" görünür, yalnızca Havale/EFT alınır | Kart için evet |
+| `PAYTR_MERCHANT_ID`, `PAYTR_MERCHANT_KEY`, `PAYTR_MERCHANT_SALT` | Kartla ödeme (PayTR). Yokken mağazada ödeme alınamaz; müşteriye "Online ödeme kısa süre içinde açılacak" yazılır ve WhatsApp ile sipariş önerilir. Anahtarları ekledikten sonra Redeploy gerekir (ödeme seçeneği derlemede belirlenir) | Kart için evet |
 | `PAYTR_TEST_MODE` | `1` = test (tahsilat yok). Canlıda tanımlanmazsa `0` kabul edilir | Hayır |
-| `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_HOLDER`, `NEXT_PUBLIC_IBAN`, `NEXT_PUBLIC_MERSIS` | İletişim ve havale bilgileri (yönetim panelinden de değiştirilebilir) | Önerilir |
+| `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_MERSIS`, `NEXT_PUBLIC_TAX_OFFICE`, `NEXT_PUBLIC_TAX_NO` | İletişim ve firma bilgileri (yönetim panelinden de değiştirilebilir) | Önerilir |
 | `NOTIFY_WEBHOOK`, `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_SUBJECT` | Yeni sipariş bildirimi | Hayır |
 
 Yönetim panelinin üstündeki **Kurulum durumu** kutusu eksik ayarı (veritabanı bağlı değil / bağlanılamıyor, PayTR yok, test modu) ne yapılacağıyla birlikte gösterir; her şey hazırsa görünmez. Turso değişkenleri ön ekli gelirse (ör. `STORAGE_TURSO_DATABASE_URL`) da tanınır.
@@ -64,6 +64,8 @@ Yönetim panelinin üstündeki **Kurulum durumu** kutusu eksik ayarı (veritaban
 Sunucu işlevleri `vercel.json` ile **Dublin (dub1)** bölgesinde çalışır; Turso veritabanı da aynı bölgede (EU West / Ireland) açılmalıdır ki sorgular hızlı olsun.
 
 PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/paytr/callback`. Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
+
+**Ödeme:** mağazada yalnızca kredi / banka kartı (PayTR) kabul edilir; havale / EFT kapalıdır (sunucu da reddeder). Fiyatlar KDV dahil girilir; ürün sayfasında "KDV dahil" notu görünür (Metinler → `price.vatNote`).
 
 ### Güvenlik
 

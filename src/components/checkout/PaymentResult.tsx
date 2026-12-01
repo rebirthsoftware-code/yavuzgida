@@ -29,7 +29,7 @@ export function PaymentResult({ status }: { status: "success" | "failed" }) {
         </span>
         <h1 className="mt-5 text-4xl tracking-tight text-ink-900">Ödeme tamamlanamadı</h1>
         <p className="mt-3 text-ink-700">
-          Kartınızdan tahsilat yapılmadı. Sepetiniz korunuyor; tekrar deneyebilir veya Havale/EFT ile ödeyebilirsiniz.
+          Kartınızdan tahsilat yapılmadı. Sepetiniz korunuyor; tekrar deneyebilir veya bize WhatsApp üzerinden ulaşabilirsiniz.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/odeme" className="inline-flex h-12 items-center rounded-full bg-brand-500 px-7 text-sm font-bold text-coal-950 hover:bg-brand-600">

@@ -155,13 +155,15 @@ export type CreateResult =
 
 export async function createOrder(body: CreateOrderBody, userIp: string): Promise<CreateResult> {
   const c = body.customer ?? {};
-  const paymentMethod: PaymentMethod = body.paymentMethod === "kart" ? "kart" : "havale";
+  // Mağazada yalnızca kartla (PayTR) ödeme alınır; havale / EFT kapalıdır
+  if (body.paymentMethod !== undefined && body.paymentMethod !== "kart") return { ok: false, status: 400, reason: "Yalnızca kredi / banka kartı ile ödeme kabul edilmektedir." };
+  const paymentMethod: PaymentMethod = "kart";
   const str = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v).trim() : "");
   const email = str(c.email).toLowerCase();
   const phone = digits(str(c.phone));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120 || phone.length < 10 || str(c.fullName).length < 3 || str(c.address).length < 5 || !str(c.city)) return { ok: false, status: 400, reason: "Müşteri bilgileri eksik veya hatalı" };
   if (body.consent?.terms !== true || body.consent?.kvkk !== true) return { ok: false, status: 400, reason: "Ön Bilgilendirme Formu, Mesafeli Satış Sözleşmesi ve KVKK Aydınlatma Metni onaylanmalıdır." };
-  if (paymentMethod === "kart" && !cardPaymentsAvailable()) return { ok: false, status: 400, reason: "Kart ile ödeme şu anda kullanılamıyor. Lütfen Havale/EFT seçin." };
+  if (!cardPaymentsAvailable()) return { ok: false, status: 503, reason: "Online ödeme kısa süre içinde açılacak. Şimdilik siparişinizi WhatsApp üzerinden verebilirsiniz." };
   const demo = paymentMethod === "kart" && paymentDemoMode();
 
   const order = await computeOrder(body.items ?? [], paymentMethod);
@@ -208,7 +210,7 @@ export async function createOrder(body: CreateOrderBody, userIp: string): Promis
     } catch (err) {
       // Ayrıntı yalnızca sunucu kaydına yazılır; müşteriye ve takip geçmişine genel mesaj gider
       console.error("[paytr token]", orderNo, err);
-      const reason = "Kart ödemesi başlatılamadı. Lütfen tekrar deneyin veya Havale/EFT seçin.";
+      const reason = "Kart ödemesi başlatılamadı. Lütfen biraz sonra tekrar deneyin veya bize WhatsApp üzerinden ulaşın.";
       await addEvent(orderNo, "payment", { status: "odeme-basarisiz", message: "Kart ödemesi başlatılamadı", actor: "paytr" });
       await client.execute({ sql: "UPDATE orders SET status = 'odeme-basarisiz', payment_status = 'basarisiz', updated_at = ?2 WHERE order_no = ?1", args: [orderNo, now()] });
       return { ok: false, status: 502, reason, orderNo };

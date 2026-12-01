@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
-import { Banknote, CreditCard, Loader2, Lock, AlertCircle } from "lucide-react";
+import { CreditCard, Loader2, Lock, AlertCircle } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import { ProductThumb } from "@/components/product/ProductThumb";
 import { checkoutSchema, cities, buildOrderRecord, computeCartTotals, type CheckoutInput, type PaymentMethod } from "@/lib/order";
 import { saveLastOrder } from "@/lib/last-order";
 import { paytrEnabled } from "@/lib/paytr";
-import { ibanReady } from "@/lib/content";
 import { apiEnabled, createRemoteOrder } from "@/lib/api";
 import { whatsappUrl } from "@/lib/forms";
 import { formatPrice, cn } from "@/lib/format";
@@ -34,7 +33,7 @@ const initial: FormState = {
   companyName: "",
   taxOffice: "",
   taxNo: "",
-  paymentMethod: "havale",
+  paymentMethod: "kart",
   acceptTerms: false,
   acceptKvkk: false,
 };
@@ -82,16 +81,9 @@ type PaymentOption = { id: PaymentMethod; title: string; text: string; icon: Rea
 /** Kart seçeneği yalnızca arayüz ayarı açıkken ve sunucuda ödeme altyapısı hazırken etkindir. */
 const paymentOptions = (card: boolean): PaymentOption[] => [
   {
-    id: "havale",
-    title: "Havale / EFT",
-    text: "Sipariş sonrası IBAN bilgileri gösterilir. Ödeme onaylandığında kargoya verilir.",
-    icon: Banknote,
-    disabled: false,
-  },
-  {
     id: "kart",
     title: "Kredi / Banka kartı",
-    text: card ? "PayTR güvencesiyle 3D Secure ödeme. Tüm kartlar ve taksit seçenekleri." : "Çok yakında.",
+    text: card ? "PayTR güvencesiyle 3D Secure ödeme. Tüm kredi ve banka kartları." : "Online ödeme kısa süre içinde açılacak. Şimdilik siparişinizi WhatsApp üzerinden verebilirsiniz.",
     icon: CreditCard,
     disabled: !card,
     extra: card ? "PayTR" : undefined,
@@ -109,9 +101,10 @@ export function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const { commerce, discountTiers, bank } = useSiteConfig();
+  const { commerce, discountTiers } = useSiteConfig();
   const rules = useMemo(() => ({ freeShippingThreshold: commerce.freeShippingThreshold, shippingFee: commerce.shippingFee, cardPayments: commerce.cardPayments, discountTiers }), [commerce, discountTiers]);
-  const PAYMENTS = useMemo(() => paymentOptions(paytrEnabled() && commerce.cardPayments !== false), [commerce.cardPayments]);
+  const cardReady = paytrEnabled() && commerce.cardPayments !== false;
+  const PAYMENTS = useMemo(() => paymentOptions(cardReady), [cardReady]);
   const totals = useMemo(() => computeCartTotals(lines, rules), [lines, rules]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -147,13 +140,6 @@ export function CheckoutForm() {
     if (apiEnabled()) {
       const res = await createRemoteOrder(order);
       if (res.status !== "success" || !res.orderNo) {
-        if (res.reason === "Sunucuya ulaşılamadı" && order.paymentMethod === "havale") {
-          // Statik demo ortamı: sipariş kaydı yok, özet WhatsApp ile iletilir
-          saveLastOrder({ ...order, delivered: false });
-          clear();
-          router.push(`/siparis-alindi?no=${encodeURIComponent(order.orderNo)}`);
-          return;
-        }
         setServerError(res.reason ?? "Sipariş oluşturulamadı. Lütfen tekrar deneyin.");
         setSubmitting(false);
         return;
@@ -324,19 +310,10 @@ export function CheckoutForm() {
               </label>
             ))}
           </div>
-          {form.paymentMethod === "havale" && (
-            <div className="mt-4 rounded-xl bg-paper-50 p-4 text-sm text-ink-700">
-              <p className="font-semibold text-ink-900">Havale/EFT bilgileri</p>
-              {ibanReady(bank.iban) ? (
-                <>
-                  <p className="mt-1">{bank.bankName} · {bank.holder}</p>
-                  <p className="font-mono text-xs">{bank.iban}</p>
-                </>
-              ) : (
-                <p className="mt-1">IBAN bilgisi siparişiniz alındıktan sonra telefon / WhatsApp ile iletilecektir.</p>
-              )}
-              <p className="mt-1 text-xs">Açıklama kısmına sipariş numaranızı yazmayı unutmayın. Ödeme 1 iş günü içinde kontrol edilir.</p>
-            </div>
+          {!cardReady && (
+            <a href={whatsappUrl(`Merhaba Yavuz Gıda, sipariş vermek istiyorum:\n${lines.map((l) => `- ${l.brand} ${l.name} ${l.variantLabel} × ${l.qty}`).join("\n")}`)} target="_blank" rel="noopener" className="mt-4 flex h-11 items-center justify-center gap-2 rounded-full border border-[#25d366] text-sm font-semibold text-[#128c4a] hover:bg-[#25d366]/10">
+              Siparişi WhatsApp ile gönder
+            </a>
           )}
         </section>
 
@@ -427,7 +404,7 @@ export function CheckoutForm() {
           )}
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !cardReady}
             className="mt-5 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-ink-900 text-base font-bold text-white transition-colors hover:bg-ink-800 disabled:opacity-60"
           >
             {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Lock className="h-4 w-4" />}

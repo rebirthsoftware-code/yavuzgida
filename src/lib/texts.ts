@@ -11,7 +11,7 @@ export const TEXTS: TextDef[] = [
   { key: "site.tagline", label: "Slogan", group: "Site kimliği", default: "Kafenizin tedarik ortağı" },
   { key: "seo.title", label: "Tarayıcı başlığı (ana sayfa)", group: "Site kimliği", default: "Yavuz Gıda | Kafe Ürünleri Toptan — Şurup, Püre, Sos, Kahve" },
   { key: "seo.description", label: "Arama motoru açıklaması", group: "Site kimliği", multiline: true, default: "Yavuz Gıda: Unicomix, Da Vinci ve Bonmiel şurupları, meyve püreleri, dekor ve gurme soslar, espresso çekirdek, toz içecekler ve bitki çayları. Kafe, restoran ve oteller için toptan tedarik." },
-  { key: "price.vatNote", label: "Fiyat altı KDV notu (ör. KDV dâhil / + KDV)", group: "Site kimliği", default: "" },
+  { key: "price.vatNote", label: "Fiyat altı KDV notu (ör. KDV dâhil / + KDV)", group: "Site kimliği", default: "KDV dahil" },
   // Footer
   { key: "footer.about", label: "Footer tanıtım metni", group: "Footer", multiline: true, default: "Yavuz Gıda: Unicomix, Da Vinci ve Bonmiel şurupları, meyve püreleri, dekor ve gurme soslar, espresso çekirdek, toz içecekler ve bitki çayları. Kafe, restoran ve oteller için toptan tedarik." },
   { key: "footer.strip1.title", label: "Şerit 1 başlık", group: "Footer", default: "Aynı gün kargo" },

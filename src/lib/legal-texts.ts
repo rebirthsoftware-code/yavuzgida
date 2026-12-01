@@ -28,7 +28,7 @@ Bu sözleşme, ALICI'nın {site} internet sitesinden elektronik ortamda sipariş
 
 Ürünlerin temel nitelikleri (cinsi, miktarı, ambalaj boyu) ürün sayfasında; tüm vergiler dâhil toplam satış bedeli ile kargo ücreti siparişin onaylanmasından önce sipariş özetinde ALICI'ya gösterilir. Sitede ilan edilen fiyatlar güncelleme yapılana kadar geçerlidir; kampanyalı fiyatlar kampanya süresiyle sınırlıdır.
 
-Ödeme, kredi kartı / banka kartı ile ya da havale / EFT ile yapılabilir. Kartla ödemeler PayTR ödeme altyapısı üzerinden 3D Secure ile alınır; kart bilgileri SATICI tarafından görülmez ve saklanmaz. Havale / EFT ile verilen siparişler, ödemenin SATICI hesabına geçmesiyle işleme alınır.
+Ödeme, kredi kartı veya banka kartı ile yapılır. Ödemeler PayTR ödeme altyapısı üzerinden 3D Secure ile alınır; kart bilgileri SATICI tarafından görülmez ve saklanmaz. Sipariş, ödemenin onaylanmasıyla işleme alınır.
 
 ## 4. Teslimat
 
@@ -96,7 +96,7 @@ Tüketici olarak satın aldığınız ürünleri, teslim aldığınız tarihten 
 - Ürünü bildiriminizden itibaren 10 gün içinde kargoya verin
 - Ürün bize ulaşıp kontrol edildikten sonra ödemeniz, talebinizin bize ulaştığı tarihten itibaren en geç 14 gün içinde ödeme yaptığınız araca iade edilir
 
-Kartla yapılan ödemelerde iade tutarının hesabınıza yansıma süresi bankanıza göre değişebilir. Havale / EFT ile yapılan ödemeler, bildireceğiniz IBAN'a gönderilir.
+Kartla yapılan ödemelerde iade tutarının hesabınıza yansıma süresi bankanıza göre değişebilir.
 
 ## İade edilemeyen ürünler
 
@@ -129,7 +129,7 @@ Kargo ücreti, siparişi onaylamadan önce sipariş özetinde ayrıca gösterili
 
 ## Kargoya veriliş ve teslim süresi
 
-Hafta içi saat {saat}:00'a kadar verilen ve ödemesi tamamlanan siparişler aynı gün; bu saatten sonra, hafta sonu ve resmî tatillerde verilen siparişler ilk iş günü kargoya verilir. Tahmini teslim süresi: {teslimat}. Havale / EFT ile verilen siparişlerde süre, ödemenin hesabımıza geçmesiyle başlar.
+Hafta içi saat {saat}:00'a kadar verilen ve ödemesi tamamlanan siparişler aynı gün; bu saatten sonra, hafta sonu ve resmî tatillerde verilen siparişler ilk iş günü kargoya verilir. Tahmini teslim süresi: {teslimat}.
 
 Yoğun dönemler, hava koşulları ve kargo firmasından kaynaklanan gecikmelerde teslim süresi uzayabilir; yasal azami teslim süresi 30 gündür.
 
@@ -269,7 +269,7 @@ Satın alınan ürünlerin cinsi, türü, miktarı, marka ve ambalaj boyu ile t�
 
 Siparişin toplam bedeli (ürün bedeli, varsa indirim ve kargo ücreti dâhil) ödeme sayfasında açıkça gösterilir. {ucretsizKargo} ₺ ve üzeri siparişlerde kargo ücretsizdir; altındaki siparişlerde {kargoUcreti} ₺ kargo ücreti alınır.
 
-Ödeme yöntemleri: kredi kartı / banka kartı (PayTR güvenli ödeme altyapısı, 3D Secure) ve havale / EFT. Kart bilgileri satıcı tarafından görülmez ve saklanmaz.
+Ödeme yöntemi: kredi kartı / banka kartı (PayTR güvenli ödeme altyapısı, 3D Secure). Kart bilgileri satıcı tarafından görülmez ve saklanmaz.
 
 ## 4. Teslimat
 
