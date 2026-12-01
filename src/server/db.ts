@@ -86,15 +86,44 @@ declare global {
   var __yavuzDb: { client: Client; ready: Promise<void> } | undefined;
 }
 
+/**
+ * Veritabanı bağlantı bilgileri. Vercel'in Turso entegrasyonu değişkenlere ön ek verebildiği için
+ * (ör. STORAGE_TURSO_DATABASE_URL) adı `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` ile biten değişkenler de kabul edilir.
+ */
+function dbEnv(): { url?: string; authToken?: string } {
+  const env = process.env;
+  const find = (suffix: string) => {
+    const key = Object.keys(env).find((k) => k.endsWith(suffix) && env[k]);
+    return key ? env[key] : undefined;
+  };
+  const url = env.TURSO_DATABASE_URL || env.DATABASE_URL || find("TURSO_DATABASE_URL") || find("LIBSQL_URL");
+  const authToken = env.TURSO_AUTH_TOKEN || find("TURSO_AUTH_TOKEN") || find("LIBSQL_AUTH_TOKEN");
+  return { url: url?.trim() || undefined, authToken: authToken?.trim() || undefined };
+}
+
 export function dbConfigured(): boolean {
-  return Boolean(process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL);
+  return Boolean(dbEnv().url);
+}
+
+/** Veritabanı tanımlı ama bağlanılamıyor (adres ya da erişim anahtarı hatalı / süresi dolmuş). */
+export class DbConnectionError extends Error {
+  constructor() {
+    super("Veritabanına bağlanılamadı. Vercel'deki TURSO_DATABASE_URL ve TURSO_AUTH_TOKEN değerlerini kontrol edip Redeploy yapın.");
+  }
+}
+
+/** Veritabanı bağlı değilken fırlatılır; yönetim panelinde ne yapılacağını söyleyen mesajla gösterilir. */
+export class DbNotConfiguredError extends Error {
+  constructor() {
+    super("Veritabanı henüz bağlı değil. Vercel → Storage → Turso ekleyin (TURSO_DATABASE_URL ve TURSO_AUTH_TOKEN), ardından Redeploy yapın.");
+  }
 }
 
 export async function db(): Promise<Client> {
   if (!globalThis.__yavuzDb) {
-    const url = process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL;
-    if (!url) throw new Error("Veritabanı tanımlı değil: TURSO_DATABASE_URL (Vercel → Turso) veya DATABASE_URL=file:./data/yavuz.db");
-    const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+    const { url, authToken } = dbEnv();
+    if (!url) throw new DbNotConfiguredError();
+    const client = createClient({ url, authToken });
     const ready = (async () => {
       for (const sql of SCHEMA) await client.execute(sql);
       // Eski tablolara sonradan eklenen sütunlar
@@ -105,6 +134,13 @@ export async function db(): Promise<Client> {
     })();
     globalThis.__yavuzDb = { client, ready };
   }
-  await globalThis.__yavuzDb.ready;
+  try {
+    await globalThis.__yavuzDb.ready;
+  } catch (err) {
+    // Bağlantı kurulamadıysa (yanlış adres / anahtar) hata önbellekte kalmasın; sonraki istek yeniden denesin
+    globalThis.__yavuzDb = undefined;
+    console.error("[db]", err);
+    throw new DbConnectionError();
+  }
   return globalThis.__yavuzDb.client;
 }

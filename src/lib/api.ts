@@ -194,7 +194,11 @@ export type AdminStats = { byStatus: { status: OrderStatus; n: number; sum: numb
 export type AdminListParams = { status?: string; q?: string; page?: number };
 export type AdminPatch = { status?: OrderStatus; carrier?: string; trackingNo?: string; trackingUrl?: string; adminNote?: string; message?: string };
 
+export type SetupHealth = { db?: boolean; db_ok?: boolean; paytr?: boolean; card?: boolean; test_mode?: boolean; push?: boolean };
+
 const realAdmin = {
+  /** Kurulum durumu: hangi entegrasyonlar (veritabanı, PayTR, bildirim) hazır. */
+  health: (token: string) => call<SetupHealth>("/health", {}, token),
   /** Başarılıysa `token` (süreli oturum belirteci) döner; sonraki isteklerde parola yerine o kullanılır. */
   login: (password: string) => call<{ token?: string; expiresAt?: number }>("/admin/login", { method: "POST", body: JSON.stringify({ password }) }),
   stats: (token: string) =>

@@ -59,6 +59,8 @@ Canlı adres **https://www.yavuzgidakarabuk.com** (Vercel; `yavuzgidakarabuk.com
 | `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_BANK_NAME`, `NEXT_PUBLIC_BANK_HOLDER`, `NEXT_PUBLIC_IBAN`, `NEXT_PUBLIC_MERSIS` | İletişim ve havale bilgileri (yönetim panelinden de değiştirilebilir) | Önerilir |
 | `NOTIFY_WEBHOOK`, `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_SUBJECT` | Yeni sipariş bildirimi | Hayır |
 
+Yönetim panelinin üstündeki **Kurulum durumu** kutusu eksik ayarı (veritabanı bağlı değil / bağlanılamıyor, PayTR yok, test modu) ne yapılacağıyla birlikte gösterir; her şey hazırsa görünmez. Turso değişkenleri ön ekli gelirse (ör. `STORAGE_TURSO_DATABASE_URL`) da tanınır.
+
 PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/paytr/callback`. Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
 
 ### Güvenlik

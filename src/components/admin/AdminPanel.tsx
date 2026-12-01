@@ -21,6 +21,7 @@ import {
   type PanelStatus,
   type PanelStats,
   type AdminStats,
+  type SetupHealth,
 } from "@/lib/api";
 import { paymentLabels } from "@/lib/order";
 import { formatPrice, cn } from "@/lib/format";
@@ -141,6 +142,55 @@ const SECTIONS: { key: Section; label: string; icon: ReactNode; sub: string }[] 
 ];
 
 /* ---------------------------------- Kabuk --------------------------------- */
+/**
+ * Kurulum durumu: canlı sitede eksik kalan ayarları (veritabanı, PayTR) ne yapılacağıyla birlikte gösterir.
+ * Her şey hazırsa hiçbir şey göstermez.
+ */
+function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number }) {
+  const [h, setH] = useState<SetupHealth | null>(null);
+  useEffect(() => {
+    let alive = true;
+    admin.health(token).then((r) => {
+      if (alive && r.status === "success") setH(r);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [token, refreshKey]);
+  if (!h) return null;
+  const items: { tone: "red" | "amber"; title: string; text: ReactNode }[] = [];
+  if (h.db === false)
+    items.push({
+      tone: "red",
+      title: "Veritabanı bağlı değil: sipariş ve fiş kaydedilemiyor",
+      text: (
+        <>
+          Vercel&apos;de projeyi açın → <b>Storage</b> → <b>Turso</b> ekleyin (<code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> kendiliğinden gelir) → <b>Deployments</b> → <b>Redeploy</b>. Bağlanana kadar mağazada sipariş alınamaz; ürün, kategori ve ayar değişiklikleri de kaydedilemez.
+        </>
+      ),
+    });
+  else if (h.db_ok === false)
+    items.push({ tone: "red", title: "Veritabanına bağlanılamıyor", text: <>Vercel&apos;deki <code>TURSO_DATABASE_URL</code> ve <code>TURSO_AUTH_TOKEN</code> değerleri hatalı ya da süresi dolmuş olabilir. Düzeltip <b>Redeploy</b> yapın.</> });
+  if (h.paytr === false)
+    items.push({ tone: "amber", title: "Kart ödemesi kapalı", text: <>PayTR anahtarları girilmemiş; mağazada yalnızca Havale/EFT görünür. Vercel → Settings → Environment Variables: <code>PAYTR_MERCHANT_ID</code>, <code>PAYTR_MERCHANT_KEY</code>, <code>PAYTR_MERCHANT_SALT</code> → Redeploy. PayTR panelinde Bildirim URL: <code>{site.url}/api/paytr/callback</code></> });
+  else if (h.test_mode)
+    items.push({ tone: "amber", title: "PayTR test modunda", text: <>Kart ödemeleri test olarak işlenir, gerçek tahsilat yapılmaz. Canlıya geçmek için Vercel&apos;de <code>PAYTR_TEST_MODE=0</code> yapıp Redeploy edin.</> });
+  if (!items.length) return null;
+  return (
+    <div className="mt-3 space-y-2 sm:mt-4" role="status">
+      {items.map((it) => (
+        <div key={it.title} className={cn("flex items-start gap-3 rounded-xl border p-3.5 text-sm", it.tone === "red" ? "border-red-600/30 bg-red-100 text-ink-900" : "border-brand-400/50 bg-brand-50 text-ink-900")}>
+          <AlertCircle className={cn("mt-0.5 size-5 shrink-0", it.tone === "red" ? "text-red-600" : "text-brand-700")} />
+          <div className="min-w-0 [&_code]:rounded [&_code]:bg-white/70 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[0.8em]">
+            <p className="font-bold">{it.title}</p>
+            <p className="mt-0.5 leading-relaxed text-ink-700">{it.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Shell({ token, initialNo, initialTab, initialSection }: { token: string; initialNo: string | null; initialTab: Tab; initialSection: Section }) {
   const [section, setSection] = useState<Section>(initialSection);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -168,6 +218,7 @@ function Shell({ token, initialNo, initialTab, initialSection }: { token: string
           </button>
         ))}
       </nav>
+      <SetupStatus token={token} refreshKey={refreshKey} />
       <div key={`${section}-${refreshKey}`}>
         {section === "siparisler" && <Dashboard token={token} initialNo={initialNo} initialTab={initialTab} />}
         {section === "urunler" && <ProductsView token={token} />}
@@ -353,7 +404,8 @@ function Dashboard({ token, initialNo, initialTab }: { token: string; initialNo:
       {error && <p role="alert" className="mt-4 rounded-xl bg-red-100 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
 
       {/* Liste */}
-      {tab === "shop" ? <ShopList data={shop} onSelect={setSelected} /> : <PanelList data={panel} onSelect={setSelectedRef} />}
+      {/* Liste alınamadıysa (ör. veritabanı bağlı değil) sonsuz yükleniyor simgesi yerine yalnızca hata gösterilir */}
+      {error && !data ? null : tab === "shop" ? <ShopList data={shop} onSelect={setSelected} /> : <PanelList data={panel} onSelect={setSelectedRef} />}
 
       {data && data.pages > 1 && (
         <div className="mt-3 flex items-center justify-between rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm">

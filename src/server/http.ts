@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rateLimit, verifyAdminSession } from "./security";
+import { DbConnectionError, DbNotConfiguredError } from "./db";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: NO_STORE });
@@ -81,6 +82,7 @@ export async function guard(fn: () => Promise<Response>): Promise<Response> {
     return await fn();
   } catch (err) {
     if (err instanceof PublicError) return fail(err.message, err.status);
+    if (err instanceof DbNotConfiguredError || err instanceof DbConnectionError) return fail(err.message, 503);
     // Next.js'in iç sinyalleri (dinamik işleme geçiş vb.) yutulmamalı
     if (typeof (err as { digest?: unknown } | null)?.digest === "string") throw err;
     console.error("[api]", err);

@@ -274,6 +274,9 @@ export const demoAdmin = {
     return ok({ updated: Object.keys(patches).length, created: customs.length, errors });
   },
   exportUrl: () => "",
+  async health() {
+    return ok({ db: true, db_ok: true, paytr: true, card: true, test_mode: false, push: true });
+  },
   async login(password: string) {
     await delay();
     return password === DEMO_PASSWORD ? ok({}) : failed("Şifre hatalı (demo şifresi: demo)");
