@@ -187,7 +187,7 @@ function SetupStatus({ token, refreshKey }: { token: string; refreshKey: number 
   if (cfg) {
     const missing: string[] = [];
     if (!phoneReady(cfg.contact.phone)) missing.push("Gerçek telefon numarası (şu an örnek numara görünüyor)");
-    if (!cfg.legal.taxOffice?.trim() || !cfg.legal.taxNo?.trim()) missing.push("Vergi dairesi ve vergi numarası");
+    // Vergi dairesi / no isteğe bağlıdır (firma tercihiyle gösterilmiyor); girilirse footer ve sözleşmelerde görünür
     if (!/[1-9]/.test(cfg.legal.mersis ?? "")) missing.push("MERSİS numarası (şirket ise)");
     if (missing.length)
       items.push({
