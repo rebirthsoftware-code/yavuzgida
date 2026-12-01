@@ -10,7 +10,7 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 
 | Hazır | Sonraki aşama |
 |---|---|
-| **Sipariş sistemi:** siparişler veritabanına yazılır (libSQL/Turso), PayTR kart ödemesi (3D Secure) ve Havale/EFT, demo ödeme modu, `/siparis-takip` üyeliksiz takip, `/yonetim` paneli (durum, kargo takip no, not, anlık bildirim) | Yönetim panelinden fiyat/stok düzenleme (gerçek katalog sonrası) |
+| **Sipariş sistemi:** siparişler veritabanına yazılır (libSQL/Turso), PayTR kart ödemesi (3D Secure; havale kapalı), yalnızca yerelde demo ödeme modu, `/siparis-takip` üyeliksiz takip, `/yonetim` paneli (durum, kargo takip no, not, anlık bildirim) | Yönetim panelinden fiyat/stok düzenleme (gerçek katalog sonrası) |
 | Referanslar bölümü (ana sayfa + kurumsal), anlaşmalı müşteri paneli (WhatsApp + PDF fiş), özel harman | Gerçek referans logoları |
 | Ana sayfa, kategori / alt kategori, filtreli listeleme (sıralama, sayfalama), ürün sayfası (galeri, satın alma kutusu, sekmeler), sepet sayfası + mini sepet, arama (öneri paneli), kategori menüleri, mobil alt gezinme, üretilen ürün görselleri | Gerçek ürün listesi içe aktarma (Excel/CSV → `src/data/catalog.json`) |
 | Kurumsal, Hakkımızda, İletişim, SSS, Sipariş takip, yasal sayfa iskeletleri, sitemap, robots | Ürün fotoğrafları (jsDelivr CDN, umba ile aynı yöntem) |
@@ -28,7 +28,7 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 ## Mağaza, anlaşmalı müşteri paneli ve özel harman
 
 - **Üyelik yok:** sitede giriş/şifre bulunmaz.
-- **Mağaza (`/`):** herkese açık e-ticaret; fiyatlar, sepet, PayTR / havale ile ödeme.
+- **Mağaza (`/`):** herkese açık e-ticaret; fiyatlar (KDV dahil), sepet, PayTR ile kartla ödeme.
 - **Anlaşmalı Müşteri Paneli (`/panel`):** mağazada hiçbir yerden bağlantı verilmez (başlık, alt menü, ana sayfa); adres anlaşmalı müşterilerle doğrudan paylaşılır, arama motorlarına kapalıdır (`noindex` + `robots.txt`). hâlihazırda çalışılan kafeler için ayrı kabuk (`src/app/panel`, `PanelHeader`). Aynı katalog fiyatsız gösterilir ("Listeye Ekle"); liste mağaza sepetinden bağımsızdır (`panelStore`). `/panel/sepet` sayfasında firma/telefon girilip **Siparişi Onayla** denince "Siparişiniz oluşturuluyor" ekranında gerçek bir **PDF fiş** üretilir (`lib/order-pdf.ts`, jsPDF + gömülü Roboto, Türkçe karakter destekli, ~70 KB) ve sunucu varsa `POST /api/fis` ile kaydedilir (`panel_orders` tablosu; `GET /api/fis/<ref>` PDF'i sunar). Ardından fiş sayfası (`/panel/siparis?ref=YL-…`): **PDF'i WhatsApp ile Gönder** (telefonda paylaşım menüsüyle dosya olarak; desteklenmeyen cihazda PDF indirilir ve WhatsApp mesajı PDF bağlantısıyla açılır), PDF indir, yazdır, yalnızca metin gönder, önceki fişler. Fişler cihazda da saklanır (`lib/panel-order.ts`).
 - **Yönetim paneli (`/yonetim`, `AdminPanel.tsx`):** şifreyle (`ADMIN_PASSWORD`) giriş; iki sekme: **E-Ticaret** (ödemeli siparişler: durum, kargo takip, iç not, geçmiş) ve **Anlaşmalı** (panel fişleri: Yeni → Onaylandı → Hazırlanıyor → Teslim edildi / İptal, iç not, PDF fiş, WhatsApp'tan bilgi ver). Mobilde kart listesi + tam ekran detay çekmecesi. Yeni panel fişi geldiğinde `NOTIFY_WEBHOOK` ve anlık bildirim (web push) tetiklenir. Kendi kabuğu vardır (`src/app/(yonetim)`), mağaza başlığı/alt menüsü görünmez.
 - **İçerik yönetimi (Yönetim → Ürünler / Ana Sayfa / Ayarlar):** ürün adı, açıklama, kategori, etiket, görsel URL'si, boy/fiyat/stok (varyant ekle-sil), gizleme, yeni ürün ekleme; CSV içe/dışa aktarma (Excel; noktalı virgül ayraç, her satır bir varyant); duyuru çubuğu, slider slaytları (yerleşik 5 fotoğraf veya kendi URL'niz, `*vurgu*` işaretli başlık), kampanya kutuları, referanslar; iletişim, sosyal medya, kargo eşiği/ücreti, kart ödemesi açık/kapalı, banka/IBAN, firma unvanı, kategori ad/açıklama/gizleme, özel harman notları, yasal metinler. Veri modeli: `lib/content.ts` (tipler, varsayılanlar, `mergeCatalog`), DB erişimi `server/content-store.ts` (`settings.site_config`, `content_products`), önbellek `server/content-cache.ts` (`use cache` + `content` etiketi; yönetim API'si `revalidateTag` ile düşürür). Temel katalog hâlâ `data/catalog.json`; yönetim düzenlemeleri **yama** olarak saklanır, yeni ürünler `u-` ön ekiyle tam kayıt tutulur. Sunucu bileşenleri `lib/catalog.ts` (async) ve `lib/site-config.ts` üzerinden okur; istemci `ConfigProvider` / `useCatalogIndex` ile alır.
@@ -83,7 +83,6 @@ PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/
 | Ödeme | Sipariş oluşunca | Sonra |
 |---|---|---|
 | Kredi kartı | `odeme-bekliyor`; PayTR penceresi (veya demo) açılır | Bildirim gelince `onaylandi` |
-| Havale / EFT | `beklemede` | Dekont gelince panelden onay |
 | Anlaşmalı müşteri paneli | Numaralı fiş oluşur (`panel_orders`, durum `yeni`), WhatsApp mesajı PDF bağlantısıyla firmaya düşer | Yönetim → Anlaşmalı sekmesinden Onaylandı → Hazırlanıyor → Teslim edildi |
 
 Panelden: Hazırlanıyor → Kargoya verildi (kargo firması + takip no) → Teslim edildi; gerekirse İptal. Özel harman kalemleri katalog dışı olduğu için online ödemeye girmez; teklif süreci WhatsApp üzerinden yürür.
