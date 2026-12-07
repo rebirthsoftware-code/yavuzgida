@@ -1,88 +1,11 @@
-import type { OrderRecord, PaymentMethod } from "./order";
 import { site } from "./site";
 import { demoAdmin } from "./admin-demo";
 import type { Product } from "./types";
 import type { ProductPatch, SiteConfig } from "./content";
 
 /**
- * Sipariş API'si istemcisi (api/worker.js). Adres NEXT_PUBLIC_API_URL ile verilir.
- * Tanımlı değilse site WhatsApp / e-posta akışına düşer (bkz. CheckoutForm).
+ * Sunucu API istemcisi (yönetim ve anlaşmalı müşteri fişleri). Adres NEXT_PUBLIC_API_URL ile verilir.
  */
-
-export const orderStatuses = ["odeme-bekliyor", "beklemede", "onaylandi", "hazirlaniyor", "kargolandi", "teslim-edildi", "iptal", "odeme-basarisiz"] as const;
-export type OrderStatus = (typeof orderStatuses)[number];
-
-export const statusLabels: Record<OrderStatus, string> = {
-  "odeme-bekliyor": "Ödeme bekleniyor",
-  beklemede: "Havale bekleniyor",
-  onaylandi: "Onaylandı",
-  hazirlaniyor: "Hazırlanıyor",
-  kargolandi: "Kargoya verildi",
-  "teslim-edildi": "Teslim edildi",
-  iptal: "İptal edildi",
-  "odeme-basarisiz": "Ödeme başarısız",
-};
-
-export const statusTone: Record<OrderStatus, string> = {
-  "odeme-bekliyor": "bg-brand-100 text-ink-900",
-  beklemede: "bg-brand-100 text-ink-900",
-  onaylandi: "bg-green-100 text-green-600",
-  hazirlaniyor: "bg-[#e3ecf7] text-[#2a5a9a]",
-  kargolandi: "bg-[#efe3f7] text-[#6a3a9a]",
-  "teslim-edildi": "bg-ink-900 text-white",
-  iptal: "bg-paper-100 text-ink-500",
-  "odeme-basarisiz": "bg-red-100 text-red-600",
-};
-
-/** Müşteriye gösterilen ilerleme adımları. */
-export const progressSteps: { key: OrderStatus; label: string }[] = [
-  { key: "onaylandi", label: "Onaylandı" },
-  { key: "hazirlaniyor", label: "Hazırlanıyor" },
-  { key: "kargolandi", label: "Kargoda" },
-  { key: "teslim-edildi", label: "Teslim edildi" },
-];
-
-export const carriers: Record<string, string> = {
-  yurtici: "Yurtiçi Kargo",
-  aras: "Aras Kargo",
-  mng: "MNG Kargo",
-  ptt: "PTT Kargo",
-  surat: "Sürat Kargo",
-  hepsijet: "HepsiJET",
-  ups: "UPS",
-  diger: "Diğer",
-};
-
-export interface OrderEvent {
-  at: string;
-  type: "created" | "payment" | "status" | "cargo" | "note";
-  status: OrderStatus | null;
-  message: string | null;
-  actor: "system" | "paytr" | "admin" | "customer";
-}
-
-export interface ApiOrder {
-  orderNo: string;
-  merchantOid?: string;
-  createdAt: string;
-  updatedAt: string;
-  status: OrderStatus;
-  paymentMethod: PaymentMethod;
-  paymentStatus: "bekliyor" | "odendi" | "basarisiz" | "kapida";
-  paidAmount: number | null;
-  totals: { subtotal: number; shipping: number; codFee: number; discount: number; total: number };
-  customer: OrderRecord["customer"];
-  lines: OrderRecord["lines"];
-  carrier: string | null;
-  carrierName: string | null;
-  trackingNo: string | null;
-  trackingUrl: string;
-  adminNote?: string | null;
-  testMode: boolean;
-  events: OrderEvent[];
-}
-
-/* ------------------ Anlaşmalı müşteri fişleri (panel) ------------------ */
 
 export const panelStatuses = ["yeni", "onaylandi", "hazirlaniyor", "teslim-edildi", "iptal"] as const;
 export type PanelStatus = (typeof panelStatuses)[number];
@@ -156,65 +79,17 @@ async function call<T>(path: string, init: RequestInit = {}, token?: string): Pr
   }
 }
 
-/* ------------------------------- Müşteri ---------------------------------- */
-
-export interface CreateOrderResponse {
-  orderNo: string;
-  merchantOid: string;
-  total: number;
-  totals: ApiOrder["totals"];
-  lines: OrderRecord["lines"];
-  token?: string;
-  demo?: boolean;
-  orderStatus: OrderStatus;
-}
-
-export function createRemoteOrder(order: OrderRecord) {
-  return call<CreateOrderResponse>("/orders", {
-    method: "POST",
-    body: JSON.stringify({
-      customer: order.customer,
-      paymentMethod: order.paymentMethod,
-      items: order.lines.map((l) => ({ productSlug: l.productSlug, variantId: l.variantId, quantity: l.quantity })),
-      // Ödeme formunda iki onay kutusu işaretlenmeden sipariş gönderilemez (zod); sunucu da bu beyanı zorunlu tutar
-      consent: { terms: true, kvkk: true },
-    }),
-  });
-}
-
-export function completeDemoPayment(orderNo: string, approve: boolean) {
-  return call<object>("/paytr/demo", { method: "POST", body: JSON.stringify({ orderNo, approve }) });
-}
-
-export function trackOrder(orderNo: string, phone: string) {
-  return call<{ order: ApiOrder }>(`/track?no=${encodeURIComponent(orderNo.trim())}&phone=${encodeURIComponent(phone.replace(/\D/g, ""))}`);
-}
-
 /* -------------------------------- Yönetim --------------------------------- */
 
-export type AdminStats = { byStatus: { status: OrderStatus; n: number; sum: number }[]; today: { n: number; sum: number }; month: { n: number; sum: number } };
 export type AdminListParams = { status?: string; q?: string; page?: number };
-export type AdminPatch = { status?: OrderStatus; carrier?: string; trackingNo?: string; trackingUrl?: string; adminNote?: string; message?: string };
 
-export type SetupHealth = { db?: boolean; db_ok?: boolean; db_vars?: { used: string[]; related: string[] }; paytr?: boolean; card?: boolean; test_mode?: boolean; push?: boolean };
+export type SetupHealth = { db?: boolean; db_ok?: boolean; db_vars?: { used: string[]; related: string[] }; push?: boolean };
 
 const realAdmin = {
-  /** Kurulum durumu: hangi entegrasyonlar (veritabanı, PayTR, bildirim) hazır. */
+  /** Kurulum durumu: hangi entegrasyonlar (veritabanı, bildirim) hazır. */
   health: (token: string) => call<SetupHealth>("/health", {}, token),
   /** Başarılıysa `token` (süreli oturum belirteci) döner; sonraki isteklerde parola yerine o kullanılır. */
   login: (password: string) => call<{ token?: string; expiresAt?: number }>("/admin/login", { method: "POST", body: JSON.stringify({ password }) }),
-  stats: (token: string) =>
-    call<{ byStatus: { status: OrderStatus; n: number; sum: number }[]; today: { n: number; sum: number }; month: { n: number; sum: number } }>("/admin/stats", {}, token),
-  list: (token: string, params: { status?: string; q?: string; page?: number }) => {
-    const qs = new URLSearchParams();
-    if (params.status) qs.set("status", params.status);
-    if (params.q) qs.set("q", params.q);
-    if (params.page) qs.set("page", String(params.page));
-    return call<{ orders: ApiOrder[]; page: number; pages: number; total: number }>(`/admin/orders?${qs}`, {}, token);
-  },
-  get: (token: string, orderNo: string) => call<{ order: ApiOrder }>(`/admin/orders/${encodeURIComponent(orderNo)}`, {}, token),
-  update: (token: string, orderNo: string, patch: AdminPatch) =>
-    call<{ order: ApiOrder }>(`/admin/orders/${encodeURIComponent(orderNo)}`, { method: "PATCH", body: JSON.stringify(patch) }, token),
   panelList: (token: string, params: AdminListParams) => {
     const qs = new URLSearchParams();
     if (params.status) qs.set("status", params.status);

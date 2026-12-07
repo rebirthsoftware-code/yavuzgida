@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, Truck, RotateCcw, Headset } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle, BadgeCheck, Building2, Headset } from "lucide-react";
 import { getCategories } from "@/lib/catalog";
 import { CompanyLegalLine, ConfigLink, ConfigValue, TextValue } from "@/components/config/ConfigValue";
 import { Logo } from "@/components/ui/Logo";
@@ -14,14 +14,10 @@ const cols = {
     ["Kampanyalar", "/urunler?etiket=indirim"],
   ],
   "Yardım": [
-    ["Sipariş Takip", "/siparis-takip"],
     ["Sık Sorulan Sorular", "/sss"],
-    ["Teslimat ve Kargo", "/teslimat-ve-kargo"],
     ["İptal ve İade", "/iptal-ve-iade"],
   ],
-  "Sözleşmeler": [
-    ["Mesafeli Satış Sözleşmesi", "/mesafeli-satis-sozlesmesi"],
-    ["Ön Bilgilendirme Formu", "/on-bilgilendirme-formu"],
+  "Yasal": [
     ["KVKK Aydınlatma Metni", "/kvkk"],
     ["Gizlilik ve Çerez Politikası", "/gizlilik-politikasi"],
   ],
@@ -35,9 +31,9 @@ export async function Footer() {
       <div className="border-b border-white/5 bg-coal-950">
         <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-4 px-4 py-6 md:grid-cols-4">
           {[
-            { icon: Truck, t: <TextValue k="footer.strip1.title" />, d: <TextValue k="footer.strip1.text" />, key: "1" },
-            { icon: ShieldCheck, t: <TextValue k="footer.strip2.title" />, d: <TextValue k="footer.strip2.text" />, key: "2" },
-            { icon: RotateCcw, t: <TextValue k="footer.strip3.title" />, d: <TextValue k="footer.strip3.text" />, key: "3" },
+            { icon: MessageCircle, t: <TextValue k="footer.strip1.title" />, d: <TextValue k="footer.strip1.text" />, key: "1" },
+            { icon: BadgeCheck, t: <TextValue k="footer.strip2.title" />, d: <TextValue k="footer.strip2.text" />, key: "2" },
+            { icon: Building2, t: <TextValue k="footer.strip3.title" />, d: <TextValue k="footer.strip3.text" />, key: "3" },
             { icon: Headset, t: <TextValue k="footer.strip4.title" />, d: <ConfigValue path="contact.workingHours" />, key: "4" },
           ].map(({ icon: I, t, d, key }) => (
             <div key={key} className="flex items-center gap-3">
@@ -127,13 +123,6 @@ export async function Footer() {
             </Link>
             <CompanyLegalLine />
           </p>
-          <div className="flex items-center gap-1.5">
-            {["VISA", "Mastercard", "Troy", "PayTR"].map((p) => (
-              <span key={p} className="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[0.65rem] font-bold text-ink-300">
-                {p}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

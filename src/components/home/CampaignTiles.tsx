@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
-import { Truck, Boxes, BadgePercent, Building2, Store, Coffee } from "lucide-react";
+import { Truck, Boxes, BadgePercent, Building2, Store, Coffee, MessageCircle } from "lucide-react";
 import type { TileIcon, TileStyle } from "@/lib/content";
 
-const ICONS: Record<TileIcon, typeof Truck> = { truck: Truck, percent: BadgePercent, boxes: Boxes, building: Building2, store: Store, coffee: Coffee };
+const ICONS: Record<TileIcon, typeof Truck> = { truck: Truck, percent: BadgePercent, boxes: Boxes, building: Building2, store: Store, coffee: Coffee, chat: MessageCircle };
 /** Kutu zemini + metin rengi (tümü aynı palette: fildişi, altın, kahve, koyu yeşil) */
 export const TILE_STYLES: Record<TileStyle, string> = {
   green: "banner-d text-white",

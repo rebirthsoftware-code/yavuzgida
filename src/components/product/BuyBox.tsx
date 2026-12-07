@@ -1,24 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-const noop = () => () => {};
-const useBeforeCutoff = () => useSyncExternalStore(noop, () => new Date().getHours() < 14, () => true);
-import { Minus, Plus, ShoppingCart, Zap, Check, Truck, ShieldCheck, RotateCcw, Building2, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Minus, Plus, ShoppingCart, Check, Building2, MessageCircle, Phone } from "lucide-react";
 import { priceOnRequest } from "@/lib/index-of";
 import { whatsappLink } from "@/lib/whatsapp";
-import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
 import { useCart } from "@/components/cart/CartProvider";
 import { toCartItem } from "@/lib/cart";
-import { formatPrice, unitPrice, formatCompact } from "@/lib/format";
+import { formatPrice, unitPrice } from "@/lib/format";
 import { useSiteConfig } from "@/components/config/ConfigProvider";
 import { t } from "@/lib/content";
 
 export function BuyBox({ product }: { product: Product }) {
   const { add, showPrices, inPanel } = useCart();
   const config = useSiteConfig();
-  const { commerce, contact } = config;
+  const { contact } = config;
   // Varsayılan "KDV dahil"; yönetimde (Metinler) değiştirilebilir, boş bırakılırsa gösterilmez
   const vatNote = t(config, "price.vatNote");
   const inlineRef = useRef<HTMLButtonElement>(null);
@@ -30,16 +26,15 @@ export function BuyBox({ product }: { product: Product }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const router = useRouter();
   const [vid, setVid] = useState(product.variants.find((v) => v.inStock)?.id ?? product.variants[0].id);
   const [qty, setQty] = useState(1);
   const [done, setDone] = useState(false);
   const v = product.variants.find((x) => x.id === vid)!;
-  const beforeCutoff = useBeforeCutoff();
   const pct = v.oldPrice ? Math.round((1 - v.price / v.oldPrice) * 100) : 0;
   const ask = showPrices && priceOnRequest(v.price);
-  const freeShip = !ask && v.price * qty >= commerce.freeShippingThreshold;
   const askHref = whatsappLink(`Merhaba, ${product.brand} ${product.name} ${v.label} için fiyat almak istiyorum.`, contact.whatsapp);
+  // Mağazada online ödeme yok: sipariş WhatsApp'tan verilir (ürün, ambalaj, adet ve tutar hazır mesaj olarak gider)
+  const orderHref = whatsappLink(`Merhaba Yavuz Gıda, sipariş vermek istiyorum:\n${product.brand} ${product.name} · ${v.label} × ${qty} — ${formatPrice(v.price * qty)}\nStok kodu: ${v.sku}`, contact.whatsapp);
 
   const addNow = () => {
     add(toCartItem(product, v, qty));
@@ -116,16 +111,9 @@ export function BuyBox({ product }: { product: Product }) {
           {done ? (showPrices ? "Sepete Eklendi" : "Listeye Eklendi") : v.inStock ? (showPrices ? "Sepete Ekle" : "Listeye Ekle") : "Tükendi"}
         </button>
         {showPrices && (
-        <button
-          onClick={() => {
-            add(toCartItem(product, v, qty));
-            router.push("/odeme");
-          }}
-          disabled={!v.inStock}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-coal-900 px-5 text-base font-bold text-white hover:bg-coal-800 disabled:opacity-50"
-        >
-          <Zap className="size-4" /> Şimdi Al
-        </button>
+          <a href={v.inStock ? orderHref : undefined} target="_blank" rel="noopener" aria-disabled={!v.inStock} className={`inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold text-white ${v.inStock ? "bg-[#25d366] hover:bg-[#1ebe5b]" : "pointer-events-none bg-ink-300"}`}>
+            <MessageCircle className="size-5" /> WhatsApp&apos;tan Sipariş
+          </a>
         )}
       </div>
 
@@ -147,26 +135,21 @@ export function BuyBox({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* Teslimat bilgileri */}
+      {/* Sipariş bilgileri */}
       <ul className="divide-y divide-ink-100 rounded-lg border border-ink-200 bg-white text-sm">
-        <li className="flex items-center gap-3 px-4 py-2.5">
-          <Truck className="size-4 shrink-0 text-green-600" />
-          <span>
-            <b className="text-green-600">Tahmini kargoya teslim: </b>
-            {beforeCutoff ? "bugün" : "yarın"} · Teslimat 1–3 iş günü
-          </span>
-        </li>
         {showPrices && (
-        <li className="flex items-center gap-3 px-4 py-2.5">
-          <Truck className="size-4 shrink-0 text-ink-400" />
-          <span>{freeShip ? <b className="text-green-600">Bu siparişte kargo bedava</b> : <>{formatCompact(commerce.freeShippingThreshold)} üzeri siparişlerde kargo bedava</>}</span>
-        </li>
+          <li className="flex items-center gap-3 px-4 py-2.5">
+            <MessageCircle className="size-4 shrink-0 text-[#25d366]" />
+            <span>
+              <b className="text-ink-900">Sipariş WhatsApp&apos;tan alınır.</b> Ürünleri sepete ekleyin, listeyi tek tıkla gönderin.
+            </span>
+          </li>
         )}
         <li className="flex items-center gap-3 px-4 py-2.5">
-          <RotateCcw className="size-4 shrink-0 text-ink-400" /> 14 gün içinde koşulsuz iade
-        </li>
-        <li className="flex items-center gap-3 px-4 py-2.5">
-          <ShieldCheck className="size-4 shrink-0 text-ink-400" /> PayTR ile 3D Secure güvenli kart ödemesi
+          <Phone className="size-4 shrink-0 text-ink-400" />
+          <span>
+            Sipariş ve bilgi: <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-semibold text-ink-900 hover:text-brand-700">{contact.phone}</a>
+          </span>
         </li>
         <li className="flex items-center gap-3 px-4 py-2.5">
           <Building2 className="size-4 shrink-0 text-ink-400" /> Kurumsal e-fatura ve vade seçeneği

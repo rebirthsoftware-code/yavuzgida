@@ -11,7 +11,7 @@ import { minPriceOf, inStockOf } from "@/lib/index-of";
 import { ProductCard } from "@/components/product/ProductCard";
 import { tagLabel } from "@/components/ui/Badge";
 import { formatCompact } from "@/lib/format";
-import { useSiteConfig, useCategories, useCategoryMap } from "@/components/config/ConfigProvider";
+import { useCategories, useCategoryMap } from "@/components/config/ConfigProvider";
 import { useCart } from "@/components/cart/CartProvider";
 
 const PAGE = 24;
@@ -33,7 +33,6 @@ const PRICE_RANGES: [number, number][] = [
 ];
 
 export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; fixedSub?: string }) {
-  const { commerce } = useSiteConfig();
   const categories = useCategories();
   const categoryMap = useCategoryMap();
   const sp = useSearchParams();
@@ -57,7 +56,6 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
   const max = Number(sp.get("max") ?? 0) || 0;
   const stock = sp.get("stok") === "1";
   const rated = sp.get("puan") === "4";
-  const freeShip = sp.get("kargo") === "1";
 
   const setParams = useCallback(
     (patch: Record<string, string | string[] | null>, resetPage = true) => {
@@ -109,7 +107,6 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
     if (max) list = list.filter((p) => minPriceOf(p) <= max);
     if (stock) list = list.filter(inStockOf);
     if (rated) list = list.filter((p) => p.rating >= 4);
-    if (freeShip) list = list.filter((p) => minPriceOf(p) >= commerce.freeShippingThreshold);
     const sorted = [...list];
     switch (sort) {
       case "fiyat-artan":
@@ -131,7 +128,7 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
         if (!q) sorted.sort((a, b) => b.popularity - a.popularity);
     }
     return sorted;
-  }, [base, brands, tags, min, max, stock, rated, freeShip, sort, q, commerce.freeShippingThreshold]);
+  }, [base, brands, tags, min, max, stock, rated, sort, q]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
   const current = Math.min(page, pages);
@@ -153,7 +150,6 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
   if (min || max) chips.push({ label: `${min ? formatCompact(min) : "0 ₺"} – ${max ? formatCompact(max) : "∞"}`, onClear: () => setParams({ min: null, max: null }) });
   if (stock) chips.push({ label: "Stoktakiler", onClear: () => setParams({ stok: null }) });
   if (rated) chips.push({ label: "4 yıldız ve üzeri", onClear: () => setParams({ puan: null }) });
-  if (freeShip) chips.push({ label: "Kargo bedava", onClear: () => setParams({ kargo: null }) });
 
   const check = "size-4 rounded border-ink-300 accent-brand-600";
 
@@ -260,12 +256,6 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
           </span>
         </label>
         )}
-        {showPrices && (
-        <label className="flex cursor-pointer items-center gap-2 py-0.5">
-          <input type="checkbox" checked={freeShip} onChange={() => setParams({ kargo: freeShip ? null : "1" })} className={check} />
-          <span className="text-ink-700">Kargo bedava</span>
-        </label>
-        )}
         <label className="flex cursor-pointer items-center gap-2 py-0.5">
           <input type="checkbox" checked={stock} onChange={() => setParams({ stok: stock ? null : "1" })} className={check} />
           <span className="text-ink-700">Yalnızca stoktakiler</span>
@@ -310,9 +300,8 @@ export function Catalog({ fixedCategory, fixedSub }: { fixedCategory?: string; f
             {[
               { k: "etiket", v: "indirim", l: "İndirimli" },
               { k: "etiket", v: "cok-satan", l: "Çok Satan" },
-              { k: "kargo", v: "1", l: "Kargo Bedava" },
               { k: "puan", v: "4", l: "4★ ve üzeri" },
-            ].filter(({ k, v }) => (showPrices || (k !== "kargo" && v !== "indirim")) && (k !== "puan" || hasRatings) && (k !== "etiket" || usedTags.has(v as ProductTag))).map(({ k, v, l }) => {
+            ].filter(({ k, v }) => (showPrices || v !== "indirim") && (k !== "puan" || hasRatings) && (k !== "etiket" || usedTags.has(v as ProductTag))).map(({ k, v, l }) => {
               const on = k === "etiket" ? tags.includes(v as ProductTag) : sp.get(k) === v;
               const toggle = () => (k === "etiket" ? setParams({ etiket: on ? tags.filter((x) => x !== v) : [...tags, v] }) : setParams({ [k]: on ? null : v }));
               return (

@@ -2,12 +2,11 @@
 
 /**
  * Yönetim paneli demo arka ucu (GitHub Pages).
- * Sunucu olmadığı için örnek e-ticaret siparişleri tarayıcıda üretilir; anlaşmalı müşteri fişleri
+ * Sunucu olmadığı için anlaşmalı müşteri fişleri
  * bu tarayıcıda oluşturulan gerçek fişlerden (localStorage) + birkaç örnekten oluşur.
  * Durum değişiklikleri localStorage'da saklanır. Giriş şifresi: "demo".
  */
-import type { ApiOrder, OrderStatus, OrderEvent, PanelApiOrder, PanelStatus, PanelStats, AdminStats, AdminListParams, AdminPatch } from "./api";
-import type { ProductIndex } from "./types";
+import type { PanelApiOrder, PanelStatus, PanelStats, AdminListParams } from "./api";
 import { listPanelOrders } from "./panel-order";
 import { applyPatch, CUSTOM_PREFIX, slugify, type ProductPatch, type SiteConfig } from "./content";
 import { readDemoContent, demoSaveConfig, demoSavePatch, demoSaveCustom, demoRemoveProduct } from "./demo-content";
@@ -15,7 +14,6 @@ import { parseCsv, rowsToImport } from "./csv";
 import type { Product } from "./types";
 
 export const DEMO_PASSWORD = "demo";
-const ORDERS_KEY = "yavuz-demo-orders-v1";
 const PANEL_KEY = "yavuz-demo-panel-v1";
 
 type Ok<T> = T & { status: "success" };
@@ -41,100 +39,14 @@ const write = (key: string, v: unknown) => {
 /* ------------------------------ Örnek veri ------------------------------ */
 
 const NAMES = ["Ayşe Demir", "Mehmet Kaya", "Elif Şahin", "Burak Yıldız", "Zeynep Arslan", "Can Öztürk", "Selin Koç", "Emre Aydın", "Deniz Çelik", "Merve Kurt", "Kerem Polat", "Nazlı Erdoğan", "Onur Aksoy", "Gizem Yalçın"];
-const CITIES: [string, string][] = [["İstanbul", "Kadıköy"], ["Ankara", "Çankaya"], ["İzmir", "Konak"], ["Bursa", "Nilüfer"], ["Antalya", "Muratpaşa"], ["Eskişehir", "Tepebaşı"], ["Kocaeli", "İzmit"], ["Konya", "Selçuklu"]];
 const FIRMS = ["Nova Coffee Kadıköy", "Köşe Kahve Moda", "Brew Lab Bornova", "Mado Çankaya", "Kahve Durağı Nilüfer", "Patisserie Lune"];
-const STATUS_POOL: OrderStatus[] = ["beklemede", "onaylandi", "hazirlaniyor", "kargolandi", "teslim-edildi", "teslim-edildi", "onaylandi", "odeme-bekliyor", "iptal", "kargolandi", "hazirlaniyor", "teslim-edildi"];
 
 let seed = 20261121;
 const rnd = () => {
   seed = (seed * 1103515245 + 12345) % 2147483648;
   return seed / 2147483648;
 };
-const pick = <T,>(arr: readonly T[]) => arr[Math.floor(rnd() * arr.length)];
 
-let indexCache: ProductIndex[] | null = null;
-async function loadIndex(): Promise<ProductIndex[]> {
-  if (!indexCache) indexCache = (await import("@/data/catalog-index.json")).default as unknown as ProductIndex[];
-  return indexCache;
-}
-
-async function sampleOrders(): Promise<ApiOrder[]> {
-  const idx = await loadIndex();
-  seed = 20261121;
-  const out: ApiOrder[] = [];
-  const now = Date.now();
-  for (let i = 0; i < 16; i++) {
-    const created = new Date(now - (i === 0 ? 0 : Math.floor(rnd() * 28 + 1)) * 86400000 - Math.floor(rnd() * 36000000));
-    const status = i === 0 ? "beklemede" : STATUS_POOL[i % STATUS_POOL.length];
-    const nLines = 1 + Math.floor(rnd() * 4);
-    const lines = Array.from({ length: nLines }, () => {
-      const p = pick(idx);
-      const v = pick(p.variants);
-      const quantity = 1 + Math.floor(rnd() * 6);
-      return { productSlug: p.slug, name: `${p.brand} ${p.name}`, variantId: v.id, variantLabel: v.label, sku: v.sku, unitPrice: v.price, quantity, lineTotal: Math.round(v.price * quantity * 100) / 100 };
-    });
-    const subtotal = Math.round(lines.reduce((s, l) => s + l.lineTotal, 0) * 100) / 100;
-    const shipping = subtotal >= 2500 ? 0 : 149;
-    const discount = subtotal >= 5000 ? Math.round(subtotal * 0.04 * 100) / 100 : 0;
-    const total = Math.round((subtotal + shipping - discount) * 100) / 100;
-    const paymentMethod = rnd() > 0.45 ? "kart" : "havale";
-    const paid = status !== "beklemede" && status !== "odeme-bekliyor" && status !== "iptal" && status !== "odeme-basarisiz";
-    const [city, district] = pick(CITIES);
-    const fullName = NAMES[i % NAMES.length];
-    const d = created.toISOString().slice(2, 10).replace(/-/g, "");
-    const orderNo = `YVZ-${d}-${String(1000 + i * 37).slice(-3)}${"ABCDEFGHJKLMNPRSTUVYZ"[i % 21]}`;
-    const kurumsal = rnd() > 0.6;
-    const events: OrderEvent[] = [{ at: created.toISOString(), type: "created", status: paymentMethod === "havale" ? "beklemede" : "odeme-bekliyor", message: "Sipariş oluşturuldu", actor: "system" }];
-    if (paid) events.push({ at: new Date(created.getTime() + 3600000).toISOString(), type: "payment", status: "onaylandi", message: paymentMethod === "kart" ? "Kart ödemesi alındı (PayTR)" : "Havale geldi, onaylandı", actor: paymentMethod === "kart" ? "paytr" : "admin" });
-    if (["hazirlaniyor", "kargolandi", "teslim-edildi"].includes(status)) events.push({ at: new Date(created.getTime() + 7200000).toISOString(), type: "status", status: "hazirlaniyor", message: null, actor: "admin" });
-    if (["kargolandi", "teslim-edildi"].includes(status)) events.push({ at: new Date(created.getTime() + 86400000).toISOString(), type: "cargo", status: "kargolandi", message: "Yurtiçi Kargo · 1234567890", actor: "admin" });
-    if (status === "teslim-edildi") events.push({ at: new Date(created.getTime() + 2 * 86400000).toISOString(), type: "status", status: "teslim-edildi", message: null, actor: "admin" });
-    if (status === "iptal") events.push({ at: new Date(created.getTime() + 5400000).toISOString(), type: "status", status: "iptal", message: "Müşteri talebiyle iptal", actor: "admin" });
-    const shipped = ["kargolandi", "teslim-edildi"].includes(status);
-    out.push({
-      orderNo,
-      merchantOid: orderNo.replace(/-/g, ""),
-      createdAt: created.toISOString(),
-      updatedAt: events[events.length - 1].at,
-      status,
-      paymentMethod,
-      paymentStatus: paid ? "odendi" : status === "odeme-basarisiz" ? "basarisiz" : "bekliyor",
-      paidAmount: paid ? total : null,
-      totals: { subtotal, shipping, codFee: 0, discount, total },
-      customer: {
-        fullName,
-        email: `${fullName.toLowerCase().replace(/[^a-z]/g, "")}@ornek.com`,
-        phone: `05${String(300000000 + Math.floor(rnd() * 99999999)).slice(0, 9)}`,
-        address: `${pick(["Bağdat Cad.", "Atatürk Bulv.", "Cumhuriyet Mah.", "İnönü Cad."])} No:${1 + Math.floor(rnd() * 120)} ${kurumsal ? "Kafe girişi" : "Daire " + (1 + Math.floor(rnd() * 20))}`,
-        district,
-        city,
-        postalCode: "",
-        note: rnd() > 0.7 ? "Lütfen 14:00'ten önce teslim edin." : "",
-        invoiceType: kurumsal ? "kurumsal" : "bireysel",
-        companyName: kurumsal ? pick(FIRMS) : "",
-        taxOffice: kurumsal ? "Kadıköy" : "",
-        taxNo: kurumsal ? "1234567890" : "",
-      } as ApiOrder["customer"],
-      lines,
-      carrier: shipped ? "yurtici" : null,
-      carrierName: shipped ? "Yurtiçi Kargo" : null,
-      trackingNo: shipped ? "1234567890" : null,
-      trackingUrl: shipped ? "https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code=1234567890" : "",
-      adminNote: "",
-      testMode: true,
-      events,
-    });
-  }
-  return out.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-}
-
-type Overrides = Record<string, Partial<Pick<ApiOrder, "status" | "carrier" | "carrierName" | "trackingNo" | "trackingUrl" | "adminNote" | "events" | "updatedAt" | "paymentStatus" | "paidAmount">>>;
-
-async function allOrders(): Promise<ApiOrder[]> {
-  const base = await sampleOrders();
-  const ov = read<Overrides>(ORDERS_KEY, {});
-  return base.map((o) => (ov[o.orderNo] ? { ...o, ...ov[o.orderNo] } : o));
-}
 
 /* --------------------------- Panel fişleri (demo) --------------------------- */
 
@@ -275,79 +187,11 @@ export const demoAdmin = {
   },
   exportUrl: () => "",
   async health() {
-    return ok({ db: true, db_ok: true, paytr: true, card: true, test_mode: false, push: true });
+    return ok({ db: true, db_ok: true, push: true });
   },
   async login(password: string) {
     await delay();
     return password === DEMO_PASSWORD ? ok({}) : failed("Şifre hatalı (demo şifresi: demo)");
-  },
-  async stats(): Promise<Ok<AdminStats> | Failed> {
-    const orders = await allOrders();
-    const by = new Map<OrderStatus, { n: number; sum: number }>();
-    for (const o of orders) {
-      const e = by.get(o.status) ?? { n: 0, sum: 0 };
-      e.n++;
-      e.sum += o.totals.total;
-      by.set(o.status, e);
-    }
-    const today = new Date().toISOString().slice(0, 10);
-    const agg = (since: string) => {
-      const sel = orders.filter((o) => o.createdAt >= since && o.status !== "iptal" && o.status !== "odeme-basarisiz");
-      return { n: sel.length, sum: sel.reduce((s, o) => s + o.totals.total, 0) };
-    };
-    return ok({ byStatus: [...by].map(([status, v]) => ({ status, ...v })), today: agg(today), month: agg(today.slice(0, 7) + "-01") });
-  },
-  async list(_t: string, params: AdminListParams) {
-    await delay();
-    let orders = await allOrders();
-    if (params.status) orders = orders.filter((o) => o.status === params.status);
-    if (params.q?.trim()) {
-      const q = params.q.trim().toLowerCase();
-      orders = orders.filter((o) => [o.orderNo, o.customer.fullName, o.customer.email, o.customer.phone, o.trackingNo ?? ""].some((v) => v.toLowerCase().includes(q)));
-    }
-    const p = paginate(orders, params.page);
-    return ok({ orders: p.slice, page: p.page, pages: p.pages, total: p.total });
-  },
-  async get(_t: string, orderNo: string) {
-    const o = (await allOrders()).find((x) => x.orderNo === orderNo);
-    return o ? ok({ order: o }) : failed("Sipariş bulunamadı");
-  },
-  async update(_t: string, orderNo: string, patch: AdminPatch) {
-    await delay(150);
-    const o = (await allOrders()).find((x) => x.orderNo === orderNo);
-    if (!o) return failed("Sipariş bulunamadı");
-    const ov = read<Overrides>(ORDERS_KEY, {});
-    const cur = { ...o, ...(ov[orderNo] ?? {}) };
-    const at = new Date().toISOString();
-    const events = [...cur.events];
-    if (patch.status && patch.status !== cur.status) {
-      cur.status = patch.status;
-      if (patch.status === "onaylandi" && cur.paymentStatus !== "odendi") {
-        cur.paymentStatus = "odendi";
-        cur.paidAmount = cur.totals.total;
-      }
-      events.push({ at, type: "status", status: patch.status, message: patch.message ?? null, actor: "admin" });
-    }
-    if (patch.trackingNo !== undefined) {
-      const names: Record<string, string> = { yurtici: "Yurtiçi Kargo", aras: "Aras Kargo", mng: "MNG Kargo", ptt: "PTT Kargo", surat: "Sürat Kargo", hepsijet: "HepsiJET", ups: "UPS", diger: "Diğer" };
-      cur.carrier = patch.carrier ?? "yurtici";
-      cur.carrierName = names[cur.carrier] ?? "Kargo";
-      cur.trackingNo = patch.trackingNo;
-      cur.trackingUrl = patch.trackingUrl || (patch.trackingNo ? `https://www.google.com/search?q=${encodeURIComponent(`${cur.carrierName} ${patch.trackingNo}`)}` : "");
-      if (patch.trackingNo && cur.status !== "kargolandi" && cur.status !== "teslim-edildi") {
-        cur.status = "kargolandi";
-        events.push({ at, type: "cargo", status: "kargolandi", message: `${cur.carrierName} · ${patch.trackingNo}`, actor: "admin" });
-      }
-    }
-    if (patch.adminNote !== undefined) {
-      cur.adminNote = patch.adminNote;
-      events.push({ at, type: "note", status: null, message: "İç not güncellendi", actor: "admin" });
-    }
-    cur.updatedAt = at;
-    cur.events = events;
-    ov[orderNo] = { status: cur.status, carrier: cur.carrier, carrierName: cur.carrierName, trackingNo: cur.trackingNo, trackingUrl: cur.trackingUrl, adminNote: cur.adminNote, events, updatedAt: at, paymentStatus: cur.paymentStatus, paidAmount: cur.paidAmount };
-    write(ORDERS_KEY, ov);
-    return ok({ order: cur });
   },
   async panelList(_t: string, params: AdminListParams) {
     await delay();

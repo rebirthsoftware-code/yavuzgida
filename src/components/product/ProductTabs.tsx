@@ -5,7 +5,7 @@ import { Star } from "lucide-react";
 import type { Product } from "@/lib/types";
 
 export function ProductTabs({ product: p }: { product: Product }) {
-  const tabs = ["Ürün Açıklaması", "Özellikler", `Değerlendirmeler (${p.reviews})`, "Teslimat & İade"];
+  const tabs = ["Ürün Açıklaması", "Özellikler", `Değerlendirmeler (${p.reviews})`, "Sipariş & Teslimat"];
   const [t, setT] = useState(0);
   const dist = [62, 24, 9, 3, 2];
   return (
@@ -66,9 +66,9 @@ export function ProductTabs({ product: p }: { product: Product }) {
         )}
         {t === 3 && (
           <ul className="max-w-3xl space-y-2">
-            <li>Hafta içi 14:00&apos;a kadar verilen siparişler aynı gün kargoya teslim edilir.</li>
-            <li>Teslimat süresi 1–3 iş günüdür; kurumsal müşterilere bölgesel rotalarda araçla teslimat yapılır.</li>
-            <li>Açılmamış ve ambalajı bozulmamış ürünler 14 gün içinde iade edilebilir.</li>
+            <li>Sitede online ödeme alınmaz; siparişler WhatsApp ve telefon üzerinden verilir.</li>
+            <li>Ürünleri sepete ekleyip &ldquo;WhatsApp&apos;tan Sipariş Ver&rdquo; düğmesiyle listeyi bize iletin; teslimat ve ödeme ayrıntılarını birlikte netleştirelim.</li>
+            <li>Kurumsal müşterilere bölgesel rotalarda araçla teslimat yapılır.</li>
           </ul>
         )}
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, PackageSearch, Building2, HelpCircle, Search } from "lucide-react";
+import { Phone, MessageCircle, Building2, HelpCircle, Search } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { SearchBox } from "./SearchBox";
 import { MiniCart } from "./MiniCart";
@@ -22,9 +22,9 @@ export async function Header() {
             <Link href="/kurumsal" className="flex items-center gap-1.5 hover:text-brand-700">
               <Building2 className="size-3.5" /> Kurumsal Satış
             </Link>
-            <Link href="/siparis-takip" className="flex items-center gap-1.5 hover:text-brand-700">
-              <PackageSearch className="size-3.5" /> Sipariş Takip
-            </Link>
+            <ConfigLink kind="whatsapp" className="flex items-center gap-1.5 hover:text-brand-700">
+              <MessageCircle className="size-3.5" /> WhatsApp ile Sipariş
+            </ConfigLink>
             <Link href="/sss" className="flex items-center gap-1.5 hover:text-brand-700">
               <HelpCircle className="size-3.5" /> Yardım & Destek
             </Link>
@@ -48,9 +48,9 @@ export async function Header() {
         </div>
         <SearchBox className="hidden flex-1 md:block lg:max-w-2xl" />
         <div className="ml-auto flex items-center gap-1">
-          <Link href="/siparis-takip" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-ink-900 hover:border-ink-200 hover:bg-paper-50 lg:flex">
-            <PackageSearch className="size-5 text-brand-600" /> Sipariş Takip
-          </Link>
+          <ConfigLink kind="whatsapp" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-ink-900 hover:border-ink-200 hover:bg-paper-50 lg:flex">
+            <MessageCircle className="size-5 text-[#25d366]" /> WhatsApp
+          </ConfigLink>
           <Link href="/kurumsal" className="hidden h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-sm font-semibold text-ink-900 hover:border-ink-200 hover:bg-paper-50 lg:flex">
             <Building2 className="size-5 text-brand-600" /> Kurumsal
           </Link>

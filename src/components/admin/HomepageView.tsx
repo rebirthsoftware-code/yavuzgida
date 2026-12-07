@@ -30,7 +30,8 @@ const STYLES: { v: TileStyle; l: string }[] = [
   { v: "white", l: "Beyaz" },
 ];
 const ICONS: { v: TileIcon; l: string }[] = [
-  { v: "truck", l: "Kargo" },
+  { v: "chat", l: "WhatsApp" },
+  { v: "truck", l: "Teslimat" },
   { v: "percent", l: "İndirim" },
   { v: "boxes", l: "Koli" },
   { v: "building", l: "Kurumsal" },
@@ -84,7 +85,7 @@ function AnnouncementSection({ token, initial }: { token: string; initial: SiteC
             <Input value={v.text} onChange={(e) => setV({ ...v, text: e.target.value })} maxLength={120} />
           </Field>
           <Field label="Bağlantı">
-            <Input value={v.href} onChange={(e) => setV({ ...v, href: e.target.value })} placeholder="/teslimat-ve-kargo" />
+            <Input value={v.href} onChange={(e) => setV({ ...v, href: e.target.value })} placeholder="/sepet" />
           </Field>
         </div>
       </Section>

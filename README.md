@@ -10,10 +10,10 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 
 | Hazır | Sonraki aşama |
 |---|---|
-| **Sipariş sistemi:** siparişler veritabanına yazılır (libSQL/Turso), PayTR kart ödemesi (3D Secure; havale kapalı), yalnızca yerelde demo ödeme modu, `/siparis-takip` üyeliksiz takip, `/yonetim` paneli (durum, kargo takip no, not, anlık bildirim) | Yönetim panelinden fiyat/stok düzenleme (gerçek katalog sonrası) |
+| **Sipariş:** mağazada online ödeme ve kargo yoktur; sepet fiyatlarıyla birlikte hazır WhatsApp mesajı olarak gönderilir (`CartPage`). Anlaşmalı müşteri fişleri veritabanına yazılır (libSQL/Turso), `/yonetim` panelinden takip edilir | Yönetim panelinden fiyat/stok düzenleme (gerçek katalog sonrası) |
 | Referanslar bölümü (ana sayfa + kurumsal), anlaşmalı müşteri paneli (WhatsApp + PDF fiş), özel harman | Gerçek referans logoları |
 | Ana sayfa, kategori / alt kategori, filtreli listeleme (sıralama, sayfalama), ürün sayfası (galeri, satın alma kutusu, sekmeler), sepet sayfası + mini sepet, arama (öneri paneli), kategori menüleri, mobil alt gezinme, üretilen ürün görselleri | Gerçek ürün listesi içe aktarma (Excel/CSV → `src/data/catalog.json`) |
-| Kurumsal, Hakkımızda, İletişim, SSS, Sipariş takip, yasal sayfa iskeletleri, sitemap, robots | Ürün fotoğrafları (jsDelivr CDN, umba ile aynı yöntem) |
+| Kurumsal, Hakkımızda, İletişim, SSS, yasal sayfalar, sitemap, robots | Ürün fotoğrafları (jsDelivr CDN, umba ile aynı yöntem) |
 
 ## Tasarım sistemi
 
@@ -28,14 +28,14 @@ Bu sürüm **ön tasarımdır**: tüm sayfalar ve akışlar görsel olarak hazı
 ## Mağaza, anlaşmalı müşteri paneli ve özel harman
 
 - **Üyelik yok:** sitede giriş/şifre bulunmaz.
-- **Mağaza (`/`):** herkese açık e-ticaret; fiyatlar (KDV dahil), sepet, PayTR ile kartla ödeme.
+- **Mağaza (`/`):** herkese açık katalog; fiyatlar (KDV dahil) ve sepet. Online ödeme ve kargo yoktur: sipariş WhatsApp'tan (sepet → "WhatsApp'tan Sipariş Ver" veya ürün sayfasında "WhatsApp'tan Sipariş") ya da telefonla verilir. Eski ödeme / takip / sözleşme adresleri `next.config.ts` içinde yönlendirilir.
 - **Anlaşmalı Müşteri Paneli (`/panel`):** mağazada hiçbir yerden bağlantı verilmez (başlık, alt menü, ana sayfa); adres anlaşmalı müşterilerle doğrudan paylaşılır, arama motorlarına kapalıdır (`noindex` + `robots.txt`). hâlihazırda çalışılan kafeler için ayrı kabuk (`src/app/panel`, `PanelHeader`). Aynı katalog fiyatsız gösterilir ("Listeye Ekle"); liste mağaza sepetinden bağımsızdır (`panelStore`). `/panel/sepet` sayfasında firma/telefon girilip **Siparişi Onayla** denince "Siparişiniz oluşturuluyor" ekranında gerçek bir **PDF fiş** üretilir (`lib/order-pdf.ts`, jsPDF + gömülü Roboto, Türkçe karakter destekli, ~70 KB) ve sunucu varsa `POST /api/fis` ile kaydedilir (`panel_orders` tablosu; `GET /api/fis/<ref>` PDF'i sunar). Ardından fiş sayfası (`/panel/siparis?ref=YL-…`): **PDF'i WhatsApp ile Gönder** (telefonda paylaşım menüsüyle dosya olarak; desteklenmeyen cihazda PDF indirilir ve WhatsApp mesajı PDF bağlantısıyla açılır), PDF indir, yazdır, yalnızca metin gönder, önceki fişler. Fişler cihazda da saklanır (`lib/panel-order.ts`).
-- **Yönetim paneli (`/yonetim`, `AdminPanel.tsx`):** şifreyle (`ADMIN_PASSWORD`) giriş; iki sekme: **E-Ticaret** (ödemeli siparişler: durum, kargo takip, iç not, geçmiş) ve **Anlaşmalı** (panel fişleri: Yeni → Onaylandı → Hazırlanıyor → Teslim edildi / İptal, iç not, PDF fiş, WhatsApp'tan bilgi ver). Mobilde kart listesi + tam ekran detay çekmecesi. Yeni panel fişi geldiğinde `NOTIFY_WEBHOOK` ve anlık bildirim (web push) tetiklenir. Kendi kabuğu vardır (`src/app/(yonetim)`), mağaza başlığı/alt menüsü görünmez.
+- **Yönetim paneli (`/yonetim`, `AdminPanel.tsx`):** şifreyle (`ADMIN_PASSWORD`) giriş; **Siparişler** bölümünde anlaşmalı müşteri panelinden gelen fişler (Yeni → Onaylandı → Hazırlanıyor → Teslim edildi / İptal, iç not, PDF/WhatsApp). Mağaza siparişleri WhatsApp'tan geldiği için panelde listelenmez.
 - **İçerik yönetimi (Yönetim → Ürünler / Ana Sayfa / Ayarlar):** ürün adı, açıklama, kategori, etiket, görsel URL'si, boy/fiyat/stok (varyant ekle-sil), gizleme, yeni ürün ekleme; CSV içe/dışa aktarma (Excel; noktalı virgül ayraç, her satır bir varyant); duyuru çubuğu, slider slaytları (yerleşik 5 fotoğraf veya kendi URL'niz, `*vurgu*` işaretli başlık), kampanya kutuları, referanslar; iletişim, sosyal medya, kargo eşiği/ücreti, kart ödemesi açık/kapalı, banka/IBAN, firma unvanı, kategori ad/açıklama/gizleme, özel harman notları, yasal metinler. Veri modeli: `lib/content.ts` (tipler, varsayılanlar, `mergeCatalog`), DB erişimi `server/content-store.ts` (`settings.site_config`, `content_products`), önbellek `server/content-cache.ts` (`use cache` + `content` etiketi; yönetim API'si `revalidateTag` ile düşürür). Temel katalog hâlâ `data/catalog.json`; yönetim düzenlemeleri **yama** olarak saklanır, yeni ürünler `u-` ön ekiyle tam kayıt tutulur. Sunucu bileşenleri `lib/catalog.ts` (async) ve `lib/site-config.ts` üzerinden okur; istemci `ConfigProvider` / `useCatalogIndex` ile alır.
 - **Yalnızca panel ürünleri:** `panelOnly: true` ürünler ve kategoriler (`Category.panelOnly`; Yönetim → Kategoriler'de "Yalnızca anlaşmalı müşteri panelinde göster") mağazada menüde, listelerde, aramada, site haritasında ve adreslerde yer almaz; yalnızca `/panel` altında görünür. MyCake pasta ve tatlıları (listedeki 62 üründen firma isteğiyle 20'si çıkarıldı, 42 ürün; "Pasta & Tatlı" kategorisi; çıkarılanlar `scripts/build-catalog.mjs` içinde `MYCAKE_REMOVED`) bu şekilde girilmiştir; fotoğrafları fiyat listesindeki ürün görsellerinden kesilmiştir. Kapsam sunucuda `getCatalog(scope)` / `getCategories(scope)`, istemcide `useCategories()` (kabuğa göre) ve `useCatalogIndex(includePanelOnly)` ile belirlenir.
-- **Yasal metinler:** Mesafeli Satış Sözleşmesi (ön bilgilendirme dâhil), KVKK Aydınlatma Metni, Gizlilik ve Çerez Politikası, İptal ve İade, Teslimat ve Kargo varsayılanları `src/lib/legal-texts.ts` içindedir; Yönetim → Ayarlar → Yasal metinler'den değiştirilir. Metinlerdeki `{firma} {adres} {telefon} {eposta} {site} {satici} {kargoUcreti} {ucretsizKargo} {teslimat} {saat}` alanları sayfada ayarlardaki güncel bilgiyle doldurulur (`fillLegal`). Genel şablonlardır; yayından önce hukuk danışmanına okutulmalıdır.
+- **Yasal metinler:** KVKK Aydınlatma Metni, Gizlilik ve Çerez Politikası ve İptal ve İade varsayılanları `src/lib/legal-texts.ts` içindedir; Yönetim → Ayarlar → Yasal metinler'den düzenlenir. Online ödeme olmadığı için mesafeli satış sözleşmesi, ön bilgilendirme formu ve kargo sayfası kaldırıldı.
 - **Kategoriler ve metinler (Yönetim → Kategoriler / Metinler):** kategori ağacı tamamen panelden yönetilir (ekle, sil, sırala, ad/slug/simge/renk/açıklama, alt kategoriler, gizle) ve `config.categoryTree` olarak saklanır; yoksa `lib/categories.ts` varsayılanı kullanılır (`effectiveCategories`). Sunucu `getCategories()`, istemci `useCategories()` ile okur. Serbest metinler `lib/texts.ts` kayıt defterindedir (`t(config, anahtar)` / `useText`): slogan, SEO başlık/açıklama, footer, ana sayfa bölüm başlıkları, özel harman tanıtımı, panel ana sayfası, Hakkımızda, Kurumsal, İletişim. SSS listesi ve sepet indirimi kademeleri de ayarlardadır.
-- **Demo modu:** `NEXT_PUBLIC_DEMO_ADMIN=1` ile (GitHub Pages derlemesinde açık) yönetim paneli sunucusuz çalışır: şifre `demo`; e-ticaret siparişleri örnek veridir, anlaşmalı fişler aynı tarayıcıda panelden oluşturulan gerçek fişlerdir; durum değişiklikleri tarayıcıda saklanır (`lib/admin-demo.ts`).
+- **Demo modu:** `NEXT_PUBLIC_DEMO_ADMIN=1` ile (GitHub Pages derlemesinde açık) yönetim paneli sunucusuz çalışır: şifre `demo`; anlaşmalı fişler aynı tarayıcıda panelden oluşturulan gerçek fişlerdir; durum değişiklikleri tarayıcıda saklanır (`lib/admin-demo.ts`).
 - Bağlantı ön eki: bileşenler `useCart().base` ("" | "/panel") ile doğru kabuğa bağlanır; `showPrices` panelde false.
 - **Özel harman (`/ozel-harman`):** 11 orijin için %5 adımlı oranlar (toplam %100), kavurma, öğütüm, ambalaj, etiket rengi, marka ve ürün adı; canlı paket önizlemesi ve tat profili; tahmini fiyat; sepete/listeye eklenir ve WhatsApp talebi oluşturur. Orijin fiyatları ve işçilik `BlendBuilder.tsx` içinde yer tutucudur.
 
@@ -54,8 +54,6 @@ Canlı adres **https://www.yavuzgidakarabuk.com** (Vercel; `yavuzgidakarabuk.com
 |---|---|---|
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Sipariş, fiş ve içerik veritabanı (Vercel → Storage → Turso entegrasyonu otomatik ekler) | Sipariş alabilmek için evet |
 | `ADMIN_PASSWORD` | `/yonetim` parolası; en az 10 karakter, tahmin edilemez | Yönetim paneli için evet |
-| `PAYTR_MERCHANT_ID`, `PAYTR_MERCHANT_KEY`, `PAYTR_MERCHANT_SALT` | Kartla ödeme (PayTR). Yokken mağazada ödeme alınamaz; müşteriye "Online ödeme kısa süre içinde açılacak" yazılır ve WhatsApp ile sipariş önerilir. Anahtarları ekledikten sonra Redeploy gerekir (ödeme seçeneği derlemede belirlenir) | Kart için evet |
-| `PAYTR_TEST_MODE` | `1` = test (tahsilat yok). Canlıda tanımlanmazsa `0` kabul edilir | Hayır |
 | `NEXT_PUBLIC_PHONE`, `NEXT_PUBLIC_MERSIS`, `NEXT_PUBLIC_TAX_OFFICE`, `NEXT_PUBLIC_TAX_NO` | İletişim ve firma bilgileri (yönetim panelinden de değiştirilebilir) | Önerilir |
 | `NOTIFY_WEBHOOK`, `WEB_PUSH_PRIVATE_KEY`, `WEB_PUSH_SUBJECT` | Yeni sipariş bildirimi | Hayır |
 
@@ -63,7 +61,7 @@ Yönetim panelinin üstündeki **Kurulum durumu** kutusu eksik ayarı (veritaban
 
 Sunucu işlevleri `vercel.json` ile **Dublin (dub1)** bölgesinde çalışır; Turso veritabanı da aynı bölgede (EU West / Ireland) açılmalıdır ki sorgular hızlı olsun.
 
-PayTR mağaza panelinde **Bildirim URL**: `https://www.yavuzgidakarabuk.com/api/paytr/callback`. Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
+Değişken ekledikten sonra Vercel'de yeniden dağıtım (Redeploy) gerekir. Önizleme (Preview) dağıtımlarına canlı veritabanını bağlamayın.
 
 **Ödeme:** mağazada yalnızca kredi / banka kartı (PayTR) kabul edilir; havale / EFT kapalıdır (sunucu da reddeder). Fiyatlar KDV dahil girilir; ürün sayfasında "KDV dahil" notu görünür (Metinler → `price.vatNote`).
 
@@ -89,7 +87,7 @@ Panelden: Hazırlanıyor → Kargoya verildi (kargo firması + takip no) → Tes
 
 ### API uç noktaları
 
-`POST /api/orders` · `POST /api/fis` · `GET /api/fis/:ref` · `POST /api/paytr/callback` · `POST /api/paytr/demo` · `GET /api/track?no=&phone=` · `POST /api/admin/login` · `GET /api/admin/orders` · `GET|PATCH /api/admin/orders/:no` · `GET /api/admin/stats` · `GET /api/admin/panel-orders` · `GET|PATCH /api/admin/panel-orders/:ref` · `GET|POST /api/admin/products` · `GET|PATCH|DELETE /api/admin/products/:slug` · `GET|PUT /api/admin/config` · `POST /api/admin/import` · `GET /api/admin/export` · `GET /api/catalog-index` · `GET|POST|DELETE|PUT /api/admin/push` · `GET /api/health`
+`POST /api/fis` · `GET /api/fis/:ref` · `POST /api/admin/login` · `GET /api/admin/panel-orders` · `GET|PATCH /api/admin/panel-orders/:ref` · `GET|POST /api/admin/products` · `GET|PATCH|DELETE /api/admin/products/:slug` · `GET|PUT /api/admin/config` · `POST /api/admin/import` · `GET /api/admin/export` · `GET /api/catalog-index` · `GET|POST|DELETE|PUT /api/admin/push` · `GET /api/health`
 
 Yerel test: `mkdir data && DATABASE_URL=file:./data/yavuz.db ADMIN_PASSWORD=<en az 10 karakter> ALLOW_DEMO=1 npm run build && npm start` (`ALLOW_DEMO=1` yalnızca yerelde deneme kart ekranını açar; Vercel üretiminde hiçbir zaman açılmaz).
 

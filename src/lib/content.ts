@@ -32,17 +32,14 @@ export type HeroSlideCfg = {
 };
 
 export type TileStyle = "green" | "orange" | "blue" | "white" | "coal";
-export type TileIcon = "truck" | "percent" | "boxes" | "building" | "store" | "coffee";
+export type TileIcon = "truck" | "percent" | "boxes" | "building" | "store" | "coffee" | "chat";
 export type TileCfg = { id: string; title: string; text: string; href: string; style: TileStyle; icon: TileIcon };
 
 export type ReferenceCfg = { name: string; city: string; type: string; since?: number; logo?: string };
 
-export type LegalKey = "mesafeli" | "onbilgi" | "iade" | "teslimat" | "kvkk" | "gizlilik";
+export type LegalKey = "iade" | "kvkk" | "gizlilik";
 export const legalTitles: Record<LegalKey, string> = {
-  mesafeli: "Mesafeli Satış Sözleşmesi",
-  onbilgi: "Ön Bilgilendirme Formu",
   iade: "İptal ve İade Koşulları",
-  teslimat: "Teslimat ve Kargo",
   kvkk: "KVKK Aydınlatma Metni",
   gizlilik: "Gizlilik ve Çerez Politikası",
 };
@@ -76,12 +73,13 @@ export type DiscountTierCfg = { min: number; amount: number };
 
 export const defaultFaq: FaqItem[] = [
   { q: "Minimum sipariş tutarı var mı?", a: "Bireysel siparişlerde minimum tutar yoktur. Kurumsal fiyat listesi aylık alım hacmine göre düzenlenir." },
-  { q: "Kargo ücreti ne kadar?", a: "2.500 ₺ ve üzeri siparişlerde kargo ücretsizdir; altında 149 ₺ kargo ücreti uygulanır." },
-  { q: "Siparişim ne zaman kargoya verilir?", a: "Hafta içi 14:00'a kadar verilen siparişler aynı gün kargoya teslim edilir; teslimat 1–3 iş günüdür." },
-  { q: "Toplu alımda indirim var mı?", a: "Sepet tutarına göre kademeli indirim uygulanır. Yüksek hacimli ve düzenli alımlar için kurumsal teklif isteyebilirsiniz." },
+  { q: "Nasıl sipariş verebilirim?", a: "Sitede online ödeme alınmaz. Ürünleri sepete ekleyin ve \"WhatsApp'tan Sipariş Ver\" düğmesine basın; sepetiniz ürünler, adetler ve tutarla birlikte hazır mesaj olarak WhatsApp hattımıza gelir. Dilerseniz telefonla da sipariş verebilirsiniz." },
+  { q: "Ödeme ve teslimat nasıl yapılıyor?", a: "Siparişinizi WhatsApp'tan aldıktan sonra ödeme ve teslimat ayrıntılarını sizinle birlikte netleştiriyoruz." },
+  { q: "Fiyatlara KDV dahil mi?", a: "Evet, sitede gösterilen fiyatlar KDV dahildir." },
+  { q: "Toplu alımda indirim var mı?", a: "Yüksek hacimli ve düzenli alımlar için kurumsal teklif isteyebilirsiniz; alım hacminize göre fiyat listesi hazırlıyoruz." },
   { q: "Numune alabilir miyim?", a: "Kurumsal müşterilerimiz numune taleplerini Kurumsal sayfasındaki teklif formundan veya WhatsApp üzerinden iletebilir." },
-  { q: "Kurumsal fatura kesiyor musunuz?", a: "Evet. Ödeme adımında fatura türü olarak \"Kurumsal\" seçip firma unvanı, vergi dairesi ve vergi numaranızı girebilirsiniz." },
-  { q: "İade koşulları nedir?", a: "Açılmamış ve ambalajı bozulmamış ürünler 14 gün içinde iade edilebilir." },
+  { q: "Kurumsal fatura kesiyor musunuz?", a: "Evet. Siparişinizi verirken firma unvanı, vergi dairesi ve vergi numaranızı WhatsApp'tan iletmeniz yeterli." },
+  { q: "İade koşulları nedir?", a: "Açılmamış ve ambalajı bozulmamış ürünlerde iade ve değişim için bize ulaşın; ayrıntılar İptal ve İade sayfasındadır." },
 ];
 
 const baseDiscount: DiscountTierCfg[] = [
@@ -107,15 +105,15 @@ export const defaultHero: HeroSlideCfg[] = [
 ];
 
 export const defaultTiles: TileCfg[] = [
-  { id: "kargo", title: "2.500 ₺ üzeri kargo bedava", text: "Türkiye geneli gönderim", href: "/teslimat-ve-kargo", style: "white", icon: "truck" },
-  { id: "indirim", title: "Sepette kademeli indirim", text: "2.000 ₺ üzeri alışverişlerde", href: "/urunler", style: "white", icon: "percent" },
+  { id: "whatsapp", title: "WhatsApp ile sipariş", text: "Sepetinizi tek tıkla gönderin", href: "/sepet", style: "white", icon: "chat" },
+  { id: "fiyat", title: "Fiyatlar KDV dahil", text: "Tüm ürünlerde güncel fiyat", href: "/urunler", style: "white", icon: "percent" },
   { id: "harman", title: "Özel harman", text: "Kendi markanızla espresso", href: "/ozel-harman", style: "white", icon: "coffee" },
   { id: "kurumsal", title: "Kurumsal satış", text: "İşletmenize özel fiyat listesi", href: "/kurumsal", style: "white", icon: "building" },
 ];
 
 
 export const defaultConfig: SiteConfig = {
-  announcement: { enabled: true, text: "2.500 ₺ üzeri kargo bedava · 14:00'a kadar verilen siparişler aynı gün kargoda", href: "/teslimat-ve-kargo" },
+  announcement: { enabled: true, text: "Siparişleriniz için WhatsApp: 0543 483 79 10", href: "/sepet" },
   contact: { phone: site.contact.phone, whatsapp: site.contact.whatsapp, email: site.contact.email, address: site.contact.address, workingHours: site.contact.workingHours },
   social: { instagram: site.social.instagram, facebook: site.social.facebook },
   commerce: { freeShippingThreshold: site.commerce.freeShippingThreshold, shippingFee: site.commerce.shippingFee, deliveryEstimate: site.commerce.deliveryEstimate, cutoffHour: 14, cardPayments: site.commerce.cardPaymentsEnabled },
@@ -168,6 +166,16 @@ function cleanTiers(tiers: unknown[]): SiteConfig["discountTiers"] {
   return out.sort((a, b) => a.min - b.min);
 }
 
+/** Online ödeme ve kargo dönemine ait kayıtlı yasal metinler (PayTR, kargo süreçleri) güncel varsayılanla değiştirilir; kaldırılan sayfaların metinleri düşer. */
+function cleanLegalTexts(texts: Record<string, string>): Record<LegalKey, string> {
+  const out = {} as Record<LegalKey, string>;
+  for (const k of Object.keys(legalTitles) as LegalKey[]) {
+    const v = texts[k] ?? defaultConfig.legal.texts[k];
+    out[k] = /PayTR|kargoya veril|anlaşmalı kargo firma/i.test(v) ? defaultConfig.legal.texts[k] : v;
+  }
+  return out;
+}
+
 /** Kayıtlı (kısmi) yapılandırmayı varsayılanların üstüne bindirir; eksik alanlar varsayılandan tamamlanır. */
 export function mergeConfig(saved: unknown): SiteConfig {
   const s = (saved && typeof saved === "object" ? saved : {}) as Partial<Record<keyof SiteConfig, unknown>>;
@@ -177,22 +185,27 @@ export function mergeConfig(saved: unknown): SiteConfig {
   const contact = obj(defaultConfig.contact, s.contact);
   // Eski örnek WhatsApp numarası kayıtlı kaldıysa güncel numaraya çevrilir
   if (contact.whatsapp.replace(/\D/g, "") === "905382120317") contact.whatsapp = defaultConfig.contact.whatsapp;
+  // Online ödeme / kargo kaldırıldı: eski varsayılan kargo metinleri kayıtlı kaldıysa güncel varsayılanlarla değişir
+  const announcement = obj(defaultConfig.announcement, s.announcement);
+  if (/kargo/i.test(announcement.text) || announcement.href === "/teslimat-ve-kargo") Object.assign(announcement, defaultConfig.announcement, { enabled: announcement.enabled });
+  const tiles = arr(defaultConfig.tiles, s.tiles).map((tile) => (tile.id === "kargo" && /kargo/i.test(tile.title) ? defaultTiles[0] : tile.id === "indirim" && /indirim/i.test(tile.title) ? defaultTiles[1] : tile));
+  const faq = arr(defaultConfig.faq, s.faq).filter((f) => !/kargo/i.test(f.q));
   return {
-    announcement: obj(defaultConfig.announcement, s.announcement),
+    announcement,
     contact,
     social: obj(defaultConfig.social, s.social),
     commerce: cleanCommerce(obj(defaultConfig.commerce, s.commerce)),
     bank: obj(defaultConfig.bank, s.bank),
-    legal: { ...legal, texts: obj(defaultConfig.legal.texts, (s.legal as { texts?: unknown } | undefined)?.texts) },
+    legal: { ...legal, texts: cleanLegalTexts(obj(defaultConfig.legal.texts, (s.legal as { texts?: unknown } | undefined)?.texts)) },
     hero: arr(defaultConfig.hero, s.hero),
-    tiles: arr(defaultConfig.tiles, s.tiles),
+    tiles,
     references: arr(defaultConfig.references, s.references),
     referenceStats: arr(defaultConfig.referenceStats, s.referenceStats),
     blend: obj(defaultConfig.blend, s.blend),
     categories: obj(defaultConfig.categories, s.categories),
     categoryTree: Array.isArray(s.categoryTree) ? (s.categoryTree as Category[]) : undefined,
     texts: obj(defaultConfig.texts, s.texts),
-    faq: arr(defaultConfig.faq, s.faq),
+    faq,
     discountTiers: cleanTiers(arr(defaultConfig.discountTiers, s.discountTiers)),
   };
 }

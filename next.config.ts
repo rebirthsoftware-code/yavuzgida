@@ -33,12 +33,12 @@ const formOrigin = (() => {
 })();
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://www.paytr.com`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https:${imageOrigin}`,
   "font-src 'self' data:",
   `connect-src 'self' https://cdn.jsdelivr.net https://api.web3forms.com https://formspree.io${formOrigin}${dev ? " ws: http://localhost:*" : ""}`,
-  "frame-src 'self' blob: https://www.paytr.com",
+  "frame-src 'self' blob:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
@@ -77,11 +77,22 @@ const nextConfig: NextConfig = {
         async headers() {
           return [
             { source: "/:path*", headers: securityHeaders },
-            // Yönetim, müşteri paneli, ödeme ve API arama motorlarında görünmez
+            // Yönetim, müşteri paneli ve API arama motorlarında görünmez
             { source: "/yonetim/:path*", headers: noIndex },
             { source: "/panel/:path*", headers: noIndex },
-            { source: "/odeme/:path*", headers: noIndex },
             { source: "/api/:path*", headers: noIndex },
+          ];
+        },
+        // Online ödeme ve kargo kaldırıldı: eski adresler ilgili sayfaya yönlenir (arama motoru ve eski bağlantılar için)
+        async redirects() {
+          return [
+            { source: "/odeme/:path*", destination: "/sepet", permanent: true },
+            { source: "/odeme", destination: "/sepet", permanent: true },
+            { source: "/siparis-alindi", destination: "/sepet", permanent: true },
+            { source: "/siparis-takip", destination: "/iletisim", permanent: true },
+            { source: "/teslimat-ve-kargo", destination: "/sss", permanent: true },
+            { source: "/mesafeli-satis-sozlesmesi", destination: "/iptal-ve-iade", permanent: true },
+            { source: "/on-bilgilendirme-formu", destination: "/iptal-ve-iade", permanent: true },
           ];
         },
       }),

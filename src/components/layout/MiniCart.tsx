@@ -79,8 +79,8 @@ export function MiniCart() {
             <ButtonLink href="/sepet" variant="outline" size="sm" onClick={() => setOpen(false)}>
               {showPrices ? "Sepete Git" : "Listeye Git"}
             </ButtonLink>
-            <ButtonLink href={showPrices ? "/odeme" : "/sepet"} size="sm" onClick={() => setOpen(false)}>
-              {showPrices ? "Siparişi Tamamla" : "WhatsApp'tan Gönder"}
+            <ButtonLink href="/sepet" size="sm" onClick={() => setOpen(false)}>
+              {showPrices ? "Sipariş Ver" : "WhatsApp'tan Gönder"}
             </ButtonLink>
           </div>
         </div>

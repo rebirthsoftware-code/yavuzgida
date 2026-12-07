@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, ShoppingCart, Check, Truck, MessageCircle } from "lucide-react";
+import { Heart, ShoppingCart, Check, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import type { ProductIndex } from "@/lib/types";
 import { useCart } from "@/components/cart/CartProvider";
@@ -14,7 +14,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 
 /** Pazar yeri ürün kartı: görsel, rozetler, marka + ad, puan, fiyat, sepete ekle. */
 export function ProductCard({ p, priority, compact }: { p: ProductIndex; priority?: boolean; compact?: boolean }) {
-  const { commerce, contact } = useSiteConfig();
+  const { contact } = useSiteConfig();
   const { add, qtyOf, showPrices, base } = useCart();
   const v = p.variants.find((x) => x.inStock) ?? p.variants[0];
   const inCart = qtyOf(p.slug, v.id);
@@ -22,7 +22,6 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
   const [flash, setFlash] = useState(false);
   const pct = v.oldPrice ? Math.round((1 - v.price / v.oldPrice) * 100) : 0;
   const ask = showPrices && priceOnRequest(v.price);
-  const freeShip = !ask && v.price >= commerce.freeShippingThreshold;
   const soldLabel = p.sold >= 1000 ? `${(p.sold / 1000).toFixed(1).replace(".0", "")}B+` : `${p.sold}`;
 
   const addToCart = () => {
@@ -63,11 +62,6 @@ export function ProductCard({ p, priority, compact }: { p: ProductIndex; priorit
           </div>
         )}
         <div className="mt-2 flex flex-wrap items-center gap-1 text-[0.65rem] font-semibold">
-          {showPrices && freeShip && (
-            <span className="inline-flex items-center gap-1 rounded bg-green-100 px-1.5 py-0.5 text-green-600">
-              <Truck className="size-3" /> Kargo Bedava
-            </span>
-          )}
           {p.sold > 0 && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-brand-800">{soldLabel} satıldı</span>}
           {v.caseQty && <span className="rounded-full bg-paper-100 px-2 py-0.5 font-medium text-ink-500">Koli: {v.caseQty} adet</span>}
         </div>

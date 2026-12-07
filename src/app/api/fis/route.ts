@@ -1,7 +1,7 @@
 import { db, dbConfigured } from "@/server/db";
 import { fail, guard, json, limited, readJson } from "@/server/http";
 import { site } from "@/lib/site";
-import { notify } from "@/server/orders";
+import { notify } from "@/server/notify";
 import { sendPushToAdmins } from "@/server/push";
 
 /** Fiş numarası: YL-yymmdd-XXXXXX (son ek en az 6 rastgele karakter; tahmin edilemez olmalı) */

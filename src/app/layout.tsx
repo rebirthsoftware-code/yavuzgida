@@ -6,7 +6,6 @@ import { PackSprite } from "@/components/product/PackSprite";
 import { ConfigProvider } from "@/components/config/ConfigProvider";
 import { getSiteConfig } from "@/lib/site-config";
 import { t } from "@/lib/content";
-import { cardPaymentsAvailable } from "@/server/paytr";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
 /** Başlık yazısı (serif): logo ile uyumlu, Türkçe karakter destekli */
@@ -36,9 +35,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const stored = await getSiteConfig();
-  // Kart seçeneği yalnızca sunucuda ödeme altyapısı (PayTR) hazırsa gösterilir
-  const config = { ...stored, commerce: { ...stored.commerce, cardPayments: stored.commerce.cardPayments && cardPaymentsAvailable() } };
+  const config = await getSiteConfig();
   return (
     <html lang="tr" className={`${inter.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">

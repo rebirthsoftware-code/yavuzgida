@@ -22,7 +22,7 @@ const catSlugs = catSrc
   .map((block) => /slug: "([^"]+)"/.exec(block)[1]);
 const subSlugs = [...catSrc.matchAll(/\{ slug: "([^"]+)", name: "[^"]+" \}/g)].map((m) => m[1]);
 
-const statics = ["", "/urunler", "/ozel-harman", "/kurumsal", "/hakkimizda", "/iletisim", "/sss", "/siparis-takip", "/teslimat-ve-kargo", "/iptal-ve-iade", "/mesafeli-satis-sozlesmesi", "/on-bilgilendirme-formu", "/kvkk", "/gizlilik-politikasi"];
+const statics = ["", "/urunler", "/ozel-harman", "/kurumsal", "/hakkimizda", "/iletisim", "/sss", "/iptal-ve-iade", "/kvkk", "/gizlilik-politikasi"];
 const urls = [
   ...statics.map((p) => ({ loc: `${base}${p}`, pri: p === "" ? "1.0" : "0.7" })),
   ...catSlugs.map((c) => ({ loc: `${base}/kategori/${c}`, pri: "0.8" })),
@@ -33,5 +33,5 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   .map((u) => `  <url><loc>${u.loc}</loc>${u.mod ? `<lastmod>${u.mod}</lastmod>` : ""}<changefreq>weekly</changefreq><priority>${u.pri}</priority></url>`)
   .join("\n")}\n</urlset>\n`;
 writeFileSync(join(root, "public/sitemap.xml"), xml);
-writeFileSync(join(root, "public/robots.txt"), demo ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /odeme\nDisallow: /sepet\nDisallow: /panel\nDisallow: /yonetim\nDisallow: /api\n\nSitemap: ${base}/sitemap.xml\n`);
+writeFileSync(join(root, "public/robots.txt"), demo ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /sepet\nDisallow: /panel\nDisallow: /yonetim\nDisallow: /api\n\nSitemap: ${base}/sitemap.xml\n`);
 console.log(`sitemap: ${urls.length} adres`);
