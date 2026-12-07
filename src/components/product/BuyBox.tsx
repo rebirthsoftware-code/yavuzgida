@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Minus, Plus, ShoppingCart, Check, Building2, MessageCircle, Phone } from "lucide-react";
 import { priceOnRequest } from "@/lib/index-of";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -33,8 +34,8 @@ export function BuyBox({ product }: { product: Product }) {
   const pct = v.oldPrice ? Math.round((1 - v.price / v.oldPrice) * 100) : 0;
   const ask = showPrices && priceOnRequest(v.price);
   const askHref = whatsappLink(`Merhaba, ${product.brand} ${product.name} ${v.label} için fiyat almak istiyorum.`, contact.whatsapp);
-  // Mağazada online ödeme yok: sipariş WhatsApp'tan verilir (ürün, ambalaj, adet ve tutar hazır mesaj olarak gider)
-  const orderHref = whatsappLink(`Merhaba Yavuz Gıda, sipariş vermek istiyorum:\n${product.brand} ${product.name} · ${v.label} × ${qty} — ${formatPrice(v.price * qty)}\nStok kodu: ${v.sku}`, contact.whatsapp);
+  // Mağazada online ödeme yok: ürün sepete eklenir, sepette müşteri bilgileri alınıp sipariş WhatsApp'tan gönderilir
+  const router = useRouter();
 
   const addNow = () => {
     add(toCartItem(product, v, qty));
@@ -111,9 +112,17 @@ export function BuyBox({ product }: { product: Product }) {
           {done ? (showPrices ? "Sepete Eklendi" : "Listeye Eklendi") : v.inStock ? (showPrices ? "Sepete Ekle" : "Listeye Ekle") : "Tükendi"}
         </button>
         {showPrices && (
-          <a href={v.inStock ? orderHref : undefined} target="_blank" rel="noopener" aria-disabled={!v.inStock} className={`inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-base font-bold text-white ${v.inStock ? "bg-[#25d366] hover:bg-[#1ebe5b]" : "pointer-events-none bg-ink-300"}`}>
-            <MessageCircle className="size-5" /> WhatsApp&apos;tan Sipariş
-          </a>
+          <button
+            type="button"
+            onClick={() => {
+              add(toCartItem(product, v, qty));
+              router.push("/sepet");
+            }}
+            disabled={!v.inStock}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#25d366] px-5 text-base font-bold text-white hover:bg-[#1ebe5b] disabled:bg-ink-300"
+          >
+            <MessageCircle className="size-5" /> Hemen Sipariş Ver
+          </button>
         )}
       </div>
 

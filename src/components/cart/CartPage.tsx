@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Minus, Plus, Trash2, ShoppingCart, ArrowRight, MessageCircle, Copy, Check, Phone } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatPrice } from "@/lib/format";
@@ -14,17 +14,55 @@ import { t } from "@/lib/content";
 
 /**
  * Mağaza sepeti. Sitede online ödeme yoktur: sepet, fiyatlarıyla birlikte hazır bir WhatsApp mesajına
- * dönüştürülür ve sipariş Yavuz Gıda'nın WhatsApp hattına iletilir. Hiçbir bilgi zorunlu değildir.
+ * dönüştürülür ve sipariş Yavuz Gıda'nın WhatsApp hattına iletilir. Ad soyad, telefon, il/ilçe ve adres zorunludur;
+ * bilgiler sonraki siparişler için yalnızca bu cihazda hatırlanır.
  */
+const INFO_KEY = "yavuz-shop-customer";
+const noopSubscribe = () => () => {};
+const readSaved = () => {
+  try {
+    return localStorage.getItem(INFO_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
+const EMPTY: OrderForm = { firm: "", name: "", phone: "", note: "", city: "", address: "" };
+const phoneDigits = (p: string) => p.replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "");
+
 export function CartPage() {
   const config = useSiteConfig();
   const { contact } = config;
   const vatNote = t(config, "price.vatNote");
   const { items, subtotal, count, setQty, remove, clear, ready } = useCart();
-  const [form, setForm] = useState<OrderForm>({ firm: "", name: "", phone: "", note: "" });
+  const savedRaw = useSyncExternalStore(noopSubscribe, readSaved, () => "");
+  const [draft, setDraft] = useState<OrderForm | null>(null);
+  const [tried, setTried] = useState(false);
   const [copied, setCopied] = useState(false);
-  const message = buildOrderMessage(items, { ...form, firm: form.firm.trim(), note: form.note.trim() }, true);
+  // Kullanıcı yazmaya başlayana kadar cihazda kayıtlı bilgiler gösterilir (not hariç)
+  let saved: OrderForm = EMPTY;
+  try {
+    if (savedRaw) saved = { ...EMPTY, ...(JSON.parse(savedRaw) as Partial<OrderForm>), note: "" };
+  } catch {}
+  const form = draft ?? saved;
+  const setForm = (next: OrderForm) => setDraft(next);
+  const clean: OrderForm = { name: form.name.trim(), phone: form.phone.trim(), firm: form.firm.trim(), city: (form.city ?? "").trim(), address: (form.address ?? "").trim(), note: form.note.trim() };
+  const errors = {
+    name: clean.name.length < 3 ? "Ad soyad girin" : "",
+    phone: !/^5\d{9}$/.test(phoneDigits(clean.phone)) ? "Geçerli bir cep telefonu girin (05xx xxx xx xx)" : "",
+    city: clean.city!.length < 2 ? "İl / ilçe girin" : "",
+    address: clean.address!.length < 8 ? "Teslimat adresini girin" : "",
+  };
+  const formOk = !Object.values(errors).some(Boolean);
+  const message = buildOrderMessage(items, clean, true);
   const waHref = whatsappLink(message, contact.whatsapp);
+  const remember = () => {
+    try {
+      const { note: _n, ...rest } = clean;
+      void _n;
+      localStorage.setItem(INFO_KEY, JSON.stringify(rest));
+    } catch {}
+  };
+  const err = (k: keyof typeof errors) => (tried && errors[k] ? <span className="mt-1 block text-xs font-medium text-red-600">{errors[k]}</span> : null);
 
   const copy = async () => {
     try {
@@ -125,19 +163,55 @@ export function CartPage() {
             </div>
           </dl>
 
-          <div className="mt-4 space-y-3">
-            <Field label="Adınız / firma adınız (isteğe bağlı)">
+          <h3 className="mt-5 border-t border-ink-100 pt-4 text-sm font-bold text-ink-900">Sipariş bilgileriniz</h3>
+          <div className="mt-3 space-y-3">
+            <Field label="Ad soyad *">
+              <input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" aria-invalid={tried && !!errors.name} />
+              {err("name")}
+            </Field>
+            <Field label="Cep telefonu *">
+              <input className={inputCls} type="tel" inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" placeholder="05xx xxx xx xx" aria-invalid={tried && !!errors.phone} />
+              {err("phone")}
+            </Field>
+            <Field label="Firma / işletme adı (isteğe bağlı)">
               <input className={inputCls} value={form.firm} onChange={(e) => setForm({ ...form, firm: e.target.value })} autoComplete="organization" placeholder="Örn. Nova Coffee" />
             </Field>
+            <Field label="İl / ilçe *">
+              <input className={inputCls} value={form.city ?? ""} onChange={(e) => setForm({ ...form, city: e.target.value })} autoComplete="address-level2" placeholder="Örn. Karabük / Merkez" aria-invalid={tried && !!errors.city} />
+              {err("city")}
+            </Field>
+            <Field label="Teslimat adresi *">
+              <textarea className={`${inputCls} h-20 py-2`} value={form.address ?? ""} onChange={(e) => setForm({ ...form, address: e.target.value })} autoComplete="street-address" placeholder="Mahalle, sokak, bina no, daire" aria-invalid={tried && !!errors.address} />
+              {err("address")}
+            </Field>
             <Field label="Not (isteğe bağlı)">
-              <textarea className={`${inputCls} h-20 py-2`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Teslimat günü, adres, özel istek…" />
+              <textarea className={`${inputCls} h-16 py-2`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Teslimat günü, fatura bilgisi, özel istek…" />
             </Field>
           </div>
 
-          <a href={waHref} target="_blank" rel="noopener" className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#25d366] text-base font-bold text-white transition hover:bg-[#1ebe5b]">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            onClick={(e) => {
+              if (!formOk) {
+                e.preventDefault();
+                setTried(true);
+                return;
+              }
+              remember();
+            }}
+            className={`mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg text-base font-bold text-white transition ${formOk ? "bg-[#25d366] hover:bg-[#1ebe5b]" : "bg-[#25d366]/60"}`}
+          >
             <MessageCircle className="size-5" /> WhatsApp&apos;tan Sipariş Ver
           </a>
-          <button onClick={copy} className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-ink-200 text-sm font-semibold text-ink-700 hover:bg-paper-100">
+          {tried && !formOk && <p className="mt-2 text-center text-xs font-medium text-red-600">Lütfen * işaretli alanları doldurun.</p>}
+          <button
+            onClick={() => {
+              if (!formOk) return setTried(true);
+              void copy();
+            }}
+            className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-ink-200 text-sm font-semibold text-ink-700 hover:bg-paper-100">
             {copied ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />} {copied ? "Kopyalandı" : "Siparişi metin olarak kopyala"}
           </button>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-ink-500">

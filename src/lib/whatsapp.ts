@@ -2,15 +2,23 @@ import type { CartItem } from "./cart";
 import { site } from "./site";
 import { formatPrice } from "./format";
 
-export type OrderForm = { firm: string; name: string; phone: string; note: string };
+export type OrderForm = { firm: string; name: string; phone: string; note: string; city?: string; address?: string };
 
 /** Sepeti WhatsApp mesajına çevirir (anlaşmalı müşteri paneli: fiyatsız; mağaza: fiyatlı). */
 export function buildOrderMessage(items: CartItem[], form: OrderForm, withPrices: boolean): string {
   const lines: string[] = [];
   lines.push(withPrices ? "*Yavuz Gıda — Sipariş*" : "*Yavuz Gıda — Sipariş Listesi*");
-  if (form.firm) lines.push(`${withPrices ? "Ad / Firma" : "Firma"}: ${form.firm}`);
-  if (form.name) lines.push(`Yetkili: ${form.name}`);
-  if (form.phone) lines.push(`Telefon: ${form.phone}`);
+  if (withPrices) {
+    if (form.name) lines.push(`Ad Soyad: ${form.name}`);
+    if (form.phone) lines.push(`Telefon: ${form.phone}`);
+    if (form.firm) lines.push(`Firma: ${form.firm}`);
+    if (form.city) lines.push(`İl / İlçe: ${form.city}`);
+    if (form.address) lines.push(`Adres: ${form.address}`);
+  } else {
+    if (form.firm) lines.push(`Firma: ${form.firm}`);
+    if (form.name) lines.push(`Yetkili: ${form.name}`);
+    if (form.phone) lines.push(`Telefon: ${form.phone}`);
+  }
   lines.push("");
   items.forEach((it, i) => {
     const price = withPrices ? ` — ${formatPrice(it.price * it.qty)}` : "";
