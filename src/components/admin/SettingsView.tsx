@@ -67,7 +67,7 @@ function ContactSection({ token, initial }: { token: string; initial: SiteConfig
           <Field label="Telefon">
             <Input value={c.phone} onChange={(e) => setC({ ...c, phone: e.target.value })} placeholder="0212 000 00 00" />
           </Field>
-          <Field label="WhatsApp numarası" hint="Ülke koduyla, boşluksuz: 905382120317. Birden fazla hat için virgülle ayırın.">
+          <Field label="WhatsApp numarası" hint="Ülke koduyla, boşluksuz: 905434837910. Birden fazla hat için virgülle ayırın.">
             <Input value={c.whatsapp} onChange={(e) => setC({ ...c, whatsapp: e.target.value })} />
           </Field>
           <Field label="E-posta">

@@ -174,9 +174,12 @@ export function mergeConfig(saved: unknown): SiteConfig {
   const obj = <T extends object>(d: T, v: unknown): T => (v && typeof v === "object" && !Array.isArray(v) ? { ...d, ...(v as Partial<T>) } : d);
   const arr = <T,>(d: T[], v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : d);
   const legal = obj(defaultConfig.legal, s.legal);
+  const contact = obj(defaultConfig.contact, s.contact);
+  // Eski örnek WhatsApp numarası kayıtlı kaldıysa güncel numaraya çevrilir
+  if (contact.whatsapp.replace(/\D/g, "") === "905382120317") contact.whatsapp = defaultConfig.contact.whatsapp;
   return {
     announcement: obj(defaultConfig.announcement, s.announcement),
-    contact: obj(defaultConfig.contact, s.contact),
+    contact,
     social: obj(defaultConfig.social, s.social),
     commerce: cleanCommerce(obj(defaultConfig.commerce, s.commerce)),
     bank: obj(defaultConfig.bank, s.bank),
