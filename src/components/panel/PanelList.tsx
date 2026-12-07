@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { Minus, Plus, Trash2, ClipboardList, ArrowRight, MessageCircle, Copy, Check, Loader2 } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
@@ -11,14 +11,33 @@ import { Field, inputCls } from "@/components/ui/PageShell";
 import { buildOrderMessage, type OrderForm } from "@/lib/whatsapp";
 import { savePanelOrder, newPanelRef } from "@/lib/panel-order";
 
+const FIRM_KEY = "yavuz-panel-firm";
+const noopSubscribe = () => () => {};
+const readSavedFirm = () => {
+  try {
+    return localStorage.getItem(FIRM_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
+
 /** Anlaşmalı müşteri sipariş listesi: fiyatsız, onayda WhatsApp + PDF'e dönüşen sipariş fişi. */
 export function PanelList() {
   const { items, count, setQty, remove, clear, ready } = useCart();
   const router = useRouter();
-  const [form, setForm] = useState<OrderForm>({ firm: "", name: "", phone: "", note: "" });
+  // Yalnızca firma adı istenir; bir sonraki siparişte hazır gelsin diye cihazda hatırlanır
+  // Yalnızca firma adı istenir; cihazda hatırlanır, bir sonraki siparişte hazır gelir
+  const savedFirm = useSyncExternalStore(noopSubscribe, readSavedFirm, () => "");
+  const [draft, setDraft] = useState<OrderForm>({ firm: "", name: "", phone: "", note: "" });
+  const [firmTouched, setFirmTouched] = useState(false);
+  const form: OrderForm = { ...draft, firm: firmTouched ? draft.firm : draft.firm || savedFirm };
+  const setForm = (next: OrderForm) => {
+    if (next.firm !== form.firm) setFirmTouched(true);
+    setDraft(next);
+  };
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
-  const formOk = form.firm.trim().length > 1 && form.phone.replace(/\D/g, "").length >= 10;
+  const formOk = form.firm.trim().length > 1;
   const message = buildOrderMessage(items, form, false);
 
   const copy = async () => {
@@ -33,7 +52,10 @@ export function PanelList() {
     if (!formOk || busy) return;
     setBusy(true);
     const ref = newPanelRef();
-    savePanelOrder({ ref, createdAt: new Date().toISOString(), form, items });
+    try {
+      localStorage.setItem(FIRM_KEY, form.firm.trim());
+    } catch {}
+    savePanelOrder({ ref, createdAt: new Date().toISOString(), form: { ...form, firm: form.firm.trim() }, items });
     clear();
     router.push(`/panel/siparis?ref=${encodeURIComponent(ref)}`);
   };
@@ -105,12 +127,6 @@ export function PanelList() {
           <Field label="Firma / Kafe adı">
             <input className={inputCls} value={form.firm} onChange={(e) => setForm({ ...form, firm: e.target.value })} placeholder="Örn. Nova Coffee Kadıköy" />
           </Field>
-          <Field label="Yetkili">
-            <input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          </Field>
-          <Field label="Telefon">
-            <input className={inputCls} inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="05xx xxx xx xx" />
-          </Field>
           <Field label="Not (opsiyonel)">
             <textarea className={`${inputCls} h-20 py-2`} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Teslimat günü, özel istek…" />
           </Field>
@@ -119,7 +135,7 @@ export function PanelList() {
           {busy ? <Loader2 className="size-5 animate-spin" /> : <ClipboardList className="size-5" />}
           {busy ? "Oluşturuluyor…" : "Siparişi Onayla"}
         </button>
-        {!formOk && <p className="mt-2 text-center text-[0.7rem] text-ink-400">Firma adı ve telefon zorunludur.</p>}
+        {!formOk && <p className="mt-2 text-center text-[0.7rem] text-ink-400">Firma adınızı yazın.</p>}
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <button onClick={copy} className="flex h-9 items-center justify-center gap-1.5 rounded-lg border border-ink-200 font-semibold text-ink-700 hover:bg-paper-100">
             {copied ? <Check className="size-3.5 text-green-600" /> : <Copy className="size-3.5" />} {copied ? "Kopyalandı" : "Metni kopyala"}

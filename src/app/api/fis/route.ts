@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (!/^[A-Za-z0-9+/]+={0,2}$/.test(pdf) || !Buffer.from(pdf.slice(0, 12), "base64").toString("latin1").startsWith("%PDF-")) return fail("Geçersiz PDF");
     const firm = str(body.form?.firm, 120);
     const phone = str(body.form?.phone, 20);
-    if (firm.length < 2 || phone.replace(/\D/g, "").length < 10) return fail("Firma adı ve telefon gerekli");
+    if (firm.length < 2) return fail("Firma adı gerekli");
     const items = (body.items as Record<string, unknown>[]).map((it) => ({ slug: str(it?.slug, 120), variantId: str(it?.variantId, 60), name: str(it?.name, 160), brand: str(it?.brand, 80), variantLabel: str(it?.variantLabel, 80), sku: str(it?.sku, 60), qty: Math.min(9999, Math.max(1, Math.floor(Number(it?.qty)) || 1)), custom: str(it?.custom, 400) || undefined }));
     const createdAt = typeof body.createdAt === "string" && !Number.isNaN(Date.parse(body.createdAt)) ? new Date(body.createdAt).toISOString() : new Date().toISOString();
 
@@ -44,8 +44,8 @@ export async function POST(req: Request) {
     const url = `${site.url}/api/fis/${ref}`;
     if (!ins.rowsAffected) {
       // Aynı fiş yeniden gönderildiyse (ağ tekrarı) aynı bağlantı döner; içerik değiştirilmez.
-      const cur = await c.execute({ sql: "SELECT phone FROM panel_orders WHERE ref = ?1", args: [ref] });
-      const same = String(cur.rows[0]?.phone ?? "").replace(/\D/g, "").slice(-10) === phone.replace(/\D/g, "").slice(-10);
+      const cur = await c.execute({ sql: "SELECT firm FROM panel_orders WHERE ref = ?1", args: [ref] });
+      const same = String(cur.rows[0]?.firm ?? "").toLocaleLowerCase("tr-TR") === firm.toLocaleLowerCase("tr-TR");
       return same ? json({ status: "success", url }) : fail("Bu fiş numarası kullanılıyor; lütfen listeyi yeniden onaylayın.", 409);
     }
     const qty = items.reduce((s, it) => s + it.qty, 0);

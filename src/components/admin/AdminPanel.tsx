@@ -597,7 +597,7 @@ function PanelList({ data, onSelect }: { data: { orders: PanelApiOrder[] } | nul
                   <p className="font-semibold">{o.firm}</p>
                   <p className="text-xs text-ink-500">{o.name || "—"}</p>
                 </td>
-                <td className="hidden px-4 py-3 text-xs lg:table-cell">{o.phone}</td>
+                <td className="hidden px-4 py-3 text-xs lg:table-cell">{o.phone || "—"}</td>
                 <td className="px-4 py-3 text-right font-semibold">
                   {o.items.length} / {o.totalQty}
                 </td>
@@ -919,16 +919,16 @@ function PanelDrawer({ token, orderRef, onClose, onChanged }: { token: string; o
             <Card title="Firma" icon={<Store className="h-3.5 w-3.5" />} className="text-sm">
               <p className="mt-2 font-bold">{order.firm}</p>
               {order.name && <p className="text-ink-700">{order.name}</p>}
-              <p className="mt-1 flex items-center gap-2">
+              {order.phone && <p className="mt-1 flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5" />
                 <a href={`tel:${order.phone}`} className="underline underline-offset-2">
                   {order.phone}
                 </a>
-              </p>
+              </p>}
               {order.note && <p className="mt-2 rounded-lg bg-brand-100/30 px-3 py-2 text-xs">Müşteri notu: {order.note}</p>}
-              <a href={waLink(order.phone, waText(order))} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#25D366] px-3 text-xs font-bold text-white">
+              {order.phone && <a href={waLink(order.phone, waText(order))} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-[#25D366] px-3 text-xs font-bold text-white">
                 <MessageCircle className="size-3.5" /> WhatsApp&rsquo;tan bilgi ver
-              </a>
+              </a>}
             </Card>
             <Card title="Fiş" icon={<FileText className="h-3.5 w-3.5" />} className="text-sm">
               <p className="mt-2">

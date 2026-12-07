@@ -178,7 +178,7 @@ export function PanelOrderSheet() {
             <dt className="text-xs font-bold uppercase tracking-wider text-ink-400">Müşteri</dt>
             <dd className="font-semibold text-ink-900">{order.form.firm}</dd>
             {order.form.name && <dd className="text-ink-700">{order.form.name}</dd>}
-            <dd className="text-ink-700">{order.form.phone}</dd>
+            {order.form.phone && <dd className="text-ink-700">{order.form.phone}</dd>}
           </div>
           <div>
             <dt className="text-xs font-bold uppercase tracking-wider text-ink-400">Tedarikçi</dt>
